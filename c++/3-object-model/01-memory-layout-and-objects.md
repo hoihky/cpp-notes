@@ -1,8 +1,3 @@
----
-title: Memory Layout and Objects
-order: 1
----
-
 # Chapter: Memory Layout and Objects
 
 Understanding **how C++ lays out objects in memory** explains performance, padding, inheritance, and why certain patterns (virtual functions, alignment) behave as they do.
@@ -157,4 +152,4 @@ Used in allocators, embedded systems, and `std::optional`-style storage.
 - **Inheritance** composes subobjects; **virtual** adds vptr
 - Use `alignof` / `alignas` when alignment matters
 
-**Next:** [Vtables and Dynamic Dispatch](02-vtables-and-dynamic-dispatch.html)
+**Next:** [Vtables and Dynamic Dispatch](02-vtables-and-dynamic-dispatch.md)

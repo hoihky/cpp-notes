@@ -1,8 +1,3 @@
----
-title: Perfect Forwarding
-order: 3
----
-
 # Chapter: Perfect Forwarding
 
 **Perfect forwarding** preserves the value category of arguments when passing them through a wrapper — essential for factory functions and emplacement.
@@ -131,4 +126,4 @@ C++17 fold expressions:
 - Used in **`make_unique`**, **`emplace`**, perfect factory functions
 - Don't confuse forwarding refs with concrete `void f(int&&)`
 
-**Next:** [unique_ptr, shared_ptr, weak_ptr](../smart-pointers/01-unique-shared-weak.html)
+**Next:** [unique_ptr, shared_ptr, weak_ptr](../5-smart-pointers/01-unique-shared-weak.md)

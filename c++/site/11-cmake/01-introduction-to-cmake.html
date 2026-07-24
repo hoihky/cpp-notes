@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Introduction to CMake · Documentation</title>
+  <title>Introduction to CMake · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -411,13 +417,13 @@
 </table>
 <p>Maintaining three project files by hand does not scale. CMake is a <strong>meta-build system</strong>:</p>
 <pre class="mermaid">flowchart LR
-    CMake[CMakeLists.txt] --> Gen[cmake configure]
-    Gen --> Ninja[Ninja files]
-    Gen --> VS[Visual Studio solution]
-    Gen --> Xcode[Xcode project]
-    Ninja --> Bin[Executable / Library]
-    VS --> Bin
-    Xcode --> Bin
+    CMake[CMakeLists.txt] --&gt; Gen[cmake configure]
+    Gen --&gt; Ninja[Ninja files]
+    Gen --&gt; VS[Visual Studio solution]
+    Gen --&gt; Xcode[Xcode project]
+    Ninja --&gt; Bin[Executable / Library]
+    VS --&gt; Bin
+    Xcode --&gt; Bin
 </pre>
 <h2 id="install-cmake">Install CMake</h2>
 <h3 id="windows">Windows</h3>
@@ -461,7 +467,7 @@ ninja --version
 </tr>
 <tr>
 <td><strong>Include directories</strong></td>
-<td>Where <code>#include &quot;...&quot;</code> searches</td>
+<td>Where <code>#include "..."</code> searches</td>
 </tr>
 <tr>
 <td><strong>Link libraries</strong></td>
@@ -469,7 +475,7 @@ ninja --version
 </tr>
 <tr>
 <td><strong>Generator</strong></td>
-<td>Backend CMake produces (<code>-G Ninja</code>, <code>-G &quot;Visual Studio 17 2022&quot;</code>)</td>
+<td>Backend CMake produces (<code>-G Ninja</code>, <code>-G "Visual Studio 17 2022"</code>)</td>
 </tr>
 <tr>
 <td><strong>Build tree</strong></td>
@@ -500,7 +506,7 @@ add_executable(hello main.cpp)
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 
 int main() {
-    std::cout &lt;&lt; &quot;Hello from CMake!\n&quot;;
+    std::cout &lt;&lt; "Hello from CMake!\n";
     return 0;
 }
 </code></pre>
@@ -570,22 +576,22 @@ cmake --build build
 <pre><code class="language-bash">cmake -B build -DCMAKE_BUILD_TYPE=Debug
 </code></pre>
 <p>Multi-config generators (Visual Studio, Xcode):</p>
-<pre><code class="language-bash">cmake -B build -G &quot;Visual Studio 17 2022&quot;
+<pre><code class="language-bash">cmake -B build -G "Visual Studio 17 2022"
 cmake --build build --config Debug
 </code></pre>
 <h2 id="cmake-gui-and-presets">CMake GUI and Presets</h2>
 <p><strong>cmake-gui</strong> — visual configure (Windows/macOS/Linux).</p>
 <p><strong>CMake Presets</strong> (CMake 3.19+) — shareable configure profiles in <code>CMakePresets.json</code>:</p>
 <pre><code class="language-json">{
-  &quot;version&quot;: 6,
-  &quot;configurePresets&quot;: [
+  "version": 6,
+  "configurePresets": [
     {
-      &quot;name&quot;: &quot;dev&quot;,
-      &quot;generator&quot;: &quot;Ninja&quot;,
-      &quot;binaryDir&quot;: &quot;${sourceDir}/build&quot;,
-      &quot;cacheVariables&quot;: {
-        &quot;CMAKE_BUILD_TYPE&quot;: &quot;Debug&quot;,
-        &quot;CMAKE_CXX_STANDARD&quot;: &quot;20&quot;
+      "name": "dev",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_STANDARD": "20"
       }
     }
   ]
@@ -598,7 +604,7 @@ cmake --build --preset dev
 <p>**Old CMake (avoid)😗*</p>
 <pre><code class="language-cmake">include_directories(include)           # global — affects everything
 link_directories(/usr/local/lib)
-set(CMAKE_CXX_FLAGS &quot;${CMAKE_CXX_FLAGS} -Wall&quot;)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 </code></pre>
 <p>**Modern CMake (target-based)😗*</p>
 <pre><code class="language-cmake">target_include_directories(mylib PUBLIC include)

@@ -1,8 +1,3 @@
----
-title: Strings, string_view, and format
-order: 5
----
-
 # Chapter: Strings, string_view, and format
 
 Modern C++ string handling avoids unnecessary copies and unsafe `printf` patterns.
@@ -97,4 +92,4 @@ Heavy — consider RE2 or other libs for production.
 - **`from_chars`** for fast numeric parse
 - Watch **lifetime** when using views
 
-**Next:** [chrono, filesystem, span](06-chrono-filesystem-span.html)
+**Next:** [chrono, filesystem, span](06-chrono-filesystem-span.md)

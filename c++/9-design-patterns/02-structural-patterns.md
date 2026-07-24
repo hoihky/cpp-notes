@@ -1,8 +1,3 @@
----
-title: Structural Patterns
-order: 2
----
-
 # Chapter: Structural Patterns
 
 **Structural patterns** compose objects and classes into larger structures — adapters, decorators, facades.
@@ -169,4 +164,4 @@ Reduces compile dependencies — common in libraries.
 - **Composite** — tree structures
 - **Pimpl** — hide implementation details
 
-**Next:** [Behavioral Patterns](03-behavioral-patterns.html)
+**Next:** [Behavioral Patterns](03-behavioral-patterns.md)

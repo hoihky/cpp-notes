@@ -1,8 +1,3 @@
----
-title: Dependencies and Modern CMake
-order: 3
----
-
 # Chapter: Dependencies and Modern CMake
 
 Real projects depend on **third-party libraries** (fmt, Boost, OpenSSL, SDL). Modern CMake manages dependencies with **targets**, `find_package`, and `FetchContent`.
@@ -258,4 +253,4 @@ target_link_libraries(app PRIVATE Threads::Threads)
 - Use **imported targets** (`fmt::fmt`) not raw flags
 - Toolchain files and presets standardize team and CI builds
 
-**Next:** [Building on Windows, macOS, and Linux](04-building-on-windows-macos-linux.html)
+**Next:** [Building on Windows, macOS, and Linux](04-building-on-windows-macos-linux.md)

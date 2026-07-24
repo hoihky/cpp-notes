@@ -1,8 +1,3 @@
----
-title: Ranges (C++20)
-order: 3
----
-
 # Chapter: Ranges (C++20)
 
 **Ranges** modernize STL with composable views, lazy evaluation, and clearer syntax.
@@ -100,4 +95,4 @@ auto result = get_records()
 - **`std::span`** — safe pointer+length for arrays/vectors
 - Prefer ranges for readable data pipelines
 
-**Next:** [Utility Types — optional, variant, any](04-utility-types-optional-variant.html)
+**Next:** [Utility Types — optional, variant, any](04-utility-types-optional-variant.md)

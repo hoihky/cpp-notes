@@ -1,8 +1,3 @@
----
-title: Behavioral Patterns
-order: 3
----
-
 # Chapter: Behavioral Patterns
 
 **Behavioral patterns** distribute responsibility between objects — algorithms, notifications, and state transitions.
@@ -154,4 +149,4 @@ Double dispatch on heterogeneous hierarchy — `std::visit` on `variant` often r
 - **State** — `variant` + `visit` is modern alternative
 - STL **iterators** embody Iterator pattern
 
-**Next:** [Modern C++ Idioms](04-modern-cpp-idioms.html)
+**Next:** [Modern C++ Idioms](04-modern-cpp-idioms.md)

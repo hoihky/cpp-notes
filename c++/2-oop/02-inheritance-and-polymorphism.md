@@ -1,8 +1,3 @@
----
-title: Inheritance and Polymorphism
-order: 2
----
-
 # Chapter 5: Inheritance and Polymorphism
 
 **Inheritance** models "is-a" relationships. **Polymorphism** lets code operate on base types while derived types provide specialized behavior.
@@ -202,4 +197,4 @@ Trade-off: closed set only; no runtime plugin extensibility.
 - `override`/`final` document intent; avoid **slicing**
 - Prefer composition; consider `variant` for closed type sets
 
-**Next:** [Interfaces and Abstract Classes](03-interfaces-and-abstract-classes.html)
+**Next:** [Interfaces and Abstract Classes](03-interfaces-and-abstract-classes.md)

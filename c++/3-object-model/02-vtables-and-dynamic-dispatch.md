@@ -1,8 +1,3 @@
----
-title: Vtables and Dynamic Dispatch
-order: 2
----
-
 # Chapter: Vtables and Dynamic Dispatch
 
 **Runtime polymorphism** in C++ is implemented via **virtual tables (vtables)** and **virtual pointers (vptrs)**. This chapter explains the mechanism behind `virtual` calls.
@@ -144,4 +139,4 @@ public:
 - Virtual destructor required for polymorphic deletion
 - Virtual calls have runtime cost; use templates/variant when types are fixed
 
-**Next:** [Construction, Destruction, and Lifetime](03-construction-destruction-lifetime.html)
+**Next:** [Construction, Destruction, and Lifetime](03-construction-destruction-lifetime.md)

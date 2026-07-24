@@ -1,8 +1,3 @@
----
-title: Threads, Futures, and async
-order: 1
----
-
 # Chapter: Threads, Futures, and async
 
 C++11 added a **standard threading library** — threads, futures, and async tasks for concurrent execution.
@@ -121,4 +116,4 @@ for (unsigned i = 0; i < n; ++i)
 - **`async` / `future`** — async results without manual thread management
 - Avoid **data races** — use mutexes or atomics (next chapter)
 
-**Next:** [Synchronization](02-synchronization.html)
+**Next:** [Synchronization](02-synchronization.md)

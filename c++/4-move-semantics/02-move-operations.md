@@ -1,8 +1,3 @@
----
-title: Move Operations
-order: 2
----
-
 # Chapter: Move Operations
 
 **Move constructor** and **move assignment** transfer resources from a source object instead of copying — critical for `vector`, `string`, and unique ownership types.
@@ -125,4 +120,4 @@ Better: wrap in `std::unique_ptr` with custom deleter → Rule of Zero.
 - **`std::move`** casts to rvalue; doesn't move by itself
 - Moved-from objects must remain **destructible/assignable**
 
-**Next:** [Perfect Forwarding](03-perfect-forwarding.html)
+**Next:** [Perfect Forwarding](03-perfect-forwarding.md)

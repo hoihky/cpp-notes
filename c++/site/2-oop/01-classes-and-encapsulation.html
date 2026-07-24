@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Classes and Encapsulation · Documentation</title>
+  <title>Classes and Encapsulation · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -393,14 +399,14 @@ public:
         , balance_{balance}
     {
         if (owner_.empty())
-            throw std::invalid_argument(&quot;owner required&quot;);
+            throw std::invalid_argument("owner required");
         if (balance &lt; 0.0)
-            throw std::invalid_argument(&quot;negative balance&quot;);
+            throw std::invalid_argument("negative balance");
     }
 
     void deposit(double amount) {
         if (amount &lt;= 0.0)
-            throw std::invalid_argument(&quot;deposit must be positive&quot;);
+            throw std::invalid_argument("deposit must be positive");
         balance_ += amount;
     }
 
@@ -469,7 +475,7 @@ public:
 <h3 id="default-member-initializers-c11">Default Member Initializers (C++11)</h3>
 <pre><code class="language-cpp">class Config {
     int port_{8080};
-    std::string host_{&quot;localhost&quot;};
+    std::string host_{"localhost"};
 public:
     Config() = default;
     explicit Config(int port) : port_{port} {}

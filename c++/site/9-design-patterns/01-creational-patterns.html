@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Creational Patterns · Documentation</title>
+  <title>Creational Patterns · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -400,7 +406,7 @@ public:
 
 private:
     Config() = default;
-    std::string db_url_{&quot;localhost&quot;};
+    std::string db_url_{"localhost"};
 };
 </code></pre>
 <p><strong>Modern preference:</strong> dependency injection over global singletons. If needed, <strong>Meyers singleton</strong> (function-local static) is thread-safe.</p>
@@ -472,7 +478,7 @@ public:
     Pizza build() { return std::move(pizza_); }
 };
 
-auto p = PizzaBuilder{}.add(&quot;pepperoni&quot;).add(&quot;mushroom&quot;).build();
+auto p = PizzaBuilder{}.add("pepperoni").add("mushroom").build();
 </code></pre>
 <p>C++ also uses <strong>named parameters</strong> via fluent builders or <code>std::optional</code> fields.</p>
 <h2 id="prototype">Prototype</h2>

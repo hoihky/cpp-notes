@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Construction, Destruction, and Lifetime · Documentation</title>
+  <title>Construction, Destruction, and Lifetime · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -396,12 +402,12 @@ public:
 };
 </code></pre>
 <h3 id="bases-and-members">Bases and Members</h3>
-<pre><code class="language-cpp">class Base { public: Base() { std::println(&quot;Base&quot;); } };
-class Member { public: Member() { std::println(&quot;Member&quot;); } };
+<pre><code class="language-cpp">class Base { public: Base() { std::println("Base"); } };
+class Member { public: Member() { std::println("Member"); } };
 class Derived : public Base {
     Member m_;
 public:
-    Derived() { std::println(&quot;Derived&quot;); }
+    Derived() { std::println("Derived"); }
 };
 // Output: Base → Member → Derived
 </code></pre>
@@ -437,9 +443,9 @@ Widget x = make();  // Often zero copies (C++17 guaranteed in many cases)
 </code></pre>
 <p>**Mandatory copy elision (C++17)😗* <code>Widget x = Widget(Widget(make()));</code> — no move/copy even if move is deleted.</p>
 <h2 id="lifetime-extension">Lifetime Extension</h2>
-<pre><code class="language-cpp">const std::string&amp; r = std::string{&quot;temp&quot;};  // BAD — dangling after full-expression
+<pre><code class="language-cpp">const std::string&amp; r = std::string{"temp"};  // BAD — dangling after full-expression
 
-std::string s = &quot;ok&quot;;
+std::string s = "ok";
 const std::string&amp; ref = s;  // OK — lifetime of s
 
 const std::string&amp; extended = []() -&gt; const std::string&amp; {

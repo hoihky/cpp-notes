@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Creating a Cross-Platform Project · Documentation</title>
+  <title>Creating a Cross-Platform Project · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -413,7 +419,7 @@
 
 project(CalcApp
     VERSION 1.0.0
-    DESCRIPTION &quot;Cross-platform calculator demo&quot;
+    DESCRIPTION "Cross-platform calculator demo"
     LANGUAGES CXX
 )
 
@@ -436,7 +442,7 @@ target_include_directories(calc
 )
 
 # Warnings module (see below)
-list(APPEND CMAKE_MODULE_PATH &quot;${CMAKE_CURRENT_SOURCE_DIR}/cmake&quot;)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(CompilerWarnings)
 set_project_warnings(calc)
 
@@ -445,7 +451,7 @@ add_executable(calc_app src/main.cpp)
 target_link_libraries(calc_app PRIVATE calc)
 
 # Tests (optional)
-option(CALC_BUILD_TESTS &quot;Build unit tests&quot; ON)
+option(CALC_BUILD_TESTS "Build unit tests" ON)
 if(CALC_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
@@ -481,7 +487,7 @@ public:
 }  // namespace calc
 </code></pre>
 <p><strong>src/calculator.cpp:</strong></p>
-<pre><code class="language-cpp">#include &quot;calc/calculator.hpp&quot;
+<pre><code class="language-cpp">#include "calc/calculator.hpp"
 
 namespace calc {
 
@@ -492,11 +498,11 @@ int Calculator::subtract(int a, int b) const noexcept { return a - b; }
 </code></pre>
 <p><strong>src/main.cpp:</strong></p>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
-#include &quot;calc/calculator.hpp&quot;
+#include "calc/calculator.hpp"
 
 int main() {
     calc::Calculator c;
-    std::cout &lt;&lt; &quot;3 + 4 = &quot; &lt;&lt; c.add(3, 4) &lt;&lt; '\n';
+    std::cout &lt;&lt; "3 + 4 = " &lt;&lt; c.add(3, 4) &lt;&lt; '\n';
     return 0;
 }
 </code></pre>
@@ -508,7 +514,7 @@ target_link_libraries(test_calculator PRIVATE calc)
 add_test(NAME calculator COMMAND test_calculator)
 </code></pre>
 <p><strong>tests/test_calculator.cpp:</strong></p>
-<pre><code class="language-cpp">#include &quot;calc/calculator.hpp&quot;
+<pre><code class="language-cpp">#include "calc/calculator.hpp"
 #include &lt;cassert&gt;
 
 int main() {
@@ -529,7 +535,7 @@ FetchContent_Declare(
     googletest
     URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
 )
-set(gtest_force_shared_crt ON CACHE BOOL &quot;&quot; FORCE)
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(test_calculator_gtest test_calculator_gtest.cpp)
@@ -571,7 +577,7 @@ target_link_libraries(app PRIVATE json)
 <h2 id="file-organization-rules">File Organization Rules</h2>
 <ol>
 <li><strong>One logical module</strong> → one <code>add_library</code> target</li>
-<li><strong>Include path</strong> = <code>#include &quot;calc/foo.hpp&quot;</code> matches <code>include/calc/foo.hpp</code></li>
+<li><strong>Include path</strong> = <code>#include "calc/foo.hpp"</code> matches <code>include/calc/foo.hpp</code></li>
 <li><strong>Never</strong> <code>GLOB</code> sources in production CMake without careful CI (new files may be missed until reconfigure)</li>
 <li><strong>Explicit</strong> source lists document what compiles</li>
 </ol>
@@ -582,8 +588,8 @@ add_library(calc ${SOURCES})
 <p><code>CONFIGURE_DEPENDS</code> (CMake 3.12+) auto-reconfigures when globs change.</p>
 <h2 id="version-and-config-header-optional">Version and Config Header (Optional)</h2>
 <pre><code class="language-cmake">configure_file(
-    &quot;${CMAKE_CURRENT_SOURCE_DIR}/include/calc/version.hpp.in&quot;
-    &quot;${CMAKE_CURRENT_BINARY_DIR}/include/calc/version.hpp&quot;
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/calc/version.hpp.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/include/calc/version.hpp"
 )
 target_include_directories(calc PUBLIC
     ${CMAKE_CURRENT_BINARY_DIR}/include

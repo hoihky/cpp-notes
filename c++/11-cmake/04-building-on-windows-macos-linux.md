@@ -1,8 +1,3 @@
----
-title: Building on Windows, macOS, and Linux
-order: 4
----
-
 # Chapter: Building on Windows, macOS, and Linux
 
 This chapter shows **concrete commands** to configure and build the same CMake project on all three major desktop platforms.
@@ -217,4 +212,4 @@ cmake --build build --verbose
 - Multi-config (VS/Xcode) uses `--config Debug|Release`
 - Automate all three platforms in CI with the same CMakeLists
 
-**Next:** [Debugging with CMake and IDEs](05-debugging-with-cmake-and-ides.html)
+**Next:** [Debugging with CMake and IDEs](05-debugging-with-cmake-and-ides.md)

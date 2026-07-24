@@ -1,8 +1,3 @@
----
-title: Introduction to CMake
-order: 1
----
-
 # Chapter: Introduction to CMake
 
 **CMake** is the de facto build system generator for cross-platform C++ projects. You describe your project once in `CMakeLists.txt` files; CMake generates native build files for **Ninja**, **Make**, **Visual Studio**, **Xcode**, and more.
@@ -225,4 +220,4 @@ rm -rf build                            # wipe build tree
 - Learn **targets** (`add_executable`, `add_library`) — not global flags
 - Install CMake 3.20+, a compiler, and **Ninja** for fast builds
 
-**Next:** [Creating a Cross-Platform Project](02-creating-a-cross-platform-project.html)
+**Next:** [Creating a Cross-Platform Project](02-creating-a-cross-platform-project.md)

@@ -1,8 +1,3 @@
----
-title: Variadic Templates
-order: 3
----
-
 # Chapter: Variadic Templates
 
 **Variadic templates** accept any number of template arguments — power behind `std::tuple`, `std::print`, and `emplace`.
@@ -100,4 +95,4 @@ std::apply([](int a, double b, const char* c) {
 - Foundation of **`tuple`**, **`emplace`**, **`format`**
 - Combine with **`std::forward`** for perfect forwarding
 
-**Next:** [Concepts and Constraints (C++20)](04-concepts-and-constraints.html)
+**Next:** [Concepts and Constraints (C++20)](04-concepts-and-constraints.md)

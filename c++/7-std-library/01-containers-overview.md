@@ -1,8 +1,3 @@
----
-title: Containers Overview
-order: 1
----
-
 # Chapter: STL Containers Overview
 
 The C++ **standard library containers** manage collections with well-defined complexity guarantees and iterator interfaces.
@@ -133,4 +128,4 @@ Don't hold iterators across `push_back` without `reserve`.
 - Know **complexity** and **iterator invalidation**
 - **`array`** for fixed-size stack buffers
 
-**Next:** [Algorithms and Iterators](02-algorithms-and-iterators.html)
+**Next:** [Algorithms and Iterators](02-algorithms-and-iterators.md)

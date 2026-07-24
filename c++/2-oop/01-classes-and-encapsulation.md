@@ -1,8 +1,3 @@
----
-title: Classes and Encapsulation
-order: 1
----
-
 # Chapter 4: Classes and Encapsulation
 
 **Encapsulation** bundles data with the functions that operate on it and hides implementation details behind a stable interface.
@@ -221,4 +216,4 @@ Modern C++ defaults to **value semantics** with optional shared ownership when n
 - Minimize getters/setters; expose **behavior**
 - Prefer `enum class` and static members with clear intent
 
-**Next:** [Inheritance and Polymorphism](02-inheritance-and-polymorphism.html)
+**Next:** [Inheritance and Polymorphism](02-inheritance-and-polymorphism.md)

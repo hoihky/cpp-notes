@@ -1,8 +1,3 @@
----
-title: RAII and Resource Management
-order: 2
----
-
 # Chapter: RAII and Resource Management
 
 **RAII** (Resource Acquisition Is Initialization) binds resource lifetime to object lifetime — the central idiom of modern C++.
@@ -115,4 +110,4 @@ void f() {
 - Smart pointers and standard locks are RAII wrappers
 - Prefer scoped objects over manual cleanup
 
-**Next:** [Containers Overview](../std-library/01-containers-overview.html)
+**Next:** [Containers Overview](../7-std-library/01-containers-overview.md)

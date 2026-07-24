@@ -1,8 +1,3 @@
----
-title: Modern C++ Idioms
-order: 4
----
-
 # Chapter: Modern C++ Idioms
 
 Patterns expressed idiomatically with C++11–26 features — often replacing GoF boilerplate.
@@ -132,4 +127,4 @@ std::expected<Data, Error> load();
 - **Type erasure** when runtime polymorphism without inheritance
 - Use attributes and strong enums for safer APIs
 
-**Next:** [Arrays and Dynamic Arrays](../data-structures/01-arrays-and-dynamic-arrays.html)
+**Next:** [Arrays and Dynamic Arrays](../8-data-structures/01-arrays-and-dynamic-arrays.md)

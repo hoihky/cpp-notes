@@ -1,8 +1,3 @@
----
-title: Modern C++ Tutorial
-order: 0
----
-
 # Modern C++ — From C++11 to C++26
 
 A comprehensive tutorial for developers who want to master **modern C++**: object-oriented design, the C++ object model, move semantics, smart pointers, the standard library, templates, concurrency, design patterns, and data structure implementations.
@@ -79,37 +74,37 @@ Use `-std=c++26` or `/std:c++latest` when your compiler supports draft C++26 fea
 
 Read chapters in order within each part. Cross-references link related topics.
 
-1. [Introduction to Modern C++](foundations/01-introduction-to-modern-cpp.html)
-2. [C++11 through C++26](foundations/02-evolution-cpp11-to-cpp26.html)
-3. [Building and Best Practices](foundations/03-building-and-best-practices.html)
-4. **[CMake — cross-platform build](cmake/01-introduction-to-cmake.html)** (recommended early)
+1. [Introduction to Modern C++](1-foundations/01-introduction-to-modern-cpp.md)
+2. [C++11 through C++26](1-foundations/02-evolution-cpp11-to-cpp26.md)
+3. [Building and Best Practices](1-foundations/03-building-and-best-practices.md)
+4. **[CMake — cross-platform build](11-cmake/01-introduction-to-cmake.md)** (recommended early)
 5. Continue through **OOP** → **Object Model** → … → **Data Structures**
 
 ### Full curriculum
 
 | Part | Start here |
 |------|------------|
-| Foundations | [01 Introduction](foundations/01-introduction-to-modern-cpp.html) |
-| CMake | [01 Introduction to CMake](cmake/01-introduction-to-cmake.html) |
-| OOP | [01 Classes](oop/01-classes-and-encapsulation.html) |
-| Object Model | [01 Memory Layout](object-model/01-memory-layout-and-objects.html) |
-| Move Semantics | [01 Value Categories](move-semantics/01-value-categories.html) |
-| Smart Pointers | [01 unique/shared/weak](smart-pointers/01-unique-shared-weak.html) |
-| Standard Library | [01 Containers](std-library/01-containers-overview.html) |
-| Templates | [01 Fundamentals](templates/01-template-fundamentals.html) |
-| Concurrency | [01 Threads](concurrency/01-threads-futures-async.html) |
-| Design Patterns | [01 Creational](design-patterns/01-creational-patterns.html) |
-| Data Structures | [01 Arrays](data-structures/01-arrays-and-dynamic-arrays.html) |
+| Foundations | [01 Introduction](1-foundations/01-introduction-to-modern-cpp.md) |
+| CMake | [01 Introduction to CMake](11-cmake/01-introduction-to-cmake.md) |
+| OOP | [01 Classes](2-oop/01-classes-and-encapsulation.md) |
+| Object Model | [01 Memory Layout](3-object-model/01-memory-layout-and-objects.md) |
+| Move Semantics | [01 Value Categories](4-move-semantics/01-value-categories.md) |
+| Smart Pointers | [01 unique/shared/weak](5-smart-pointers/01-unique-shared-weak.md) |
+| Standard Library | [01 Containers](7-std-library/01-containers-overview.md) |
+| Templates | [01 Fundamentals](6-templates/01-template-fundamentals.md) |
+| Concurrency | [01 Threads](10-concurrency/01-threads-futures-async.md) |
+| Design Patterns | [01 Creational](9-design-patterns/01-creational-patterns.md) |
+| Data Structures | [01 Arrays](8-data-structures/01-arrays-and-dynamic-arrays.md) |
 
 ### CMake Track (detailed)
 
 | # | Chapter |
 |---|---------|
-| 1 | [Introduction to CMake](cmake/01-introduction-to-cmake.html) |
-| 2 | [Creating a Cross-Platform Project](cmake/02-creating-a-cross-platform-project.html) |
-| 3 | [Dependencies and Modern CMake](cmake/03-dependencies-and-modern-cmake.html) |
-| 4 | [Building on Windows, macOS, and Linux](cmake/04-building-on-windows-macos-linux.html) |
-| 5 | [Debugging with CMake and IDEs](cmake/05-debugging-with-cmake-and-ides.html) |
+| 1 | [Introduction to CMake](11-cmake/01-introduction-to-cmake.md) |
+| 2 | [Creating a Cross-Platform Project](11-cmake/02-creating-a-cross-platform-project.md) |
+| 3 | [Dependencies and Modern CMake](11-cmake/03-dependencies-and-modern-cmake.md) |
+| 4 | [Building on Windows, macOS, and Linux](11-cmake/04-building-on-windows-macos-linux.md) |
+| 5 | [Debugging with CMake and IDEs](11-cmake/05-debugging-with-cmake-and-ides.md) |
 
 ## Reference Books & Resources
 
@@ -118,4 +113,4 @@ Read chapters in order within each part. Cross-references link related topics.
 - [cppreference.com](https://en.cppreference.com/) — authoritative API reference
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — best practices
 
-Let's begin with [Introduction to Modern C++](foundations/01-introduction-to-modern-cpp.html).
+Let's begin with [Introduction to Modern C++](1-foundations/01-introduction-to-modern-cpp.md).

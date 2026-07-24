@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Containers Overview · Documentation</title>
+  <title>Containers Overview · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -387,16 +393,16 @@
 <p>The C++ <strong>standard library containers</strong> manage collections with well-defined complexity guarantees and iterator interfaces.</p>
 <h2 id="container-categories">Container Categories</h2>
 <pre class="mermaid">flowchart TB
-    Seq[Sequence] --> V[vector]
-    Seq --> D[deque]
-    Seq --> L[list]
-    Seq --> F[forward_list]
-    Seq --> A[array]
-    Assoc[Associative] --> S[set / map]
-    Assoc --> US[unordered_set / unordered_map]
-    Adapt[Adaptors] --> St[stack]
-    Adapt --> Q[queue]
-    Adapt --> PQ[priority_queue]
+    Seq[Sequence] --&gt; V[vector]
+    Seq --&gt; D[deque]
+    Seq --&gt; L[list]
+    Seq --&gt; F[forward_list]
+    Seq --&gt; A[array]
+    Assoc[Associative] --&gt; S[set / map]
+    Assoc --&gt; US[unordered_set / unordered_map]
+    Adapt[Adaptors] --&gt; St[stack]
+    Adapt --&gt; Q[queue]
+    Adapt --&gt; PQ[priority_queue]
 </pre>
 <h2 id="stdvector-default-choice"><code>std::vector</code> — Default Choice</h2>
 <pre><code class="language-cpp">std::vector&lt;int&gt; v{1, 2, 3};
@@ -445,8 +451,8 @@ static_assert(a.size() == 4);
 <h2 id="stdmap-stdset-ordered-associative"><code>std::map</code> / <code>std::set</code> — Ordered Associative</h2>
 <p>Red-black tree — sorted by key:</p>
 <pre><code class="language-cpp">std::map&lt;std::string, int&gt; scores;
-scores[&quot;alice&quot;] = 100;
-auto it = scores.find(&quot;bob&quot;);
+scores["alice"] = 100;
+auto it = scores.find("bob");
 
 std::set&lt;int&gt; unique_ids{3, 1, 4};  // iterates sorted
 </code></pre>

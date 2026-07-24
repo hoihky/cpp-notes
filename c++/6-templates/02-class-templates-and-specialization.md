@@ -1,8 +1,3 @@
----
-title: Class Templates and Specialization
-order: 2
----
-
 # Chapter: Class Templates and Specialization
 
 **Class templates** define families of classes; **specialization** customizes behavior for specific types.
@@ -114,4 +109,4 @@ Each `Counter<T>` has its own `count`.
 - **CTAD** deduces template args from constructors
 - Member templates enable generic constructors/assignments
 
-**Next:** [Variadic Templates](03-variadic-templates.html)
+**Next:** [Variadic Templates](03-variadic-templates.md)

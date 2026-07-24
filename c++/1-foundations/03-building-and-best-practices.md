@@ -1,8 +1,3 @@
----
-title: Building and Best Practices
-order: 3
----
-
 # Chapter 3: Building and Best Practices
 
 Before diving into OOP and templates, set up a **reproducible build** and adopt conventions that scale to large teams.
@@ -31,11 +26,11 @@ myproject/
 
 This chapter covers **conventions** (layout, warnings, testing mindset). For a full cross-platform CMake track — project structure, dependencies, building on Windows/macOS/Linux, and debugging in VS Code or Visual Studio — see the dedicated **CMake** part:
 
-1. [Introduction to CMake](../cmake/01-introduction-to-cmake.html)
-2. [Creating a Cross-Platform Project](../cmake/02-creating-a-cross-platform-project.html)
-3. [Dependencies and Modern CMake](../cmake/03-dependencies-and-modern-cmake.html)
-4. [Building on Windows, macOS, and Linux](../cmake/04-building-on-windows-macos-linux.html)
-5. [Debugging with CMake and IDEs](../cmake/05-debugging-with-cmake-and-ides.html)
+1. [Introduction to CMake](../11-cmake/01-introduction-to-cmake.md)
+2. [Creating a Cross-Platform Project](../11-cmake/02-creating-a-cross-platform-project.md)
+3. [Dependencies and Modern CMake](../11-cmake/03-dependencies-and-modern-cmake.md)
+4. [Building on Windows, macOS, and Linux](../11-cmake/04-building-on-windows-macos-linux.md)
+5. [Debugging with CMake and IDEs](../11-cmake/05-debugging-with-cmake-and-ides.md)
 
 Minimal example to verify your toolchain:
 
@@ -225,4 +220,4 @@ Use Doxygen or similar; document invariants and thread safety.
 - Design headers for minimal coupling; initialize everything
 - Automate format, lint, and tests in CI
 
-**Next:** [Introduction to CMake](../cmake/01-introduction-to-cmake.html) — then [Classes and Encapsulation](../oop/01-classes-and-encapsulation.html)
+**Next:** [Introduction to CMake](../11-cmake/01-introduction-to-cmake.md) — then [Classes and Encapsulation](../2-oop/01-classes-and-encapsulation.md)

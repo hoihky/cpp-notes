@@ -1,8 +1,3 @@
----
-title: Synchronization
-order: 2
----
-
 # Chapter: Synchronization
 
 **Mutexes** and **locks** protect shared data so only one thread mutates at a time (or readers/writers coordinate).
@@ -125,4 +120,4 @@ Per-thread copy — no locking for thread-private state.
 - **`condition_variable`** — wait for events with predicate
 - Keep critical sections **small**; avoid holding locks while doing I/O
 
-**Next:** [Atomics and Memory Model](03-atomics-memory-model.html)
+**Next:** [Atomics and Memory Model](03-atomics-memory-model.md)

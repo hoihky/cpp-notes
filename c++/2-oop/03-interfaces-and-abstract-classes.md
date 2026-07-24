@@ -1,8 +1,3 @@
----
-title: Interfaces and Abstract Classes
-order: 3
----
-
 # Chapter 6: Interfaces and Abstract Classes
 
 An **abstract class** cannot be instantiated and defines a contract for derived classes. In C++, interfaces are typically **abstract classes with only pure virtual functions** and no data members.
@@ -187,4 +182,4 @@ void audit(L& logger, std::string_view event) {
 - NVI separates public API from customizable hooks
 - Use **concepts** for template constraints; **virtual** for runtime plugins
 
-**Next:** [Rule of Zero, Five, and Six](04-rule-of-zero-five-six.html)
+**Next:** [Rule of Zero, Five, and Six](04-rule-of-zero-five-six.md)

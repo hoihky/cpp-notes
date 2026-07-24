@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Move Operations · Documentation</title>
+  <title>Move Operations · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -439,9 +445,9 @@ std::vector&lt;int&gt; moved = std::move(big);
 <p>Don't <code>std::move</code> local return — can <strong>block</strong> NRVO.</p>
 <h2 id="moved-from-state">Moved-From State</h2>
 <p>Standard library types are <strong>valid but unspecified</strong> after move:</p>
-<pre><code class="language-cpp">std::string s1 = &quot;hello&quot;;
+<pre><code class="language-cpp">std::string s1 = "hello";
 std::string s2 = std::move(s1);
-// s1 may be &quot;&quot;; may be &quot;hello&quot;; must be assignable/destructible
+// s1 may be ""; may be "hello"; must be assignable/destructible
 s1.clear();  // OK
 </code></pre>
 <h2 id="when-copies-still-happen">When Copies Still Happen</h2>

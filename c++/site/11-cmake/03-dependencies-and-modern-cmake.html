@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dependencies and Modern CMake · Documentation</title>
+  <title>Dependencies and Modern CMake · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -412,8 +418,8 @@ target_include_directories(calc PUBLIC include)
 </tbody>
 </table>
 <pre class="mermaid">flowchart LR
-    App[calc_app] -->|PRIVATE| Lib[calc]
-    Lib -->|PUBLIC| Std[std::filesystem via cxx_std_20]
+    App[calc_app] --&gt;|PRIVATE| Lib[calc]
+    Lib --&gt;|PUBLIC| Std[std::filesystem via cxx_std_20]
 </pre>
 <p>If <code>calc</code> links <code>PUBLIC</code> to <code>SomeLib</code>, anything linking <code>calc</code> automatically links <code>SomeLib</code>.</p>
 <h2 id="imported-targets">Imported Targets</h2>
@@ -454,9 +460,9 @@ add_executable(demo src/main.cpp)
 target_link_libraries(demo PRIVATE fmt::fmt)
 </code></pre>
 <pre class="mermaid">flowchart TB
-    Configure[cmake configure] --> Fetch[Download fmt]
-    Fetch --> Add[add_subdirectory fmt]
-    Add --> Build[Build demo + fmt together]
+    Configure[cmake configure] --&gt; Fetch[Download fmt]
+    Fetch --&gt; Add[add_subdirectory fmt]
+    Add --&gt; Build[Build demo + fmt together]
 </pre>
 <p><strong>When to use FetchContent:</strong></p>
 <ul>
@@ -472,7 +478,7 @@ target_link_libraries(demo PRIVATE fmt::fmt)
 <h2 id="cpm.cmake-popular-wrapper">CPM.cmake (Popular Wrapper)</h2>
 <p><a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> simplifies FetchContent:</p>
 <pre><code class="language-cmake">include(cpm.cmake)
-CPMAddPackage(&quot;gh:fmtlib/fmt#10.2.1&quot;)
+CPMAddPackage("gh:fmtlib/fmt#10.2.1")
 target_link_libraries(demo PRIVATE fmt::fmt)
 </code></pre>
 <h2 id="package-managers-overview">Package Managers Overview</h2>
@@ -515,7 +521,7 @@ target_link_libraries(demo PRIVATE fmt::fmt)
 <h3 id="vcpkg-manifest-example">vcpkg Manifest Example</h3>
 <p><strong>vcpkg.json:</strong></p>
 <pre><code class="language-json">{
-  &quot;dependencies&quot;: [&quot;fmt&quot;, &quot;gtest&quot;]
+  "dependencies": ["fmt", "gtest"]
 }
 </code></pre>
 <pre><code class="language-bash">cmake -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
@@ -540,7 +546,7 @@ target_link_libraries(calc PRIVATE project_options project_warnings)
 </code></pre>
 <p>Pattern from many professional templates (e.g. <code>cpp-best-practices</code>).</p>
 <h2 id="conditional-compilation">Conditional Compilation</h2>
-<pre><code class="language-cmake">option(CALC_ENABLE_LOGGING &quot;Enable logging&quot; ON)
+<pre><code class="language-cmake">option(CALC_ENABLE_LOGGING "Enable logging" ON)
 if(CALC_ENABLE_LOGGING)
     target_compile_definitions(calc PUBLIC CALC_ENABLE_LOGGING=1)
 endif()
@@ -557,7 +563,7 @@ endif()
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 </code></pre>
 <p>Linux/macOS shared libs — set RPATH so executables find <code>.so</code> next to binary:</p>
-<pre><code class="language-cmake">set(CMAKE_INSTALL_RPATH &quot;$ORIGIN/../lib&quot;)
+<pre><code class="language-cmake">set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib")
 </code></pre>
 <p>Windows puts DLLs next to <code>.exe</code> or on PATH.</p>
 <h2 id="toolchain-files">Toolchain Files</h2>
@@ -565,20 +571,20 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 <p><strong>cmake/toolchains/clang.cmake:</strong></p>
 <pre><code class="language-cmake">set(CMAKE_C_COMPILER clang)
 set(CMAKE_CXX_COMPILER clang++)
-set(CMAKE_CXX_FLAGS_INIT &quot;-stdlib=libc++&quot;)
+set(CMAKE_CXX_FLAGS_INIT "-stdlib=libc++")
 </code></pre>
 <pre><code class="language-bash">cmake -B build -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang.cmake
 </code></pre>
 <h2 id="presets-for-dependencies">Presets for Dependencies</h2>
 <p><strong>CMakePresets.json</strong> with vcpkg:</p>
 <pre><code class="language-json">{
-  &quot;configurePresets&quot;: [
+  "configurePresets": [
     {
-      &quot;name&quot;: &quot;vcpkg&quot;,
-      &quot;generator&quot;: &quot;Ninja&quot;,
-      &quot;binaryDir&quot;: &quot;${sourceDir}/build&quot;,
-      &quot;cacheVariables&quot;: {
-        &quot;CMAKE_TOOLCHAIN_FILE&quot;: &quot;$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake&quot;
+      "name": "vcpkg",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
       }
     }
   ]
@@ -593,7 +599,7 @@ link_libraries(ssl crypto)
 target_link_libraries(app PRIVATE OpenSSL::SSL)
 
 # BAD — manual -pthread on Linux only
-set(CMAKE_CXX_FLAGS &quot;-pthread&quot;)
+set(CMAKE_CXX_FLAGS "-pthread")
 
 # GOOD
 find_package(Threads REQUIRED)

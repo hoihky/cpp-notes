@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inheritance and Polymorphism · Documentation</title>
+  <title>Inheritance and Polymorphism · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -384,17 +390,17 @@
             <h1>Inheritance and Polymorphism</h1>
           </header>
           <div class="doc-body"><h1 id="chapter-5-inheritance-and-polymorphism">Chapter 5: Inheritance and Polymorphism</h1>
-<p><strong>Inheritance</strong> models &quot;is-a&quot; relationships. <strong>Polymorphism</strong> lets code operate on base types while derived types provide specialized behavior.</p>
+<p><strong>Inheritance</strong> models "is-a" relationships. <strong>Polymorphism</strong> lets code operate on base types while derived types provide specialized behavior.</p>
 <h2 id="base-and-derived-classes">Base and Derived Classes</h2>
 <pre><code class="language-cpp">class Shape {
 public:
     virtual ~Shape() = default;  // virtual destructor — critical!
 
     virtual double area() const = 0;  // pure virtual — abstract
-    virtual void draw() const { std::println(&quot;drawing shape&quot;); }
+    virtual void draw() const { std::println("drawing shape"); }
 
     void describe() const {
-        std::println(&quot;area = {}&quot;, area());
+        std::println("area = {}", area());
     }
 };
 
@@ -403,7 +409,7 @@ class Circle : public Shape {
 public:
     explicit Circle(double r) : radius_{r} {}
     double area() const override { return 3.14159 * radius_ * radius_; }
-    void draw() const override { std::println(&quot;drawing circle&quot;); }
+    void draw() const override { std::println("drawing circle"); }
 };
 
 class Rectangle : public Shape {
@@ -444,7 +450,7 @@ public:
 </tr>
 </tbody>
 </table>
-<p>Almost always use <strong><code>public</code> inheritance</strong> for &quot;is-a&quot;.</p>
+<p>Almost always use <strong><code>public</code> inheritance</strong> for "is-a".</p>
 <h2 id="dynamic-polymorphism">Dynamic Polymorphism</h2>
 <pre><code class="language-cpp">void render(const Shape&amp; shape) {
     shape.draw();  // calls Circle::draw or Rectangle::draw
@@ -505,12 +511,12 @@ public:
 <h2 id="dynamic_cast-runtime-type-check"><code>dynamic_cast</code> — Runtime Type Check</h2>
 <pre><code class="language-cpp">Shape* p = new Circle{2.0};
 if (auto* c = dynamic_cast&lt;Circle*&gt;(p)) {
-    std::println(&quot;radius operations...&quot;);
+    std::println("radius operations...");
 }
 </code></pre>
 <p>Requires polymorphic base (virtual function). Prefer <strong>virtual behavior</strong> over type switches when possible.</p>
 <h2 id="composition-over-inheritance">Composition Over Inheritance</h2>
-<p>Not every relationship is &quot;is-a&quot;:</p>
+<p>Not every relationship is "is-a":</p>
 <pre><code class="language-cpp">// Prefer composition
 class Car {
     Engine engine_;   // has-a

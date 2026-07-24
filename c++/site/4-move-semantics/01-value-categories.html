@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Value Categories · Documentation</title>
+  <title>Value Categories · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -395,8 +401,8 @@
         xvalue
         prvalue[prvalue]
     end
-    glvalue --> readable[Has identity — location]
-    rvalue --> movable[Can be moved from]
+    glvalue --&gt; readable[Has identity — location]
+    rvalue --&gt; movable[Can be moved from]
 </pre>
 <table class="table">
 <thead>
@@ -424,7 +430,7 @@
 <td><strong>prvalue</strong></td>
 <td>No</td>
 <td>Yes</td>
-<td><code>42</code>, <code>std::string{&quot;hi&quot;}</code>, <code>f()</code> return by value</td>
+<td><code>42</code>, <code>std::string{"hi"}</code>, <code>f()</code> return by value</td>
 </tr>
 <tr>
 <td><strong>glvalue</strong></td>
@@ -449,9 +455,9 @@ const int&amp; cref = x;
 <h2 id="rvalues">rvalues</h2>
 <p>Temporaries and things about to be destroyed:</p>
 <pre><code class="language-cpp">int y = x + 5;                    // prvalue x+5
-std::string s = std::string{&quot;a&quot;}; // prvalue temporary (may be elided)
+std::string s = std::string{"a"}; // prvalue temporary (may be elided)
 </code></pre>
-<h2 id="xvalues-expiring-lvalues">xvalues — &quot;Expiring&quot; lvalues</h2>
+<h2 id="xvalues-expiring-lvalues">xvalues — "Expiring" lvalues</h2>
 <pre><code class="language-cpp">std::vector&lt;int&gt; v{1, 2, 3};
 std::vector&lt;int&gt; w = std::move(v);  // std::move(v) is xvalue
 // v is valid but unspecified state — don't use except assign/destroy

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Variadic Templates · Documentation</title>
+  <title>Variadic Templates · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -388,10 +394,10 @@
 <h2 id="parameter-packs">Parameter Packs</h2>
 <pre><code class="language-cpp">template&lt;typename... Args&gt;
 void log(Args&amp;&amp;... args) {
-    (std::println(&quot;{}&quot;, std::forward&lt;Args&gt;(args)), ...);  // C++17 fold
+    (std::println("{}", std::forward&lt;Args&gt;(args)), ...);  // C++17 fold
 }
 
-log(1, &quot;hi&quot;, 3.14);
+log(1, "hi", 3.14);
 </code></pre>
 <p><code>Args...</code> is a <strong>template parameter pack</strong>; <code>args...</code> is a <strong>function parameter pack</strong>.</p>
 <h2 id="expanding-packs">Expanding Packs</h2>
@@ -459,9 +465,9 @@ std::unique_ptr&lt;T&gt; make_unique(Args&amp;&amp;... args) {
 }
 </code></pre>
 <h2 id="stdapply-c17"><code>std::apply</code> (C++17)</h2>
-<pre><code class="language-cpp">auto t = std::make_tuple(1, 2.0, &quot;x&quot;);
+<pre><code class="language-cpp">auto t = std::make_tuple(1, 2.0, "x");
 std::apply([](int a, double b, const char* c) {
-    std::println(&quot;{} {} {}&quot;, a, b, c);
+    std::println("{} {} {}", a, b, c);
 }, t);
 </code></pre>
 <h2 id="chapter-summary">Chapter Summary</h2>

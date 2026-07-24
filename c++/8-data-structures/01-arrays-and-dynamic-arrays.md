@@ -1,8 +1,3 @@
----
-title: Arrays and Dynamic Arrays
-order: 1
----
-
 # Chapter: Arrays and Dynamic Arrays
 
 **Arrays** store elements in contiguous memory — cache-friendly, indexable in O(1).
@@ -103,4 +98,4 @@ Custom dynamic arrays teach allocation; **`std::vector`** adds exception safety,
 - Placement **new** / explicit destructor for manual construction
 - Prefer **`std::vector`** unless special allocator needs
 
-**Next:** [Linked Lists](02-linked-lists.html)
+**Next:** [Linked Lists](02-linked-lists.md)

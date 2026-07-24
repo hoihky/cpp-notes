@@ -1,8 +1,3 @@
----
-title: Utility Types — optional, variant, any
-order: 4
----
-
 # Chapter: Utility Types — optional, variant, any
 
 C++17 added **sum types** and **optional values** — express absence and alternatives without pointers or magic sentinels.
@@ -123,4 +118,4 @@ std::get<1>(t);
 - **`expected`** — value or error (C++23)
 - **`any`** — type-erased value; last resort
 
-**Next:** [Strings, string_view, and format](05-strings-views-format.html)
+**Next:** [Strings, string_view, and format](05-strings-views-format.md)

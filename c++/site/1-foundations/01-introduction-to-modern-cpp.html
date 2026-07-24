@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Introduction to Modern C++ · Documentation</title>
+  <title>Introduction to Modern C++ · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -438,17 +444,17 @@
 <li><strong>Performance</strong> — Predictable memory layout, no GC pauses, SIMD, cache control</li>
 <li><strong>Portability</strong> — Runs on embedded devices through data centers</li>
 <li><strong>Ecosystem</strong> — Games, browsers, databases, ML frameworks, operating systems</li>
-<li><strong>Interoperability</strong> — Calls C APIs directly; used as the &quot;glue&quot; language</li>
+<li><strong>Interoperability</strong> — Calls C APIs directly; used as the "glue" language</li>
 </ul>
 <h2 id="compilation-model">Compilation Model</h2>
 <pre class="mermaid">flowchart LR
-    Src[.cpp / .h files] --> PP[Preprocessor]
-    PP --> Comp[Compiler front-end]
-    Comp --> IR[Optimization / IR]
-    IR --> ASM[Machine code .o]
-    ASM --> Link[Linker]
-    Lib[Libraries] --> Link
-    Link --> Exe[Executable]
+    Src[.cpp / .h files] --&gt; PP[Preprocessor]
+    PP --&gt; Comp[Compiler front-end]
+    Comp --&gt; IR[Optimization / IR]
+    IR --&gt; ASM[Machine code .o]
+    ASM --&gt; Link[Linker]
+    Lib[Libraries] --&gt; Link
+    Link --&gt; Exe[Executable]
 </pre>
 <h3 id="translation-units">Translation Units</h3>
 <p>Each <code>.cpp</code> file is compiled <strong>independently</strong> into an object file. The <strong>linker</strong> merges object files and resolves symbols.</p>
@@ -460,7 +466,7 @@ int add(int a, int b);
 int add(int a, int b) { return a + b; }
 
 // main.cpp
-#include &quot;math.hpp&quot;
+#include "math.hpp"
 int main() { return add(2, 3); }
 </code></pre>
 <p><strong>Headers</strong> (<code>.hpp</code>) declare; <strong>source</strong> (<code>.cpp</code>) defines. Use <code>#pragma once</code> or include guards to prevent duplicate definitions.</p>
@@ -482,7 +488,7 @@ int main() {
 <h2 id="headers-vs-modules-c20">Headers vs Modules (C++20+)</h2>
 <p>Traditional:</p>
 <pre><code class="language-cpp">#include &lt;vector&gt;
-#include &quot;mylib.hpp&quot;
+#include "mylib.hpp"
 </code></pre>
 <p><strong>Modules</strong> (C++20) improve compile times:</p>
 <pre><code class="language-cpp">import std.vector;  // when available from your std implementation
@@ -495,7 +501,7 @@ double pi = 3.14159;
 bool ok = true;
 char letter = 'A';
 
-auto name = std::string{&quot;Alice&quot;};  // C++11: deduce type from initializer
+auto name = std::string{"Alice"};  // C++11: deduce type from initializer
 auto x = 1 + 2;                    // int
 </code></pre>
 <p><code>auto</code> does <strong>not</strong> make C++ dynamically typed — the type is fixed at compile time.</p>
@@ -539,7 +545,7 @@ auto pred = [threshold](int x) { return x &gt; threshold; };  // capture
 <h2 id="error-handling-exceptions-vs-alternatives">Error Handling: Exceptions vs Alternatives</h2>
 <pre><code class="language-cpp">double divide(double a, double b) {
     if (b == 0.0)
-        throw std::invalid_argument(&quot;division by zero&quot;);
+        throw std::invalid_argument("division by zero");
     return a / b;
 }
 
@@ -551,7 +557,7 @@ try {
 </code></pre>
 <p>Modern alternatives:</p>
 <ul>
-<li><strong><code>std::optional&lt;T&gt;</code></strong> — value or &quot;none&quot;</li>
+<li><strong><code>std::optional&lt;T&gt;</code></strong> — value or "none"</li>
 <li><strong><code>std::expected&lt;T, E&gt;</code></strong> (C++23) — value or error</li>
 <li><strong>Error codes</strong> — common in game engines and C APIs</li>
 </ul>

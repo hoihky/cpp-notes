@@ -1,8 +1,3 @@
----
-title: Trees
-order: 4
----
-
 # Chapter: Trees
 
 **Trees** are hierarchical structures — binary search trees, heaps, and balanced trees power maps and priority queues.
@@ -139,4 +134,4 @@ public:
 - **Heap** — array-backed; `priority_queue` wrapper
 - Prefer **`std::map`/`set`** over hand-rolled balanced trees
 
-**Next:** [Hash Tables](05-hash-tables.html)
+**Next:** [Hash Tables](05-hash-tables.md)

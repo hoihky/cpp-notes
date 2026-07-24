@@ -1,8 +1,3 @@
----
-title: Debugging with CMake and IDEs
-order: 5
----
-
 # Chapter: Debugging with CMake and IDEs
 
 Building is half the job — **debugging** requires **Debug** builds, **symbols**, and IDE or debugger integration. CMake can generate everything debuggers need.
@@ -290,4 +285,4 @@ Docker: build Debug inside container with `-g`, run `gdbserver :2345 ./app`, con
 - Use **gdb** / **lldb** / **Visual Studio** when preferring CLI or native IDE
 - Enable **sanitizers** in CMake for heap and UB errors during development
 
-**Next:** Continue to [OOP — Classes and Encapsulation](../oop/01-classes-and-encapsulation.html) or revisit [Building and Best Practices](../foundations/03-building-and-best-practices.html).
+**Next:** Continue to [OOP — Classes and Encapsulation](../2-oop/01-classes-and-encapsulation.md) or revisit [Building and Best Practices](../1-foundations/03-building-and-best-practices.md).

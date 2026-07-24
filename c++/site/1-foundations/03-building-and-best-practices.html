@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Building and Best Practices · Documentation</title>
+  <title>Building and Best Practices · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -406,11 +412,11 @@
 <h2 id="cmake-quick-start">CMake Quick Start</h2>
 <p>This chapter covers <strong>conventions</strong> (layout, warnings, testing mindset). For a full cross-platform CMake track — project structure, dependencies, building on Windows/macOS/Linux, and debugging in VS Code or Visual Studio — see the dedicated <strong>CMake</strong> part:</p>
 <ol>
-<li><a href="../cmake/01-introduction-to-cmake.html">Introduction to CMake</a></li>
-<li><a href="../cmake/02-creating-a-cross-platform-project.html">Creating a Cross-Platform Project</a></li>
-<li><a href="../cmake/03-dependencies-and-modern-cmake.html">Dependencies and Modern CMake</a></li>
-<li><a href="../cmake/04-building-on-windows-macos-linux.html">Building on Windows, macOS, and Linux</a></li>
-<li><a href="../cmake/05-debugging-with-cmake-and-ides.html">Debugging with CMake and IDEs</a></li>
+<li><a href="../11-cmake/01-introduction-to-cmake.html">Introduction to CMake</a></li>
+<li><a href="../11-cmake/02-creating-a-cross-platform-project.html">Creating a Cross-Platform Project</a></li>
+<li><a href="../11-cmake/03-dependencies-and-modern-cmake.html">Dependencies and Modern CMake</a></li>
+<li><a href="../11-cmake/04-building-on-windows-macos-linux.html">Building on Windows, macOS, and Linux</a></li>
+<li><a href="../11-cmake/05-debugging-with-cmake-and-ides.html">Debugging with CMake and IDEs</a></li>
 </ol>
 <p>Minimal example to verify your toolchain:</p>
 <pre><code class="language-cmake">cmake_minimum_required(VERSION 3.20)
@@ -453,7 +459,7 @@ cmake --build build
 </tr>
 </tbody>
 </table>
-<pre><code class="language-cmake">if(CMAKE_CXX_COMPILER_ID MATCHES &quot;GNU|Clang&quot;)
+<pre><code class="language-cmake">if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(mylib PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 </code></pre>
@@ -540,7 +546,7 @@ private:
 };
 
 void print(const Buffer&amp; b) {  // promise not to modify
-    std::println(&quot;{}&quot;, b.size());
+    std::println("{}", b.size());
 }
 </code></pre>
 <p>Const objects may call only const member functions.</p>
@@ -553,7 +559,7 @@ void print(const Buffer&amp; b) {  // promise not to modify
 <p><code>noexcept</code> enables optimizations (e.g., <code>vector</code> move on grow) and documents failure guarantees.</p>
 <h2 id="include-order">Include Order</h2>
 <pre><code class="language-cpp">// 1. Matching header
-#include &quot;mylib/widget.hpp&quot;
+#include "mylib/widget.hpp"
 
 // 2. C system headers
 #include &lt;cstdint&gt;
@@ -566,7 +572,7 @@ void print(const Buffer&amp; b) {  // promise not to modify
 #include &lt;fmt/core.h&gt;
 
 // 5. Other project headers
-#include &quot;mylib/detail/internal.hpp&quot;
+#include "mylib/detail/internal.hpp"
 </code></pre>
 <h2 id="static-analysis-and-formatting">Static Analysis and Formatting</h2>
 <ul>
@@ -582,11 +588,11 @@ ColumnLimit: 100
 <h2 id="testing">Testing</h2>
 <pre><code class="language-cpp">// test_widget.cpp with GoogleTest
 #include &lt;gtest/gtest.h&gt;
-#include &quot;mylib/widget.hpp&quot;
+#include "mylib/widget.hpp"
 
 TEST(Widget, StoresName) {
-    Widget w{&quot;alpha&quot;};
-    EXPECT_EQ(w.name(), &quot;alpha&quot;);
+    Widget w{"alpha"};
+    EXPECT_EQ(w.name(), "alpha");
 }
 </code></pre>
 <p>Test <strong>behavior</strong>, not implementation details. Prefer dependency injection over <code>friend</code> for test hooks.</p>
@@ -606,7 +612,7 @@ class Widget {
 <li>Design headers for minimal coupling; initialize everything</li>
 <li>Automate format, lint, and tests in CI</li>
 </ul>
-<p><strong>Next:</strong> <a href="../cmake/01-introduction-to-cmake.html">Introduction to CMake</a> — then <a href="../oop/01-classes-and-encapsulation.html">Classes and Encapsulation</a></p>
+<p><strong>Next:</strong> <a href="../11-cmake/01-introduction-to-cmake.html">Introduction to CMake</a> — then <a href="../2-oop/01-classes-and-encapsulation.html">Classes and Encapsulation</a></p>
 </div>
           <footer class="doc-footer">
             <p>Generated by <strong>MDWeb</strong></p>

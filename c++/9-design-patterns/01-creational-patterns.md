@@ -1,8 +1,3 @@
----
-title: Creational Patterns
-order: 1
----
-
 # Chapter: Creational Patterns
 
 **Creational patterns** control how objects are instantiated — hiding construction complexity and enforcing single instances or families of related objects.
@@ -152,4 +147,4 @@ std::unique_ptr<Widget> create_widget(WidgetConfig cfg) {
 - **Builder** — fluent multi-step construction
 - Use **`make_unique`** in factory functions
 
-**Next:** [Structural Patterns](02-structural-patterns.html)
+**Next:** [Structural Patterns](02-structural-patterns.md)

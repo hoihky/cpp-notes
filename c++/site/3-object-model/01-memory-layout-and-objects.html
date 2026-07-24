@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Memory Layout and Objects · Documentation</title>
+  <title>Memory Layout and Objects · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -544,7 +550,7 @@ constexpr std::size_t a = alignof(double);  // often 8
 <h2 id="placement-new">Placement New</h2>
 <p>Construct object at <strong>existing</strong> memory:</p>
 <pre><code class="language-cpp">alignas(std::string) std::byte buffer[sizeof(std::string)];
-std::string* s = new (buffer) std::string{&quot;hello&quot;};
+std::string* s = new (buffer) std::string{"hello"};
 s-&gt;~string();  // must destroy manually — no delete
 </code></pre>
 <p>Used in allocators, embedded systems, and <code>std::optional</code>-style storage.</p>

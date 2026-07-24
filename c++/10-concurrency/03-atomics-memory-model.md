@@ -1,8 +1,3 @@
----
-title: Atomics and Memory Model
-order: 3
----
-
 # Chapter: Atomics and Memory Model
 
 **Atomics** provide lock-free operations on single variables with defined **memory ordering** semantics.
@@ -100,4 +95,4 @@ struct alignas(64) PaddedCounter {
 - **`compare_exchange`** for lock-free algorithms
 - Prevent **data races** — UB in C++
 
-**Next:** [Coroutines and std::execution](04-coroutines-and-execution.html)
+**Next:** [Coroutines and std::execution](04-coroutines-and-execution.md)

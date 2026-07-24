@@ -1,8 +1,3 @@
----
-title: Template Metaprogramming
-order: 5
----
-
 # Chapter: Template Metaprogramming
 
 **Template metaprogramming (TMP)** runs computation at **compile time** — zero runtime cost for results known from types and constants.
@@ -97,4 +92,4 @@ Static reflection will reduce boilerplate TMP for serialization and enum mapping
 - **`if constexpr`** simplifies compile-time branches
 - Use **`constexpr`** algorithms when values suffice; TMP for type-level logic
 
-**Next:** [Threads, Futures, and async](../concurrency/01-threads-futures-async.html)
+**Next:** [Threads, Futures, and async](../10-concurrency/01-threads-futures-async.md)

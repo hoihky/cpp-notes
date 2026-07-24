@@ -1,8 +1,3 @@
----
-title: Graphs
-order: 6
----
-
 # Chapter: Graphs
 
 A **graph** G = (V, E) — vertices and edges. Model networks, dependencies, maps, and social graphs.
@@ -179,4 +174,4 @@ public:
 - **Dijkstra** — weighted shortest paths with `priority_queue`
 - **Topo sort** — DAG dependencies; **union-find** — connectivity/MST
 
-**Congratulations** — you have completed the Modern C++ tutorial core curriculum. Revisit [index](../index.html) for the full map.
+**Congratulations** — you have completed the Modern C++ tutorial core curriculum. Revisit [index](../index.md) for the full map.

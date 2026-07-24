@@ -1,8 +1,3 @@
----
-title: Construction, Destruction, and Lifetime
-order: 3
----
-
 # Chapter: Construction, Destruction, and Lifetime
 
 C++ guarantees a precise **order** for constructing and destroying objects. Violating lifetime rules causes undefined behavior.
@@ -133,4 +128,4 @@ Never `delete` through base pointer without virtual destructor.
 - NRVO/copy elision avoids redundant moves
 - Respect **object lifetime** — no dangling references
 
-**Next:** [Casting and RTTI](04-casting-and-rtti.html)
+**Next:** [Casting and RTTI](04-casting-and-rtti.md)

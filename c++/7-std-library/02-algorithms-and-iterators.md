@@ -1,8 +1,3 @@
----
-title: Algorithms and Iterators
-order: 2
----
-
 # Chapter: Algorithms and Iterators
 
 STL **algorithms** operate on **iterator ranges** — half-open `[begin, end)` — decoupling logic from container type.
@@ -100,4 +95,4 @@ Parallel versions — require thread-safe element access.
 - Match iterator category to algorithm requirements
 - C++20 **`std::erase`** simplifies removal
 
-**Next:** [Ranges (C++20)](03-ranges-cpp20.html)
+**Next:** [Ranges (C++20)](03-ranges-cpp20.md)

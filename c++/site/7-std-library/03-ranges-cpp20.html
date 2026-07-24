@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ranges (C++20) · Documentation</title>
+  <title>Ranges (C++20) · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -397,7 +403,7 @@ auto evens = v
     | std::views::transform([](int n) { return n * n; });
 
 for (int x : evens) {
-    std::println(&quot;{}&quot;, x);  // 4, 16, 36
+    std::println("{}", x);  // 4, 16, 36
 }
 </code></pre>
 <p><strong>Lazy</strong> — work done per iteration, not upfront.</p>
@@ -436,7 +442,7 @@ auto iota = std::views::iota(0, 10);  // 0..9
 </code></pre>
 <h2 id="stdranges-algorithms"><code>std::ranges</code> Algorithms</h2>
 <pre><code class="language-cpp">std::ranges::sort(v);
-std::ranges::copy(evens, std::ostream_iterator&lt;int&gt;(std::cout, &quot; &quot;));
+std::ranges::copy(evens, std::ostream_iterator&lt;int&gt;(std::cout, " "));
 
 bool ok = std::ranges::all_of(v, [](int n) { return n &gt; 0; });
 </code></pre>
@@ -446,7 +452,7 @@ bool ok = std::ranges::all_of(v, [](int n) { return n &gt; 0; });
 <h2 id="range-concepts">Range Concepts</h2>
 <pre><code class="language-cpp">template&lt;std::ranges::range R&gt;
 void print_all(R&amp;&amp; r) {
-    for (auto&amp;&amp; x : r) std::println(&quot;{}&quot;, x);
+    for (auto&amp;&amp; x : r) std::println("{}", x);
 }
 </code></pre>
 <h2 id="stdspan-c20-non-owning-view"><code>std::span</code> (C++20) — Non-Owning View</h2>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Utility Types — optional, variant, any · Documentation</title>
+  <title>Utility Types — optional, variant, any · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -396,8 +402,8 @@ std::optional&lt;int&gt; parse_int(std::string_view s) {
     }
 }
 
-if (auto v = parse_int(&quot;42&quot;)) {
-    std::println(&quot;{}&quot;, *v);
+if (auto v = parse_int("42")) {
+    std::println("{}", *v);
 }
 
 std::optional&lt;Widget&gt; ow;
@@ -434,14 +440,14 @@ using Value = std::variant&lt;int, double, std::string&gt;;
 
 Value v = 42;
 v = 3.14;
-v = &quot;hello&quot;;
+v = "hello";
 
 std::visit([](auto&amp;&amp; arg) {
     using T = std::decay_t&lt;decltype(arg)&gt;;
     if constexpr (std::is_same_v&lt;T, int&gt;)
-        std::println(&quot;int {}&quot;, arg);
+        std::println("int {}", arg);
     else if constexpr (std::is_same_v&lt;T, std::string&gt;)
-        std::println(&quot;str {}&quot;, arg);
+        std::println("str {}", arg);
 }, v);
 
 std::get&lt;std::string&gt;(v);
@@ -458,30 +464,30 @@ if (std::holds_alternative&lt;ErrorCode&gt;(r)) { /* handle */ }
 <pre><code class="language-cpp">#include &lt;any&gt;
 
 std::any a = 42;
-a = std::string{&quot;hi&quot;};
+a = std::string{"hi"};
 
 if (a.type() == typeid(int))
-    std::println(&quot;{}&quot;, std::any_cast&lt;int&gt;(a));
+    std::println("{}", std::any_cast&lt;int&gt;(a));
 </code></pre>
 <p>Any <strong>copyable</strong> type; heap allocation typical. Slower than <code>variant</code> — use when set of types is open.</p>
 <h2 id="stdexpectedt-e-c23"><code>std::expected&lt;T, E&gt;</code> (C++23)</h2>
 <pre><code class="language-cpp">#include &lt;expected&gt;
 
 std::expected&lt;int, std::string&gt; div(int a, int b) {
-    if (b == 0) return std::unexpected(&quot;div by zero&quot;);
+    if (b == 0) return std::unexpected("div by zero");
     return a / b;
 }
 
 if (auto r = div(10, 2)) {
-    std::println(&quot;{}&quot;, *r);
+    std::println("{}", *r);
 } else {
-    std::println(&quot;err: {}&quot;, r.error());
+    std::println("err: {}", r.error());
 }
 </code></pre>
 <h2 id="stdpair-stdtuple"><code>std::pair</code> / <code>std::tuple</code></h2>
 <pre><code class="language-cpp">auto [key, value] = *map.begin();  // structured bindings
 
-std::tuple&lt;int, std::string, double&gt; t{1, &quot;a&quot;, 3.14};
+std::tuple&lt;int, std::string, double&gt; t{1, "a", 3.14};
 std::get&lt;1&gt;(t);
 </code></pre>
 <h2 id="chapter-summary">Chapter Summary</h2>

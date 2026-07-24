@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interfaces and Abstract Classes · Documentation</title>
+  <title>Interfaces and Abstract Classes · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -397,7 +403,7 @@ public:
 class ConsoleLogger : public ILogger {
 public:
     void log(std::string_view message) override {
-        std::println(&quot;[console] {}&quot;, message);
+        std::println("[console] {}", message);
     }
 };
 </code></pre>
@@ -451,7 +457,7 @@ public:
         : repo_{repo}, logger_{logger} {}
 
     void register_user(std::string name) {
-        logger_.log(&quot;registering &quot; + name);
+        logger_.log("registering " + name);
         repo_.save(User{std::move(name)});
     }
 };

@@ -1,8 +1,3 @@
----
-title: chrono, filesystem, span
-order: 6
----
-
 # Chapter: chrono, filesystem, span
 
 Essential C++11/17/20 utilities for **time**, **paths**, and **array views**.
@@ -106,4 +101,4 @@ std::println("read {} bytes in {} ms", chunk.size(), ms.count());
 - **`filesystem`** — portable path operations
 - **`span`** — non-owning array view; prefer over raw pointer + size
 
-**Next:** [Template Fundamentals](../templates/01-template-fundamentals.html)
+**Next:** [Template Fundamentals](../6-templates/01-template-fundamentals.md)

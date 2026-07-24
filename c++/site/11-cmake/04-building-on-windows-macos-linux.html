@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Building on Windows, macOS, and Linux · Documentation</title>
+  <title>Building on Windows, macOS, and Linux · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -478,14 +484,14 @@ brew install cmake ninja
 
 cmake -B build -G Ninja \
   -DCMAKE_BUILD_TYPE=Debug \
-  -DCMAKE_OSX_ARCHITECTURES=&quot;arm64&quot;   # or x86_64 for Intel Mac
+  -DCMAKE_OSX_ARCHITECTURES="arm64"   # or x86_64 for Intel Mac
 
 cmake --build build
 ./build/calc_app
 </code></pre>
 <h3 id="universal-binary-apple-silicon-intel">Universal Binary (Apple Silicon + Intel)</h3>
 <pre><code class="language-bash">cmake -B build -G Ninja \
--DCMAKE_OSX_ARCHITECTURES=&quot;arm64;x86_64&quot;
+-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
 </code></pre>
 <h3 id="xcode-generator-ide-on-macos">Xcode Generator (IDE on macOS)</h3>
 <pre><code class="language-bash">cmake -B build-xcode -G Xcode
@@ -494,13 +500,13 @@ open build-xcode/CalcApp.xcodeproj
 </code></pre>
 <h2 id="windows-visual-studio-msvc">Windows (Visual Studio + MSVC)</h2>
 <h3 id="option-a-visual-studio-generator-ide-workflow">Option A: Visual Studio Generator (IDE workflow)</h3>
-<pre><code class="language-powershell">cmake -B build -G &quot;Visual Studio 17 2022&quot; -A x64
+<pre><code class="language-powershell">cmake -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Debug
 .\build\Debug\calc_app.exe
 </code></pre>
 <p>Open <code>build\CalcApp.sln</code> in Visual Studio for GUI build/debug.</p>
 <h3 id="option-b-ninja-msvc-fast-command-line">Option B: Ninja + MSVC (fast command line)</h3>
-<p>Open <strong>&quot;x64 Native Tools Command Prompt for VS 2022&quot;</strong> (sets <code>cl.exe</code> in PATH):</p>
+<p>Open <strong>"x64 Native Tools Command Prompt for VS 2022"</strong> (sets <code>cl.exe</code> in PATH):</p>
 <pre><code class="language-powershell">cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 .\build\calc_app.exe

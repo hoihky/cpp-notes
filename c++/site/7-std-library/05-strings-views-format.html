@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Strings, string_view, and format · Documentation</title>
+  <title>Strings, string_view, and format · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -388,11 +394,11 @@
 <h2 id="stdstring"><code>std::string</code></h2>
 <pre><code class="language-cpp">#include &lt;string&gt;
 
-std::string s = &quot;hello&quot;;
-s += &quot; world&quot;;
-s.append(&quot;!&quot;);
+std::string s = "hello";
+s += " world";
+s.append("!");
 s.substr(0, 5);
-s.find(&quot;world&quot;);
+s.find("world");
 
 for (char c : s) { /* ... */ }
 </code></pre>
@@ -402,11 +408,11 @@ for (char c : s) { /* ... */ }
 <pre><code class="language-cpp">#include &lt;string_view&gt;
 
 void print(std::string_view sv) {
-    std::println(&quot;{}&quot;, sv);  // no copy from string or literal
+    std::println("{}", sv);  // no copy from string or literal
 }
 
-print(&quot;literal&quot;);
-print(std::string{&quot;temp&quot;});  // OK — string lives through call
+print("literal");
+print(std::string{"temp"});  // OK — string lives through call
 
 std::string big = load_file();
 std::string_view piece{big.data(), 10};  // view into big — must outlive use
@@ -416,20 +422,20 @@ std::string_view piece{big.data(), 10};  // view into big — must outlive use
 <pre><code class="language-cpp">#include &lt;format&gt;
 #include &lt;print&gt;
 
-std::string msg = std::format(&quot;Hello, {}! Answer={}&quot;, &quot;world&quot;, 42);
-std::println(&quot;{:&gt;8.2f}&quot;, 3.14159);  // width 8, 2 decimals
+std::string msg = std::format("Hello, {}! Answer={}", "world", 42);
+std::println("{:&gt;8.2f}", 3.14159);  // width 8, 2 decimals
 
 struct Point { int x, y; };
 template&lt;&gt;
 struct std::formatter&lt;Point&gt; : std::formatter&lt;std::string&gt; {
     auto format(Point p, std::format_context&amp; ctx) const {
-        return std::format_to(ctx.out(), &quot;({}, {})&quot;, p.x, p.y);
+        return std::format_to(ctx.out(), "({}, {})", p.x, p.y);
     }
 };
 </code></pre>
 <p>Type-safe vs <code>printf</code> format string bugs.</p>
 <h2 id="conversion">Conversion</h2>
-<pre><code class="language-cpp">int n = std::stoi(&quot;42&quot;);
+<pre><code class="language-cpp">int n = std::stoi("42");
 std::string s = std::to_string(3.14);
 
 // C++17
@@ -441,7 +447,7 @@ if (auto opt = std::from_chars(sv.data(), sv.data() + sv.size(), n);
 <p><code>std::string</code> is byte-oriented. Unicode text may use <code>char8_t</code> / <code>std::u8string</code> (C++20) or external libraries (ICU, utf8cpp).</p>
 <h2 id="stdregex"><code>std::regex</code></h2>
 <pre><code class="language-cpp">#include &lt;regex&gt;
-std::regex re{R&quot;(\d+)&quot;};
+std::regex re{R"(\d+)"};
 if (std::regex_search(text, match, re)) { /* ... */ }
 </code></pre>
 <p>Heavy — consider RE2 or other libs for production.</p>

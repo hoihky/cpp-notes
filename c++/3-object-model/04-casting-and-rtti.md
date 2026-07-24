@@ -1,8 +1,3 @@
----
-title: Casting and RTTI
-order: 4
----
-
 # Chapter: Casting and RTTI
 
 C++ provides **four named casts** and **RTTI** (Run-Time Type Information) for safe-ish downcasting and type queries. Prefer alternatives when possible.
@@ -118,4 +113,4 @@ RTTI adds binary size and virtual table metadata — some embedded builds disabl
 - Avoid **`reinterpret_cast`** unless you are implementing allocators/drivers
 - **`typeid`** / **`std::any`** for runtime type queries; prefer `variant` when possible
 
-**Next:** [Value Categories](move-semantics/01-value-categories.html)
+**Next:** [Value Categories](../4-move-semantics/01-value-categories.md)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Threads, Futures, and async · Documentation</title>
+  <title>Threads, Futures, and async · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -390,12 +396,12 @@
 #include &lt;iostream&gt;
 
 void worker(int id) {
-    std::println(&quot;thread {}&quot;, id);
+    std::println("thread {}", id);
 }
 
 int main() {
     std::thread t1{worker, 1};
-    std::thread t2{[] { std::println(&quot;lambda thread&quot;); }};
+    std::thread t2{[] { std::println("lambda thread"); }};
 
     t1.join();   // wait for completion
     t2.join();
@@ -405,7 +411,7 @@ int main() {
 <h2 id="passing-arguments">Passing Arguments</h2>
 <pre><code class="language-cpp">void process(std::string s, int n);
 
-std::string data = &quot;payload&quot;;
+std::string data = "payload";
 std::thread t{process, std::move(data), 42};
 // data moved — empty in main thread
 </code></pre>
@@ -462,7 +468,7 @@ std::thread{[&amp;prom] {
     prom.set_value(42);
 }}.detach();
 
-std::println(&quot;{}&quot;, fut.get());
+std::println("{}", fut.get());
 </code></pre>
 <h2 id="stdpackaged_task"><code>std::packaged_task</code></h2>
 <pre><code class="language-cpp">std::packaged_task&lt;int(int, int)&gt; task{[](int a, int b) { return a + b; }};

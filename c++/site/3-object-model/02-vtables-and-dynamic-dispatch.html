@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vtables and Dynamic Dispatch · Documentation</title>
+  <title>Vtables and Dynamic Dispatch · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -388,13 +394,13 @@
 <h2 id="how-a-virtual-call-works">How a Virtual Call Works</h2>
 <pre><code class="language-cpp">class Animal {
 public:
-    virtual void speak() const { std::println(&quot;...&quot;); }
+    virtual void speak() const { std::println("..."); }
     virtual ~Animal() = default;
 };
 
 class Dog : public Animal {
 public:
-    void speak() const override { std::println(&quot;woof&quot;); }
+    void speak() const override { std::println("woof"); }
 };
 
 void listen(const Animal&amp; a) {
@@ -407,9 +413,9 @@ void listen(const Animal&amp; a) {
     participant VTable as Dog vtable
     participant Fn as Dog::speak
 
-    Code->>Obj: read vptr
-    Obj->>VTable: lookup speak slot
-    VTable->>Fn: call
+    Code-&gt;&gt;Obj: read vptr
+    Obj-&gt;&gt;VTable: lookup speak slot
+    VTable-&gt;&gt;Fn: call
 </pre>
 <ol>
 <li>Object's <strong>vptr</strong> points to class's <strong>vtable</strong></li>

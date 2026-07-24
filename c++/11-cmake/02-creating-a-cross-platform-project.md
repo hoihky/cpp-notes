@@ -1,8 +1,3 @@
----
-title: Creating a Cross-Platform Project
-order: 2
----
-
 # Chapter: Creating a Cross-Platform Project
 
 This chapter walks through building a **realistic multi-file C++ project** with a static library, executable, tests, and headers — all from CMake, on any OS.
@@ -284,4 +279,4 @@ Other projects can `find_package(CalcApp)` after install.
 - Use `MSVC` vs `else()` for portable compiler flags
 - `enable_testing()` + `add_test()` + `ctest` for CI
 
-**Next:** [Dependencies and Modern CMake](03-dependencies-and-modern-cmake.html)
+**Next:** [Dependencies and Modern CMake](03-dependencies-and-modern-cmake.md)

@@ -1,8 +1,3 @@
----
-title: Coroutines and std::execution
-order: 4
----
-
 # Chapter: Coroutines and std::execution
 
 C++20 **coroutines** suspend/resume functions. C++26 **`std::execution`** unifies async with sender/receiver.
@@ -117,4 +112,4 @@ Requires thread-safe element access; distinct from `std::execution` C++26 framew
 - **`std::execution`** (C++26) — sender/receiver async model
 - Match tool to problem: threads for CPU, coroutines for I/O, execution for composition
 
-**Next:** [Creational Patterns](../design-patterns/01-creational-patterns.html)
+**Next:** [Creational Patterns](../9-design-patterns/01-creational-patterns.md)

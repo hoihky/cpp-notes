@@ -1,8 +1,3 @@
----
-title: Introduction to Modern C++
-order: 1
----
-
 # Chapter 1: Introduction to Modern C++
 
 C++ is a multi-paradigm language: procedural, object-oriented, generic, and functional. **Modern C++** (C++11 and later) transformed how we write it — safer, clearer, and often faster than legacy styles.
@@ -236,4 +231,4 @@ if (std::any_of(v.begin(), v.end(), pred)) { /* ... */ }
 - Use `auto`, lambdas, `nullptr`, uniform initialization, range-for
 - Next: how each standard from C++11 to C++26 built on these ideas
 
-**Next:** [Evolution from C++11 to C++26](02-evolution-cpp11-to-cpp26.html)
+**Next:** [Evolution from C++11 to C++26](02-evolution-cpp11-to-cpp26.md)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hash Tables · Documentation</title>
+  <title>Hash Tables · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -387,9 +393,9 @@
 <p><strong>Hash tables</strong> offer average <strong>O(1)</strong> insert, lookup, and erase — backing <code>std::unordered_map</code> and <code>std::unordered_set</code>.</p>
 <h2 id="core-idea">Core Idea</h2>
 <pre class="mermaid">flowchart LR
-    Key[key] --> Hash[hash function]
-    Hash --> Index[bucket index]
-    Index --> Bucket[chain or open addressing]
+    Key[key] --&gt; Hash[hash function]
+    Hash --&gt; Index[bucket index]
+    Index --&gt; Bucket[chain or open addressing]
 </pre>
 <ol>
 <li><strong>Hash</strong> key → <code>size_t</code></li>
@@ -456,8 +462,8 @@ word_count.reserve(10000);
 for (const auto&amp; word : words)
     ++word_count[word];
 
-word_count.insert({&quot;key&quot;, 42});
-auto it = word_count.find(&quot;key&quot;);
+word_count.insert({"key", 42});
+auto it = word_count.find("key");
 </code></pre>
 <h2 id="custom-key-requirements">Custom Key Requirements</h2>
 <pre><code class="language-cpp">struct Point { int x, y; };

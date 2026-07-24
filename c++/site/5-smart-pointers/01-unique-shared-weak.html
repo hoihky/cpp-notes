@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>unique_ptr, shared_ptr, weak_ptr · Documentation</title>
+  <title>unique_ptr, shared_ptr, weak_ptr · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -423,7 +429,7 @@ auto q = std::move(p);  // transfer ownership
 </table>
 <h3 id="custom-deleter">Custom Deleter</h3>
 <pre><code class="language-cpp">auto file = std::unique_ptr&lt;FILE, decltype(&amp;fclose)&gt;{
-    fopen(&quot;data.txt&quot;, &quot;r&quot;),
+    fopen("data.txt", "r"),
     &amp;fclose
 };
 </code></pre>
@@ -433,7 +439,7 @@ arr[0] = 1;  // C++11 — no make_unique for array until C++14 partial / use vec
 </code></pre>
 <p>Prefer <code>std::vector</code> over <code>unique_ptr&lt;T[]&gt;</code> unless interfacing with C APIs.</p>
 <h2 id="stdshared_ptr-shared-ownership"><code>std::shared_ptr</code> — Shared Ownership</h2>
-<pre><code class="language-cpp">auto a = std::make_shared&lt;Widget&gt;(&quot;gui&quot;);
+<pre><code class="language-cpp">auto a = std::make_shared&lt;Widget&gt;("gui");
 std::shared_ptr&lt;Widget&gt; b = a;  // refcount = 2
 
 b.reset();  // refcount = 1
@@ -458,8 +464,8 @@ if (auto locked = w.lock()) {
 </code></pre>
 <p><code>expired()</code> checks if object gone without locking.</p>
 <h2 id="make_unique-make_shared"><code>make_unique</code> / <code>make_shared</code></h2>
-<pre><code class="language-cpp">auto u = std::make_unique&lt;Widget&gt;(1, &quot;x&quot;);
-auto s = std::make_shared&lt;Widget&gt;(1, &quot;x&quot;);
+<pre><code class="language-cpp">auto u = std::make_unique&lt;Widget&gt;(1, "x");
+auto s = std::make_shared&lt;Widget&gt;(1, "x");
 </code></pre>
 <p><strong>Always prefer</strong> over <code>new</code> — exception-safe, concise.</p>
 <h2 id="ownership-guidelines">Ownership Guidelines</h2>

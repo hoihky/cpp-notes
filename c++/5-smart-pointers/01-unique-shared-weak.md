@@ -1,8 +1,3 @@
----
-title: unique_ptr, shared_ptr, weak_ptr
-order: 1
----
-
 # Chapter: unique_ptr, shared_ptr, weak_ptr
 
 Smart pointers encode **ownership** in the type system, pairing with RAII to eliminate most `delete` calls.
@@ -139,4 +134,4 @@ auto self = c->get_ptr();
 - **`weak_ptr`** — break cycles; `lock()` to use temporarily
 - **`make_unique` / `make_shared`** — no naked `new`
 
-**Next:** [RAII and Resource Management](02-raii-and-resource-management.html)
+**Next:** [RAII and Resource Management](02-raii-and-resource-management.md)

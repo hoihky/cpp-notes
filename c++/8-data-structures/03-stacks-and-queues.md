@@ -1,8 +1,3 @@
----
-title: Stacks and Queues
-order: 3
----
-
 # Chapter: Stacks and Queues
 
 **Stacks** (LIFO) and **queues** (FIFO) are fundamental abstract data types with simple implementations.
@@ -122,4 +117,4 @@ std::priority_queue<int, std::vector<int>, std::greater<int>> min_pq;
 - **Priority queue** — binary heap via `std::priority_queue`
 - **Ring buffer** — fixed-size zero-allocation queue
 
-**Next:** [Trees](04-trees.html)
+**Next:** [Trees](04-trees.md)

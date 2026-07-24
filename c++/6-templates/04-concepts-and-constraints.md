@@ -1,8 +1,3 @@
----
-title: Concepts and Constraints (C++20)
-order: 4
----
-
 # Chapter: Concepts and Constraints (C++20)
 
 **Concepts** name requirements on template parameters — clearer errors and self-documenting generic code.
@@ -110,4 +105,4 @@ error: constraint 'Sortable<T>' not satisfied
 - Use **standard concepts** from `<concepts>` and `<ranges>`
 - Prefer concepts over SFINAE for new code
 
-**Next:** [Template Metaprogramming](05-template-metaprogramming.html)
+**Next:** [Template Metaprogramming](05-template-metaprogramming.md)

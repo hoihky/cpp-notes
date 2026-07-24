@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evolution from C++11 to C++26 · Documentation</title>
+  <title>Evolution from C++11 to C++26 · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -386,7 +392,7 @@
           <div class="doc-body"><h1 id="chapter-2-evolution-from-c11-to-c26">Chapter 2: Evolution from C<ins>11 to C</ins>26</h1>
 <p>Understanding <strong>what each standard added</strong> helps you read real-world codebases and choose the right feature for each problem.</p>
 <h2 id="c11-the-big-bang">C++11 — The Big Bang</h2>
-<p>C<ins>11 was the largest change since C</ins>98. Treat it as the baseline for &quot;modern C++.&quot;</p>
+<p>C<ins>11 was the largest change since C</ins>98. Treat it as the baseline for "modern C++."</p>
 <h3 id="language-features">Language Features</h3>
 <table class="table">
 <thead>
@@ -451,7 +457,7 @@
 </code></pre>
 <p><strong>Example — move semantics birth:</strong></p>
 <pre><code class="language-cpp">std::vector&lt;std::string&gt; make_names() {
-    std::vector&lt;std::string&gt; v{&quot;Alice&quot;, &quot;Bob&quot;};
+    std::vector&lt;std::string&gt; v{"Alice", "Bob"};
     return v;  // C++11: move, not copy (NRVO may elide entirely)
 }
 </code></pre>
@@ -485,11 +491,11 @@
 <h2 id="c17-practical-abstractions">C++17 — Practical Abstractions</h2>
 <h3 id="language">Language</h3>
 <pre><code class="language-cpp">// Structured bindings
-std::map&lt;std::string, int&gt; m{{&quot;a&quot;, 1}};
+std::map&lt;std::string, int&gt; m{{"a", 1}};
 for (const auto&amp; [key, value] : m) { /* ... */ }
 
 // if with initializer
-if (auto it = m.find(&quot;x&quot;); it != m.end()) { /* use it */ }
+if (auto it = m.find("x"); it != m.end()) { /* use it */ }
 
 // Class template argument deduction (CTAD)
 std::pair p{1, 2.0};  // pair&lt;int, double&gt;
@@ -503,7 +509,7 @@ std::pair p{1, 2.0};  // pair&lt;int, double&gt;
 
 std::optional&lt;int&gt; parse(std::string_view s);
 std::variant&lt;int, std::string&gt; v = 42;
-std::filesystem::path p = &quot;/tmp/data.txt&quot;;
+std::filesystem::path p = "/tmp/data.txt";
 </code></pre>
 <p><strong><code>std::string_view</code></strong> — non-owning view into string data; avoids copies in APIs.</p>
 <h2 id="c20-major-paradigm-extensions">C++20 — Major Paradigm Extensions</h2>
@@ -577,11 +583,11 @@ auto evens = v | std::views::filter([](int n){ return n % 2 == 0; })
 </tbody>
 </table>
 <pre><code class="language-cpp">#include &lt;print&gt;
-std::println(&quot;Hello, {}!&quot;, &quot;world&quot;);
+std::println("Hello, {}!", "world");
 
 #include &lt;expected&gt;
 std::expected&lt;int, std::string&gt; div(int a, int b) {
-    if (b == 0) return std::unexpected(&quot;zero&quot;);
+    if (b == 0) return std::unexpected("zero");
     return a / b;
 }
 </code></pre>

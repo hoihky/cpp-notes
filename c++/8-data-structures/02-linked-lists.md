@@ -1,8 +1,3 @@
----
-title: Linked Lists
-order: 2
----
-
 # Chapter: Linked Lists
 
 **Linked lists** chain nodes with pointers — O(1) insert/erase at known position, no reallocation, poor cache locality.
@@ -101,4 +96,4 @@ Singly linked, minimal size — use when only forward traversal and size matters
 - **`std::list`** / **`forward_list`** for standard implementations
 - Prefer **`vector`** unless you need stable addresses or frequent middle splice
 
-**Next:** [Stacks and Queues](03-stacks-and-queues.html)
+**Next:** [Stacks and Queues](03-stacks-and-queues.md)

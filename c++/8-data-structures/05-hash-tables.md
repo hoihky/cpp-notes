@@ -1,8 +1,3 @@
----
-title: Hash Tables
-order: 5
----
-
 # Chapter: Hash Tables
 
 **Hash tables** offer average **O(1)** insert, lookup, and erase — backing `std::unordered_map` and `std::unordered_set`.
@@ -133,4 +128,4 @@ Probing sequences (linear, quadratic) store entries in table array — better ca
 - Use **`std::unordered_map`** with custom hash/eq for composite keys
 - Choose **`map`** when sorted iteration needed
 
-**Next:** [Graphs](06-graphs.html)
+**Next:** [Graphs](06-graphs.md)

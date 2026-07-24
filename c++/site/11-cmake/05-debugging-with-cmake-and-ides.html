@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Debugging with CMake and IDEs · Documentation</title>
+  <title>Debugging with CMake and IDEs · Modern C++</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="../index.html" class="brand">Documentation</a>
+      <a href="../index.html" class="brand">Modern C++</a>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
       </div>
@@ -374,6 +374,12 @@
                             
                         </li>
                         
+                        <li class="nav-item depth-0">
+                          
+                            <span class="nav-group">site</span>
+                            
+                        </li>
+                        
           </ul>
         </nav>
       </aside>
@@ -441,34 +447,34 @@ ln -sf build/compile_commands.json .   # optional: repo root for clangd
 <h2 id="vs-code-cursor-setup">VS Code / Cursor Setup</h2>
 <p><strong>.vscode/extensions.json:</strong></p>
 <pre><code class="language-json">{
-  &quot;recommendations&quot;: [&quot;ms-vscode.cpptools&quot;, &quot;llvm-vs-code-extensions.vscode-clangd&quot;]
+  "recommendations": ["ms-vscode.cpptools", "llvm-vs-code-extensions.vscode-clangd"]
 }
 </code></pre>
 <p><strong>.vscode/settings.json:</strong></p>
 <pre><code class="language-json">{
-  &quot;cmake.configureOnOpen&quot;: true,
-  &quot;cmake.buildDirectory&quot;: &quot;${workspaceFolder}/build&quot;,
-  &quot;cmake.generator&quot;: &quot;Ninja&quot;,
-  &quot;C_Cpp.default.configurationProvider&quot;: &quot;ms-vscode.cmake-tools&quot;,
-  &quot;clangd.arguments&quot;: [&quot;--compile-commands-dir=${workspaceFolder}/build&quot;]
+  "cmake.configureOnOpen": true,
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Ninja",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "clangd.arguments": ["--compile-commands-dir=${workspaceFolder}/build"]
 }
 </code></pre>
 <p>Install <strong>CMake Tools</strong> extension — status bar: Configure, Build, Debug.</p>
 <h2 id="launch.json-for-debugging">launch.json for Debugging</h2>
 <p><strong>.vscode/launch.json:</strong></p>
 <pre><code class="language-json">{
-  &quot;version&quot;: &quot;0.2.0&quot;,
-  &quot;configurations&quot;: [
+  "version": "0.2.0",
+  "configurations": [
     {
-      &quot;name&quot;: &quot;Debug calc_app&quot;,
-      &quot;type&quot;: &quot;cppdbg&quot;,
-      &quot;request&quot;: &quot;launch&quot;,
-      &quot;program&quot;: &quot;${workspaceFolder}/build/calc_app&quot;,
-      &quot;args&quot;: [],
-      &quot;cwd&quot;: &quot;${workspaceFolder}&quot;,
-      &quot;preLaunchTask&quot;: &quot;CMake: build&quot;,
-      &quot;MIMode&quot;: &quot;lldb&quot;,
-      &quot;miDebuggerPath&quot;: &quot;/usr/bin/lldb&quot;
+      "name": "Debug calc_app",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/calc_app",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "CMake: build",
+      "MIMode": "lldb",
+      "miDebuggerPath": "/usr/bin/lldb"
     }
   ]
 }
@@ -499,23 +505,23 @@ ln -sf build/compile_commands.json .   # optional: repo root for clangd
 </tr>
 </tbody>
 </table>
-<p>On Windows with MSVC, use <code>&quot;type&quot;: &quot;cppvsdbg&quot;</code> and CMake Tools' <strong>debug</strong> button — it auto-detects <code>calc_app.exe</code> under <code>build/Debug/</code>.</p>
+<p>On Windows with MSVC, use <code>"type": "cppvsdbg"</code> and CMake Tools' <strong>debug</strong> button — it auto-detects <code>calc_app.exe</code> under <code>build/Debug/</code>.</p>
 <h2 id="cmake-tools-debug-integration">CMake Tools Debug Integration</h2>
 <p><strong>CMakePresets.json</strong> with debug preset:</p>
 <pre><code class="language-json">{
-  &quot;configurePresets&quot;: [
+  "configurePresets": [
     {
-      &quot;name&quot;: &quot;debug&quot;,
-      &quot;generator&quot;: &quot;Ninja&quot;,
-      &quot;binaryDir&quot;: &quot;${sourceDir}/build&quot;,
-      &quot;cacheVariables&quot;: {
-        &quot;CMAKE_BUILD_TYPE&quot;: &quot;Debug&quot;,
-        &quot;CMAKE_EXPORT_COMPILE_COMMANDS&quot;: &quot;ON&quot;
+      "name": "debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     }
   ],
-  &quot;buildPresets&quot;: [
-    { &quot;name&quot;: &quot;debug&quot;, &quot;configurePreset&quot;: &quot;debug&quot; }
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug" }
   ]
 }
 </code></pre>
@@ -545,15 +551,15 @@ gdb --args ./build/calc_app arg1 arg2
 (lldb) frame variable
 </code></pre>
 <h3 id="msvc-windows">MSVC (Windows)</h3>
-<pre><code class="language-powershell">cmake -B build -G &quot;Visual Studio 17 2022&quot;
+<pre><code class="language-powershell">cmake -B build -G "Visual Studio 17 2022"
 cmake --build build --config Debug
 devenv build\CalcApp.sln   # open VS, F5 to debug
 </code></pre>
 <p>Or from Visual Studio: <strong>File → Open → CMake</strong> → select root <code>CMakeLists.txt</code>.</p>
 <h2 id="sanitizers-catch-memory-bugs">Sanitizers (Catch Memory Bugs)</h2>
 <h3 id="addresssanitizer-asan">AddressSanitizer (ASan)</h3>
-<pre><code class="language-cmake">if(CMAKE_CXX_COMPILER_ID MATCHES &quot;Clang|GNU&quot;)
-    option(ENABLE_ASAN &quot;Enable AddressSanitizer&quot; OFF)
+<pre><code class="language-cmake">if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
     if(ENABLE_ASAN)
         add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
         add_link_options(-fsanitize=address)
@@ -575,7 +581,7 @@ add_link_options(-fsanitize=undefined)
 )
 </code></pre>
 <pre><code class="language-cpp">#if CALC_DEBUG
-    std::cerr &lt;&lt; &quot;add(&quot; &lt;&lt; a &lt;&lt; &quot;, &quot; &lt;&lt; b &lt;&lt; &quot;)\n&quot;;
+    std::cerr &lt;&lt; "add(" &lt;&lt; a &lt;&lt; ", " &lt;&lt; b &lt;&lt; ")\n";
 #endif
 </code></pre>
 <p>Prefer structured logging libraries in production; <code>CALC_DEBUG</code> is fine for learning.</p>
@@ -619,10 +625,10 @@ target_link_options(calc PRIVATE $&lt;$&lt;CONFIG:Debug&gt;:/DEBUG&gt;)
 <h2 id="remote-attach-debugging">Remote / Attach Debugging</h2>
 <p>Attach to running process:</p>
 <pre><code class="language-json">{
-  &quot;name&quot;: &quot;Attach&quot;,
-  &quot;type&quot;: &quot;cppdbg&quot;,
-  &quot;request&quot;: &quot;attach&quot;,
-  &quot;processId&quot;: &quot;${command:pickProcess}&quot;
+  "name": "Attach",
+  "type": "cppdbg",
+  "request": "attach",
+  "processId": "${command:pickProcess}"
 }
 </code></pre>
 <p>Docker: build Debug inside container with <code>-g</code>, run <code>gdbserver :2345 ./app</code>, connect from host IDE.</p>
@@ -633,7 +639,7 @@ target_link_options(calc PRIVATE $&lt;$&lt;CONFIG:Debug&gt;:/DEBUG&gt;)
 <li>Use <strong>gdb</strong> / <strong>lldb</strong> / <strong>Visual Studio</strong> when preferring CLI or native IDE</li>
 <li>Enable <strong>sanitizers</strong> in CMake for heap and UB errors during development</li>
 </ul>
-<p><strong>Next:</strong> Continue to <a href="../oop/01-classes-and-encapsulation.html">OOP — Classes and Encapsulation</a> or revisit <a href="../foundations/03-building-and-best-practices.html">Building and Best Practices</a>.</p>
+<p><strong>Next:</strong> Continue to <a href="../2-oop/01-classes-and-encapsulation.html">OOP — Classes and Encapsulation</a> or revisit <a href="../1-foundations/03-building-and-best-practices.html">Building and Best Practices</a>.</p>
 </div>
           <footer class="doc-footer">
             <p>Generated by <strong>MDWeb</strong></p>

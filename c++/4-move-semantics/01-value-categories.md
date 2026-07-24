@@ -1,8 +1,3 @@
----
-title: Value Categories
-order: 1
----
-
 # Chapter: Value Categories
 
 **Move semantics** (C++11) rests on **value categories**: whether an expression refers to an object you can read from, move from, or both.
@@ -110,4 +105,4 @@ decltype((x)) b = x;  // int& — (x) is lvalue
 - **rvalue references** (`T&&`) enable move; `std::move` is a cast
 - Pass `const T&` for read-only; `T&&` + move for sink parameters
 
-**Next:** [Move Operations](02-move-operations.html)
+**Next:** [Move Operations](02-move-operations.md)

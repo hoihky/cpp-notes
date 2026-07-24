@@ -1,8 +1,3 @@
----
-title: Template Fundamentals
-order: 1
----
-
 # Chapter: Template Fundamentals
 
 **Templates** enable generic programming — write code once that works for many types, resolved at **compile time**.
@@ -117,4 +112,4 @@ Compile-time branch — discarded branch not instantiated.
 - Templates usually defined in **headers**
 - **`if constexpr`** for compile-time branches
 
-**Next:** [Class Templates and Specialization](02-class-templates-and-specialization.html)
+**Next:** [Class Templates and Specialization](02-class-templates-and-specialization.md)

@@ -1,8 +1,3 @@
----
-title: Rule of Zero, Five, and Six
-order: 4
----
-
 # Chapter 7: Rule of Zero, Five, and Six
 
 C++ objects that manage resources must define **special member functions** correctly. Modern style prefers **Rule of Zero** — let the compiler generate them by composing standard types.
@@ -133,4 +128,4 @@ public:
 - **Rule of Five/Six** — custom resource → define or delete all specials
 - Prefer `vector`, smart pointers over manual `new`/`delete`
 
-**Next:** [Introduction to CMake](../cmake/01-introduction-to-cmake.html) (recommended before advanced topics), then [Memory Layout](../object-model/01-memory-layout-and-objects.html) when available.
+**Next:** [Introduction to CMake](../11-cmake/01-introduction-to-cmake.md) (recommended before advanced topics), then [Memory Layout](../3-object-model/01-memory-layout-and-objects.md) when available.

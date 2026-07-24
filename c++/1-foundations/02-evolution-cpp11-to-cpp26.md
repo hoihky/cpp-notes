@@ -1,8 +1,3 @@
----
-title: Evolution from C++11 to C++26
-order: 2
----
-
 # Chapter 2: Evolution from C++11 to C++26
 
 Understanding **what each standard added** helps you read real-world codebases and choose the right feature for each problem.
@@ -249,4 +244,4 @@ timeline
 - **C++23** adds `print`, `expected`, multidimensional spans
 - **C++26** adds reflection, contracts, hardened STL, `std::execution`
 
-**Next:** [Building and Best Practices](03-building-and-best-practices.html)
+**Next:** [Building and Best Practices](03-building-and-best-practices.md)
