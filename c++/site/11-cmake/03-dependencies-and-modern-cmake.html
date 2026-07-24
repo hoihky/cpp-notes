@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dependencies and Modern CMake · Documentation</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">Documentation</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">Modern C++ Tutorial</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">1 foundations</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/01-introduction-to-modern-cpp.html" class="nav-link">Introduction to Modern C++</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/02-evolution-cpp11-to-cpp26.html" class="nav-link">Evolution from C++11 to C++26</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/03-building-and-best-practices.html" class="nav-link">Building and Best Practices</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">2 oop</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/01-classes-and-encapsulation.html" class="nav-link">Classes and Encapsulation</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/02-inheritance-and-polymorphism.html" class="nav-link">Inheritance and Polymorphism</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/03-interfaces-and-abstract-classes.html" class="nav-link">Interfaces and Abstract Classes</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/04-rule-of-zero-five-six.html" class="nav-link">Rule of Zero, Five, and Six</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">3 object model</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/01-memory-layout-and-objects.html" class="nav-link">Memory Layout and Objects</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/02-vtables-and-dynamic-dispatch.html" class="nav-link">Vtables and Dynamic Dispatch</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/03-construction-destruction-lifetime.html" class="nav-link">Construction, Destruction, and Lifetime</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/04-casting-and-rtti.html" class="nav-link">Casting and RTTI</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">4 move semantics</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/01-value-categories.html" class="nav-link">Value Categories</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/02-move-operations.html" class="nav-link">Move Operations</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/03-perfect-forwarding.html" class="nav-link">Perfect Forwarding</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">5 smart pointers</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../5-smart-pointers/01-unique-shared-weak.html" class="nav-link">unique_ptr, shared_ptr, weak_ptr</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../5-smart-pointers/02-raii-and-resource-management.html" class="nav-link">RAII and Resource Management</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">6 templates</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/01-template-fundamentals.html" class="nav-link">Template Fundamentals</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/02-class-templates-and-specialization.html" class="nav-link">Class Templates and Specialization</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/03-variadic-templates.html" class="nav-link">Variadic Templates</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/04-concepts-and-constraints.html" class="nav-link">Concepts and Constraints (C++20)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/05-template-metaprogramming.html" class="nav-link">Template Metaprogramming</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">7 std library</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/01-containers-overview.html" class="nav-link">Containers Overview</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/02-algorithms-and-iterators.html" class="nav-link">Algorithms and Iterators</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/03-ranges-cpp20.html" class="nav-link">Ranges (C++20)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/04-utility-types-optional-variant.html" class="nav-link">Utility Types — optional, variant, any</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/05-strings-views-format.html" class="nav-link">Strings, string_view, and format</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/06-chrono-filesystem-span.html" class="nav-link">chrono, filesystem, span</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">8 data structures</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/01-arrays-and-dynamic-arrays.html" class="nav-link">Arrays and Dynamic Arrays</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/02-linked-lists.html" class="nav-link">Linked Lists</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/03-stacks-and-queues.html" class="nav-link">Stacks and Queues</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/04-trees.html" class="nav-link">Trees</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/05-hash-tables.html" class="nav-link">Hash Tables</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/06-graphs.html" class="nav-link">Graphs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">9 design patterns</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/01-creational-patterns.html" class="nav-link">Creational Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/02-structural-patterns.html" class="nav-link">Structural Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/03-behavioral-patterns.html" class="nav-link">Behavioral Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/04-modern-cpp-idioms.html" class="nav-link">Modern C++ Idioms</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">10 concurrency</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/01-threads-futures-async.html" class="nav-link">Threads, Futures, and async</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/02-synchronization.html" class="nav-link">Synchronization</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/03-atomics-memory-model.html" class="nav-link">Atomics and Memory Model</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/04-coroutines-and-execution.html" class="nav-link">Coroutines and std::execution</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">11 cmake</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/01-introduction-to-cmake.html" class="nav-link">Introduction to CMake</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/02-creating-a-cross-platform-project.html" class="nav-link">Creating a Cross-Platform Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../11-cmake/03-dependencies-and-modern-cmake.html" class="nav-link">Dependencies and Modern CMake</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/04-building-on-windows-macos-linux.html" class="nav-link">Building on Windows, macOS, and Linux</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/05-debugging-with-cmake-and-ides.html" class="nav-link">Debugging with CMake and IDEs</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Dependencies and Modern CMake</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-dependencies-and-modern-cmake">Chapter: Dependencies and Modern CMake</h1>
+<p>Real projects depend on <strong>third-party libraries</strong> (fmt, Boost, OpenSSL, SDL). Modern CMake manages dependencies with <strong>targets</strong>, <code>find_package</code>, and <code>FetchContent</code>.</p>
+<h2 id="public-private-interface">PUBLIC, PRIVATE, INTERFACE</h2>
+<pre><code class="language-cmake">target_link_libraries(calc_app PRIVATE calc)
+target_include_directories(calc PUBLIC include)
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRIVATE</code></td>
+<td>Used only when building this target</td>
+</tr>
+<tr>
+<td><code>INTERFACE</code></td>
+<td>Used only by <strong>consumers</strong> of this target (header-only)</td>
+</tr>
+<tr>
+<td><code>PUBLIC</code></td>
+<td>Both this target and its consumers</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+    App[calc_app] -->|PRIVATE| Lib[calc]
+    Lib -->|PUBLIC| Std[std::filesystem via cxx_std_20]
+</pre>
+<p>If <code>calc</code> links <code>PUBLIC</code> to <code>SomeLib</code>, anything linking <code>calc</code> automatically links <code>SomeLib</code>.</p>
+<h2 id="imported-targets">Imported Targets</h2>
+<p>System packages expose <strong>imported targets</strong>:</p>
+<pre><code class="language-cmake">find_package(Threads REQUIRED)
+target_link_libraries(calc_app PRIVATE Threads::Threads)
+
+find_package(OpenSSL REQUIRED)
+target_link_libraries(net_client PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+</code></pre>
+<p>Always prefer <code>OpenSSL::SSL</code> over raw <code>-lssl</code> — includes and defines propagate correctly.</p>
+<h2 id="find_package">find_package</h2>
+<p>Two common modes:</p>
+<h3 id="config-mode-preferred">Config Mode (preferred)</h3>
+<p>Package ships <code>FooConfig.cmake</code>:</p>
+<pre><code class="language-cmake">find_package(fmt CONFIG REQUIRED)
+target_link_libraries(calc_app PRIVATE fmt::fmt)
+</code></pre>
+<p>Install fmt via vcpkg, Conan, or system package manager first.</p>
+<h3 id="module-mode">Module Mode</h3>
+<p>CMake ships <code>FindXXX.cmake</code> or you write one:</p>
+<pre><code class="language-cmake">find_package(ZLIB REQUIRED)
+target_link_libraries(app PRIVATE ZLIB::ZLIB)
+</code></pre>
+<h2 id="fetchcontent-vendor-source-at-configure-time">FetchContent — Vendor Source at Configure Time</h2>
+<p>Download and add dependency <strong>inside your build</strong> — no system install required:</p>
+<pre><code class="language-cmake">include(FetchContent)
+
+FetchContent_Declare(
+    fmt
+    GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+    GIT_TAG        10.2.1
+)
+
+FetchContent_MakeAvailable(fmt)
+
+add_executable(demo src/main.cpp)
+target_link_libraries(demo PRIVATE fmt::fmt)
+</code></pre>
+<pre class="mermaid">flowchart TB
+    Configure[cmake configure] --> Fetch[Download fmt]
+    Fetch --> Add[add_subdirectory fmt]
+    Add --> Build[Build demo + fmt together]
+</pre>
+<p><strong>When to use FetchContent:</strong></p>
+<ul>
+<li>Header-only or small libs</li>
+<li>Pin exact Git tag for reproducibility</li>
+<li>CI without preinstalled packages</li>
+</ul>
+<p><strong>When to use system / vcpkg:</strong></p>
+<ul>
+<li>Large deps (Boost, Qt)</li>
+<li>Shared system libraries on Linux distros</li>
+</ul>
+<h2 id="cpm.cmake-popular-wrapper">CPM.cmake (Popular Wrapper)</h2>
+<p><a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> simplifies FetchContent:</p>
+<pre><code class="language-cmake">include(cpm.cmake)
+CPMAddPackage(&quot;gh:fmtlib/fmt#10.2.1&quot;)
+target_link_libraries(demo PRIVATE fmt::fmt)
+</code></pre>
+<h2 id="package-managers-overview">Package Managers Overview</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Manager</th>
+<th>Platform</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vcpkg</strong></td>
+<td>Win/Mac/Linux</td>
+<td>Microsoft; <code>vcpkg.json</code> manifest</td>
+</tr>
+<tr>
+<td><strong>Conan</strong></td>
+<td>Cross-platform</td>
+<td>Python-based; good for enterprises</td>
+</tr>
+<tr>
+<td><strong>Homebrew</strong></td>
+<td>macOS/Linux</td>
+<td><code>brew install fmt</code></td>
+</tr>
+<tr>
+<td><strong>apt</strong></td>
+<td>Debian/Ubuntu</td>
+<td><code>libfmt-dev</code></td>
+</tr>
+<tr>
+<td><strong>vcpkg + CMake</strong></td>
+<td></td>
+<td><code>cmake -B build -DCMAKE_TOOLCHAIN_FILE=...</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vcpkg-manifest-example">vcpkg Manifest Example</h3>
+<p><strong>vcpkg.json:</strong></p>
+<pre><code class="language-json">{
+  &quot;dependencies&quot;: [&quot;fmt&quot;, &quot;gtest&quot;]
+}
+</code></pre>
+<pre><code class="language-bash">cmake -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
+cmake --build build
+</code></pre>
+<h2 id="target_compile_features">target_compile_features</h2>
+<p>Prefer over manual <code>-std=c++20</code>:</p>
+<pre><code class="language-cmake">target_compile_features(calc PUBLIC cxx_std_20)
+</code></pre>
+<p>Propagates requirement to dependents.</p>
+<h2 id="interface-libraries-for-headers-only-deps">Interface Libraries for Headers-Only Deps</h2>
+<pre><code class="language-cmake">add_library(project_options INTERFACE)
+target_compile_options(project_options INTERFACE
+    $&lt;$&lt;CXX_COMPILER_ID:MSVC&gt;:/W4&gt;
+    $&lt;$&lt;NOT:$&lt;CXX_COMPILER_ID:MSVC&gt;&gt;:-Wall -Wextra&gt;
+)
+
+add_library(project_warnings INTERFACE)
+# ...
+
+target_link_libraries(calc PRIVATE project_options project_warnings)
+</code></pre>
+<p>Pattern from many professional templates (e.g. <code>cpp-best-practices</code>).</p>
+<h2 id="conditional-compilation">Conditional Compilation</h2>
+<pre><code class="language-cmake">option(CALC_ENABLE_LOGGING &quot;Enable logging&quot; ON)
+if(CALC_ENABLE_LOGGING)
+    target_compile_definitions(calc PUBLIC CALC_ENABLE_LOGGING=1)
+endif()
+</code></pre>
+<pre><code class="language-cpp">#ifdef CALC_ENABLE_LOGGING
+#include &lt;iostream&gt;
+#define LOG(x) std::cerr &lt;&lt; x &lt;&lt; '\n'
+#else
+#define LOG(x)
+#endif
+</code></pre>
+<h2 id="cross-platform-path-and-rpath">Cross-Platform Path and RPATH</h2>
+<pre><code class="language-cmake">set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+</code></pre>
+<p>Linux/macOS shared libs — set RPATH so executables find <code>.so</code> next to binary:</p>
+<pre><code class="language-cmake">set(CMAKE_INSTALL_RPATH &quot;$ORIGIN/../lib&quot;)
+</code></pre>
+<p>Windows puts DLLs next to <code>.exe</code> or on PATH.</p>
+<h2 id="toolchain-files">Toolchain Files</h2>
+<p>Cross-compile or pin compiler:</p>
+<p><strong>cmake/toolchains/clang.cmake:</strong></p>
+<pre><code class="language-cmake">set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_COMPILER clang++)
+set(CMAKE_CXX_FLAGS_INIT &quot;-stdlib=libc++&quot;)
+</code></pre>
+<pre><code class="language-bash">cmake -B build -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang.cmake
+</code></pre>
+<h2 id="presets-for-dependencies">Presets for Dependencies</h2>
+<p><strong>CMakePresets.json</strong> with vcpkg:</p>
+<pre><code class="language-json">{
+  &quot;configurePresets&quot;: [
+    {
+      &quot;name&quot;: &quot;vcpkg&quot;,
+      &quot;generator&quot;: &quot;Ninja&quot;,
+      &quot;binaryDir&quot;: &quot;${sourceDir}/build&quot;,
+      &quot;cacheVariables&quot;: {
+        &quot;CMAKE_TOOLCHAIN_FILE&quot;: &quot;$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+<h2 id="anti-patterns-to-avoid">Anti-Patterns to Avoid</h2>
+<pre><code class="language-cmake"># BAD — global pollution
+include_directories(${OPENSSL_INCLUDE_DIR})
+link_libraries(ssl crypto)
+
+# GOOD
+target_link_libraries(app PRIVATE OpenSSL::SSL)
+
+# BAD — manual -pthread on Linux only
+set(CMAKE_CXX_FLAGS &quot;-pthread&quot;)
+
+# GOOD
+find_package(Threads REQUIRED)
+target_link_libraries(app PRIVATE Threads::Threads)
+</code></pre>
+<h2 id="chapter-summary">Chapter Summary</h2>
+<ul>
+<li>Link with <code>target_link_libraries</code> and visibility <code>PUBLIC</code>/<code>PRIVATE</code>/<code>INTERFACE</code></li>
+<li><code>find_package</code> for installed libs; <code>FetchContent</code> / vcpkg for reproducible deps</li>
+<li>Use <strong>imported targets</strong> (<code>fmt::fmt</code>) not raw flags</li>
+<li>Toolchain files and presets standardize team and CI builds</li>
+</ul>
+<p><strong>Next:</strong> <a href="04-building-on-windows-macos-linux.html">Building on Windows, macOS, and Linux</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>MDWeb</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-dependencies-and-modern-cmake">Chapter: Dependencies and Modern CMake</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#public-private-interface">PUBLIC, PRIVATE, INTERFACE</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#imported-targets">Imported Targets</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#findpackage">find_package</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#config-mode-preferred">Config Mode (preferred)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#module-mode">Module Mode</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#fetchcontent-vendor-source-at-configure-time">FetchContent — Vendor Source at Configure Time</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#cpmcmake-popular-wrapper">CPM.cmake (Popular Wrapper)</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#package-managers-overview">Package Managers Overview</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#vcpkg-manifest-example">vcpkg Manifest Example</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#targetcompilefeatures">target_compile_features</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#interface-libraries-for-headers-only-deps">Interface Libraries for Headers-Only Deps</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#conditional-compilation">Conditional Compilation</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#cross-platform-path-and-rpath">Cross-Platform Path and RPATH</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#toolchain-files">Toolchain Files</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#presets-for-dependencies">Presets for Dependencies</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#anti-patterns-to-avoid">Anti-Patterns to Avoid</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#chapter-summary">Chapter Summary</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

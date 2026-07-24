@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>unique_ptr, shared_ptr, weak_ptr · Documentation</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">Documentation</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">Modern C++ Tutorial</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">1 foundations</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/01-introduction-to-modern-cpp.html" class="nav-link">Introduction to Modern C++</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/02-evolution-cpp11-to-cpp26.html" class="nav-link">Evolution from C++11 to C++26</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/03-building-and-best-practices.html" class="nav-link">Building and Best Practices</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">2 oop</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/01-classes-and-encapsulation.html" class="nav-link">Classes and Encapsulation</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/02-inheritance-and-polymorphism.html" class="nav-link">Inheritance and Polymorphism</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/03-interfaces-and-abstract-classes.html" class="nav-link">Interfaces and Abstract Classes</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/04-rule-of-zero-five-six.html" class="nav-link">Rule of Zero, Five, and Six</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">3 object model</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/01-memory-layout-and-objects.html" class="nav-link">Memory Layout and Objects</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/02-vtables-and-dynamic-dispatch.html" class="nav-link">Vtables and Dynamic Dispatch</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/03-construction-destruction-lifetime.html" class="nav-link">Construction, Destruction, and Lifetime</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/04-casting-and-rtti.html" class="nav-link">Casting and RTTI</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">4 move semantics</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/01-value-categories.html" class="nav-link">Value Categories</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/02-move-operations.html" class="nav-link">Move Operations</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/03-perfect-forwarding.html" class="nav-link">Perfect Forwarding</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">5 smart pointers</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../5-smart-pointers/01-unique-shared-weak.html" class="nav-link">unique_ptr, shared_ptr, weak_ptr</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../5-smart-pointers/02-raii-and-resource-management.html" class="nav-link">RAII and Resource Management</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">6 templates</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/01-template-fundamentals.html" class="nav-link">Template Fundamentals</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/02-class-templates-and-specialization.html" class="nav-link">Class Templates and Specialization</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/03-variadic-templates.html" class="nav-link">Variadic Templates</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/04-concepts-and-constraints.html" class="nav-link">Concepts and Constraints (C++20)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/05-template-metaprogramming.html" class="nav-link">Template Metaprogramming</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">7 std library</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/01-containers-overview.html" class="nav-link">Containers Overview</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/02-algorithms-and-iterators.html" class="nav-link">Algorithms and Iterators</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/03-ranges-cpp20.html" class="nav-link">Ranges (C++20)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/04-utility-types-optional-variant.html" class="nav-link">Utility Types — optional, variant, any</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/05-strings-views-format.html" class="nav-link">Strings, string_view, and format</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/06-chrono-filesystem-span.html" class="nav-link">chrono, filesystem, span</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">8 data structures</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/01-arrays-and-dynamic-arrays.html" class="nav-link">Arrays and Dynamic Arrays</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/02-linked-lists.html" class="nav-link">Linked Lists</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/03-stacks-and-queues.html" class="nav-link">Stacks and Queues</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/04-trees.html" class="nav-link">Trees</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/05-hash-tables.html" class="nav-link">Hash Tables</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/06-graphs.html" class="nav-link">Graphs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">9 design patterns</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/01-creational-patterns.html" class="nav-link">Creational Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/02-structural-patterns.html" class="nav-link">Structural Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/03-behavioral-patterns.html" class="nav-link">Behavioral Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/04-modern-cpp-idioms.html" class="nav-link">Modern C++ Idioms</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">10 concurrency</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/01-threads-futures-async.html" class="nav-link">Threads, Futures, and async</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/02-synchronization.html" class="nav-link">Synchronization</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/03-atomics-memory-model.html" class="nav-link">Atomics and Memory Model</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/04-coroutines-and-execution.html" class="nav-link">Coroutines and std::execution</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">11 cmake</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/01-introduction-to-cmake.html" class="nav-link">Introduction to CMake</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/02-creating-a-cross-platform-project.html" class="nav-link">Creating a Cross-Platform Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/03-dependencies-and-modern-cmake.html" class="nav-link">Dependencies and Modern CMake</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/04-building-on-windows-macos-linux.html" class="nav-link">Building on Windows, macOS, and Linux</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/05-debugging-with-cmake-and-ides.html" class="nav-link">Debugging with CMake and IDEs</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>unique_ptr, shared_ptr, weak_ptr</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-unique_ptr-shared_ptr-weak_ptr">Chapter: unique_ptr, shared_ptr, weak_ptr</h1>
+<p>Smart pointers encode <strong>ownership</strong> in the type system, pairing with RAII to eliminate most <code>delete</code> calls.</p>
+<h2 id="stdunique_ptr-exclusive-ownership"><code>std::unique_ptr</code> — Exclusive Ownership</h2>
+<pre><code class="language-cpp">#include &lt;memory&gt;
+
+auto p = std::make_unique&lt;int&gt;(42);
+// std::unique_ptr&lt;int&gt; p{new int{42}};  // avoid naked new
+
+*p = 100;
+auto q = std::move(p);  // transfer ownership
+// p is nullptr now
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy</td>
+<td><strong>Deleted</strong></td>
+</tr>
+<tr>
+<td>Move</td>
+<td><strong>Transfer</strong> ownership</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Same as raw pointer (usually)</td>
+</tr>
+<tr>
+<td>Deleter</td>
+<td>Customizable (function, lambda, stateful)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="custom-deleter">Custom Deleter</h3>
+<pre><code class="language-cpp">auto file = std::unique_ptr&lt;FILE, decltype(&amp;fclose)&gt;{
+    fopen(&quot;data.txt&quot;, &quot;r&quot;),
+    &amp;fclose
+};
+</code></pre>
+<h3 id="unique_ptr-with-arrays"><code>unique_ptr</code> with Arrays</h3>
+<pre><code class="language-cpp">auto arr = std::make_unique&lt;int[]&gt;(100);
+arr[0] = 1;  // C++11 — no make_unique for array until C++14 partial / use vector
+</code></pre>
+<p>Prefer <code>std::vector</code> over <code>unique_ptr&lt;T[]&gt;</code> unless interfacing with C APIs.</p>
+<h2 id="stdshared_ptr-shared-ownership"><code>std::shared_ptr</code> — Shared Ownership</h2>
+<pre><code class="language-cpp">auto a = std::make_shared&lt;Widget&gt;(&quot;gui&quot;);
+std::shared_ptr&lt;Widget&gt; b = a;  // refcount = 2
+
+b.reset();  // refcount = 1
+// Widget destroyed when a goes out of scope
+</code></pre>
+<p><strong>Control block</strong> stores refcount + weak count + deleter. <code>make_shared</code> allocates object + control block <strong>once</strong> (cache-friendly).</p>
+<h3 id="aliasing-constructor">Aliasing Constructor</h3>
+<pre><code class="language-cpp">std::shared_ptr&lt;Data&gt; data = std::make_shared&lt;Data&gt;();
+std::shared_ptr&lt;int&gt; view(data, &amp;data-&gt;value);  // shares lifetime with data
+</code></pre>
+<h2 id="stdweak_ptr-non-owning-observer"><code>std::weak_ptr</code> — Non-Owning Observer</h2>
+<p>Breaks <strong>shared_ptr cycles</strong>:</p>
+<pre><code class="language-cpp">struct Node {
+    std::shared_ptr&lt;Node&gt; next;
+    std::weak_ptr&lt;Node&gt; prev;  // weak — doesn't keep parent alive
+};
+
+std::weak_ptr&lt;Widget&gt; w = a;
+if (auto locked = w.lock()) {
+    locked-&gt;use();  // shared_ptr — temporary ownership
+}
+</code></pre>
+<p><code>expired()</code> checks if object gone without locking.</p>
+<h2 id="make_unique-make_shared"><code>make_unique</code> / <code>make_shared</code></h2>
+<pre><code class="language-cpp">auto u = std::make_unique&lt;Widget&gt;(1, &quot;x&quot;);
+auto s = std::make_shared&lt;Widget&gt;(1, &quot;x&quot;);
+</code></pre>
+<p><strong>Always prefer</strong> over <code>new</code> — exception-safe, concise.</p>
+<h2 id="ownership-guidelines">Ownership Guidelines</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Situation</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single owner</td>
+<td><code>unique_ptr</code></td>
+</tr>
+<tr>
+<td>Shared lifetime</td>
+<td><code>shared_ptr</code></td>
+</tr>
+<tr>
+<td>Cache / observer / cycle break</td>
+<td><code>weak_ptr</code></td>
+</tr>
+<tr>
+<td>Non-owning borrow</td>
+<td>raw pointer or <code>T&amp;</code> / <code>std::span</code></td>
+</tr>
+<tr>
+<td>Stack object</td>
+<td>value type — no pointer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Core Guideline:</strong> don't use <code>shared_ptr</code> by default — ownership should be clear; share only when needed.</p>
+<h2 id="shared_ptr-thread-safety"><code>shared_ptr</code> Thread Safety</h2>
+<ul>
+<li><strong>Reference count</strong> updates are atomic</li>
+<li><strong>Object</strong> itself is NOT thread-safe — synchronize access to <code>*ptr</code></li>
+</ul>
+<h2 id="converting-unique-shared">Converting unique → shared</h2>
+<pre><code class="language-cpp">auto u = std::make_unique&lt;Widget&gt;();
+std::shared_ptr&lt;Widget&gt; s = std::move(u);
+// u is null
+</code></pre>
+<p>Reverse is impossible without cloning.</p>
+<h2 id="enable_shared_from_this"><code>enable_shared_from_this</code></h2>
+<pre><code class="language-cpp">class Connection : public std::enable_shared_from_this&lt;Connection&gt; {
+public:
+    std::shared_ptr&lt;Connection&gt; get_ptr() {
+        return shared_from_this();  // must already be managed by shared_ptr
+    }
+};
+
+auto c = std::make_shared&lt;Connection&gt;();
+auto self = c-&gt;get_ptr();
+</code></pre>
+<h2 id="chapter-summary">Chapter Summary</h2>
+<ul>
+<li><strong><code>unique_ptr</code></strong> — default owning pointer; move-only</li>
+<li><strong><code>shared_ptr</code></strong> — shared lifetime; <code>make_shared</code> preferred</li>
+<li><strong><code>weak_ptr</code></strong> — break cycles; <code>lock()</code> to use temporarily</li>
+<li><strong><code>make_unique</code> / <code>make_shared</code></strong> — no naked <code>new</code></li>
+</ul>
+<p><strong>Next:</strong> <a href="02-raii-and-resource-management.html">RAII and Resource Management</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>MDWeb</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-uniqueptr-sharedptr-weakptr">Chapter: unique_ptr, shared_ptr, weak_ptr</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exclusive-ownership"> — Exclusive Ownership</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#custom-deleter">Custom Deleter</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#with-arrays"> with Arrays</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#shared-ownership"> — Shared Ownership</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#aliasing-constructor">Aliasing Constructor</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#non-owning-observer"> — Non-Owning Observer</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#"> / </a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ownership-guidelines">Ownership Guidelines</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#thread-safety"> Thread Safety</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#converting-unique-shared">Converting unique → shared</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#chapter-summary">Chapter Summary</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

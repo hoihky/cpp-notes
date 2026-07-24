@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casting and RTTI · Documentation</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">Documentation</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">Modern C++ Tutorial</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">1 foundations</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/01-introduction-to-modern-cpp.html" class="nav-link">Introduction to Modern C++</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/02-evolution-cpp11-to-cpp26.html" class="nav-link">Evolution from C++11 to C++26</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../1-foundations/03-building-and-best-practices.html" class="nav-link">Building and Best Practices</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">2 oop</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/01-classes-and-encapsulation.html" class="nav-link">Classes and Encapsulation</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/02-inheritance-and-polymorphism.html" class="nav-link">Inheritance and Polymorphism</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/03-interfaces-and-abstract-classes.html" class="nav-link">Interfaces and Abstract Classes</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../2-oop/04-rule-of-zero-five-six.html" class="nav-link">Rule of Zero, Five, and Six</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">3 object model</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/01-memory-layout-and-objects.html" class="nav-link">Memory Layout and Objects</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/02-vtables-and-dynamic-dispatch.html" class="nav-link">Vtables and Dynamic Dispatch</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../3-object-model/03-construction-destruction-lifetime.html" class="nav-link">Construction, Destruction, and Lifetime</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../3-object-model/04-casting-and-rtti.html" class="nav-link">Casting and RTTI</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">4 move semantics</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/01-value-categories.html" class="nav-link">Value Categories</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/02-move-operations.html" class="nav-link">Move Operations</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../4-move-semantics/03-perfect-forwarding.html" class="nav-link">Perfect Forwarding</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">5 smart pointers</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../5-smart-pointers/01-unique-shared-weak.html" class="nav-link">unique_ptr, shared_ptr, weak_ptr</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../5-smart-pointers/02-raii-and-resource-management.html" class="nav-link">RAII and Resource Management</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">6 templates</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/01-template-fundamentals.html" class="nav-link">Template Fundamentals</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/02-class-templates-and-specialization.html" class="nav-link">Class Templates and Specialization</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/03-variadic-templates.html" class="nav-link">Variadic Templates</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/04-concepts-and-constraints.html" class="nav-link">Concepts and Constraints (C++20)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../6-templates/05-template-metaprogramming.html" class="nav-link">Template Metaprogramming</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">7 std library</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/01-containers-overview.html" class="nav-link">Containers Overview</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/02-algorithms-and-iterators.html" class="nav-link">Algorithms and Iterators</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/03-ranges-cpp20.html" class="nav-link">Ranges (C++20)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/04-utility-types-optional-variant.html" class="nav-link">Utility Types — optional, variant, any</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/05-strings-views-format.html" class="nav-link">Strings, string_view, and format</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../7-std-library/06-chrono-filesystem-span.html" class="nav-link">chrono, filesystem, span</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">8 data structures</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/01-arrays-and-dynamic-arrays.html" class="nav-link">Arrays and Dynamic Arrays</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/02-linked-lists.html" class="nav-link">Linked Lists</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/03-stacks-and-queues.html" class="nav-link">Stacks and Queues</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/04-trees.html" class="nav-link">Trees</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/05-hash-tables.html" class="nav-link">Hash Tables</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../8-data-structures/06-graphs.html" class="nav-link">Graphs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">9 design patterns</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/01-creational-patterns.html" class="nav-link">Creational Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/02-structural-patterns.html" class="nav-link">Structural Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/03-behavioral-patterns.html" class="nav-link">Behavioral Patterns</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../9-design-patterns/04-modern-cpp-idioms.html" class="nav-link">Modern C++ Idioms</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">10 concurrency</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/01-threads-futures-async.html" class="nav-link">Threads, Futures, and async</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/02-synchronization.html" class="nav-link">Synchronization</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/03-atomics-memory-model.html" class="nav-link">Atomics and Memory Model</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../10-concurrency/04-coroutines-and-execution.html" class="nav-link">Coroutines and std::execution</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">11 cmake</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/01-introduction-to-cmake.html" class="nav-link">Introduction to CMake</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/02-creating-a-cross-platform-project.html" class="nav-link">Creating a Cross-Platform Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/03-dependencies-and-modern-cmake.html" class="nav-link">Dependencies and Modern CMake</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/04-building-on-windows-macos-linux.html" class="nav-link">Building on Windows, macOS, and Linux</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../11-cmake/05-debugging-with-cmake-and-ides.html" class="nav-link">Debugging with CMake and IDEs</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Casting and RTTI</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-casting-and-rtti">Chapter: Casting and RTTI</h1>
+<p>C++ provides <strong>four named casts</strong> and <strong>RTTI</strong> (Run-Time Type Information) for safe-ish downcasting and type queries. Prefer alternatives when possible.</p>
+<h2 id="the-four-casts">The Four Casts</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Cast</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static_cast</code></td>
+<td>Related types, numeric conversion, <code>void*</code></td>
+</tr>
+<tr>
+<td><code>const_cast</code></td>
+<td>Add/remove <code>const</code>/<code>volatile</code> (rare, legacy interop)</td>
+</tr>
+<tr>
+<td><code>reinterpret_cast</code></td>
+<td>Low-level bit reinterpretation — dangerous</td>
+</tr>
+<tr>
+<td><code>dynamic_cast</code></td>
+<td>Polymorphic downcast / cross-cast — runtime check</td>
+</tr>
+</tbody>
+</table>
+<h3 id="static_cast"><code>static_cast</code></h3>
+<pre><code class="language-cpp">double d = 3.14;
+int i = static_cast&lt;int&gt;(d);
+
+Derived* pd = static_cast&lt;Derived*&gt;(pBase);  // no runtime check — UB if wrong
+</code></pre>
+<p>Use for well-defined conversions the compiler cannot infer.</p>
+<h3 id="dynamic_cast"><code>dynamic_cast</code></h3>
+<pre><code class="language-cpp">Base* p = /* ... */;
+if (auto* d = dynamic_cast&lt;Derived*&gt;(p)) {
+    d-&gt;derived_only();
+}
+
+try {
+    auto&amp; d = dynamic_cast&lt;Derived&amp;&gt;(*p);
+} catch (const std::bad_cast&amp;) {
+    // reference form throws on failure
+}
+</code></pre>
+<p>Requires <strong>polymorphic</strong> base (virtual function). Returns <code>nullptr</code> for pointers on failure.</p>
+<h3 id="const_cast"><code>const_cast</code></h3>
+<pre><code class="language-cpp">void legacy_api(char* s);
+void wrapper(const std::string&amp; s) {
+    legacy_api(const_cast&lt;char*&gt;(s.c_str()));  // only if API does not modify
+}
+</code></pre>
+<p>Do not use to violate <code>const</code> on objects that are actually const.</p>
+<h3 id="reinterpret_cast"><code>reinterpret_cast</code></h3>
+<pre><code class="language-cpp">std::uintptr_t addr = reinterpret_cast&lt;std::uintptr_t&gt;(ptr);
+</code></pre>
+<p>Implementation-defined; avoid in portable code except low-level systems.</p>
+<h2 id="prefer-c-style">Prefer C++ Style</h2>
+<pre><code class="language-cpp">// Avoid C-style
+int x = (int)3.14;
+
+// Use
+int x = static_cast&lt;int&gt;(3.14);
+</code></pre>
+<h2 id="typeid-and-type_info"><code>typeid</code> and <code>type_info</code></h2>
+<pre><code class="language-cpp">#include &lt;typeinfo&gt;
+
+const std::type_info&amp; t1 = typeid(42);
+const std::type_info&amp; t2 = typeid(*polymorphic_ptr);
+
+if (t2 == typeid(Derived)) { /* ... */ }
+std::cout &lt;&lt; t2.name();  // implementation-defined mangled name
+</code></pre>
+<p>For polymorphic lvalues, <code>typeid</code> uses <strong>dynamic type</strong>; otherwise static type.</p>
+<h2 id="stdany-c17-type-erasure"><code>std::any</code> (C++17) — Type Erasure</h2>
+<pre><code class="language-cpp">std::any a = 42;
+a = std::string{&quot;hello&quot;};
+
+if (a.type() == typeid(std::string)) {
+    auto&amp; s = std::any_cast&lt;std::string&amp;&gt;(a);
+}
+</code></pre>
+<p>Runtime type storage without inheritance hierarchy.</p>
+<h2 id="avoiding-rtti">Avoiding RTTI</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Technique</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual functions</td>
+<td>Behavior varies by type</td>
+</tr>
+<tr>
+<td><code>std::variant</code> + <code>visit</code></td>
+<td>Closed set of types</td>
+</tr>
+<tr>
+<td><code>std::optional</code> / templates</td>
+<td>Compile-time dispatch</td>
+</tr>
+<tr>
+<td>Type tags / enums</td>
+<td>Manual discriminator</td>
+</tr>
+</tbody>
+</table>
+<p>RTTI adds binary size and virtual table metadata — some embedded builds disable it (<code>-fno-rtti</code>).</p>
+<h2 id="chapter-summary">Chapter Summary</h2>
+<ul>
+<li>Use <strong><code>static_cast</code></strong> for known-safe conversions</li>
+<li>Use <strong><code>dynamic_cast</code></strong> for polymorphic downcasts when needed</li>
+<li>Avoid <strong><code>reinterpret_cast</code></strong> unless you are implementing allocators/drivers</li>
+<li><strong><code>typeid</code></strong> / <strong><code>std::any</code></strong> for runtime type queries; prefer <code>variant</code> when possible</li>
+</ul>
+<p><strong>Next:</strong> <a href="move-semantics/01-value-categories.html">Value Categories</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>MDWeb</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-casting-and-rtti">Chapter: Casting and RTTI</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-four-casts">The Four Casts</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#prefer-c-style">Prefer C++ Style</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#and"> and </a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#c17-type-erasure"> (C++17) — Type Erasure</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#avoiding-rtti">Avoiding RTTI</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#chapter-summary">Chapter Summary</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
