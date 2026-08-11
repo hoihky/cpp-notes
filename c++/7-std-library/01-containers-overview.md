@@ -121,6 +121,29 @@ Built on underlying `deque` or `vector` by default.
 
 Don't hold iterators across `push_back` without `reserve`.
 
+## Spark Engine in Practice
+
+Spark reimplements the core STL containers rather than depending on all of `<vector>`, `<unordered_map>`, etc. The mapping to standard types is direct:
+
+| Spark type | STL equivalent | Used for |
+|------------|----------------|----------|
+| `Array<T>` | `std::vector<T>` | Components, children, pending jobs, pixel buffers |
+| `HashMap<K,V>` | `std::unordered_map` | Asset load states, texture lookup |
+| `LinkedList<T>` | `std::list<T>` | Hash bucket chains |
+| `Utf8String` | `std::string` | Entity names, paths, tags |
+| `UniquePtr<T>` | `std::unique_ptr<T>` | Entity/component ownership |
+| `SharedPtr<T>` | `std::shared_ptr<T>` | Shared meshes, textures |
+
+`GameWorld` stores entities as `Array<UniquePtr<GameObject>>` — contiguous ownership like `vector<unique_ptr<GameObject>>`.
+
+`GameObject::children` is `Array<GameObject*>` — non-owning pointers (like storing raw pointers into a `vector`).
+
+`HashMap` uses `Array<HashMapNode*>` for buckets — the same "vector of bucket heads" layout as many `unordered_map` implementations.
+
+Spark still uses STL containers where they add clear value: `std::thread`, `std::mutex`, `std::function`, and algorithms like `std::sort` on `Array` data via `.GetData()`.
+
+Reading Spark's containers teaches **why** `vector` is the default — `Array` is literally the same design with engine-local naming.
+
 ## Chapter Summary
 
 - **`vector`** first for sequences

@@ -209,6 +209,49 @@ auto alias = doc;    // same document
 
 Modern C++ defaults to **value semantics** with optional shared ownership when needed.
 
+## Spark Engine in Practice
+
+Spark's ECS is built around **encapsulated entities** (`GameObject`) and **behavior components** (`GameComponent`).
+
+`GameObject` hides its storage and exposes only intentional operations — you cannot copy or move an entity (identity is tied to a stable slot in `GameWorld`):
+
+```cpp
+// spark/include/spark/ecs/GameObject.hpp
+class GameObject {
+public:
+    GameObject(const GameObject&) = delete;
+    GameObject& operator=(const GameObject&) = delete;
+    GameObject(GameObject&&) = delete;
+    GameObject& operator=(GameObject&&) = delete;
+
+    template<typename T, typename... Args>
+    T* AddComponent(Args&&... args);  // type-safe factory
+
+    template<typename T>
+    T* GetComponent();  // query by compile-time type
+};
+```
+
+`GameComponent` is the abstract base every component extends. It deletes copy operations (components belong to exactly one entity) and provides virtual lifecycle hooks:
+
+```cpp
+class GameComponent {
+public:
+    GameComponent(const GameComponent&) = delete;
+    GameComponent& operator=(const GameComponent&) = delete;
+    virtual ~GameComponent() = default;
+
+    [[nodiscard]] virtual ComponentKind Kind() const noexcept = 0;
+    virtual void OnAttach(GameObject& owner);
+    virtual void OnUpdate(const FrameTiming& timing, GameObject& owner,
+                          IEngineContext& context);
+};
+```
+
+Concrete components like `MeshComponent` and `HealthComponent` are `final` classes that override `Kind()` and only the hooks they need — classic **composition over inheritance** at the entity level.
+
+`enum class ComponentKind` provides strongly typed component IDs used by `GetComponent<T>()` without string lookups.
+
 ## Chapter Summary
 
 - Classes enforce **invariants** through private data and public operations

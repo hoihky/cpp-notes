@@ -127,6 +127,30 @@ public:
 };
 ```
 
+## Spark Engine in Practice
+
+**Scene hierarchy** — `GameObject` forms an N-ary tree:
+
+```cpp
+GameObject* parent = nullptr;
+Array<GameObject*> children;
+bool IsActiveInHierarchy() const;  // walks ancestors to root
+```
+
+**UI tree view** — `SparkTreeView` stores flat nodes with parent indices, then DFS to build visible rows:
+
+```cpp
+void VisitNode(int id, int depth) {
+    visibleRows.PushBack(VisibleRow{id, depth});
+    if (!nodes[id].expanded) return;
+    for (int child : nodeChildren[id]) {
+        VisitNode(child, depth + 1);
+    }
+}
+```
+
+Sorted order uses `std::stable_sort` on `Array` data — not a BST. Spark relies on standard algorithms over hand-rolled balanced trees.
+
 ## Chapter Summary
 
 - Know **four traversals** — inorder for BST sorted order

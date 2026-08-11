@@ -95,6 +95,35 @@ auto ms = duration_cast<milliseconds>(std::chrono::steady_clock::now() - t0);
 std::println("read {} bytes in {} ms", chunk.size(), ms.count());
 ```
 
+## Spark Engine in Practice
+
+Spark uses the standard library for timing and filesystem where custom types aren't needed.
+
+**Frame timing** in `Engine::Run()` uses `std::chrono::steady_clock` for delta time (monotonic, never jumps backward) and `std::chrono::system_clock` for screenshot filenames:
+
+```cpp
+// spark/src/Engine.cpp (simplified)
+using Clock = std::chrono::steady_clock;
+auto previous = Clock::now();
+
+// each frame:
+const auto now = Clock::now();
+const auto delta = std::chrono::duration<float>(now - previous).count();
+previous = now;
+
+// timestamped screenshot path:
+const auto sysNow = std::chrono::system_clock::now();
+const std::time_t nowSec = std::chrono::system_clock::to_time_t(sysNow);
+```
+
+`steady_clock` for simulation, `system_clock` for human-readable timestamps — exactly the split recommended in this chapter.
+
+**Filesystem** — `TilemapMapSourceComponent` uses `std::filesystem::last_write_time` to detect map file changes on disk. `SparkScriptHost` resolves script paths with `std::filesystem::path` operations.
+
+**String views** — `CoreClrHost` takes `std::string_view` for error messages — non-owning borrow of a string literal or `Utf8String` buffer.
+
+Spark also implements its own `Utf8String` and `Utf8StringView` (in `spark/core/`) for engine-local string handling — reading them alongside `std::string` / `std::string_view` shows what the standard types provide and what a game engine might customize (small-string optimization, no exceptions on OOM, etc.).
+
 ## Chapter Summary
 
 - **`chrono`** — type-safe durations; `steady_clock` for timing

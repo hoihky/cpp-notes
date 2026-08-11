@@ -90,6 +90,22 @@ Singly linked, minimal size — use when only forward traversal and size matters
 
 `std::vector` + erase-remove for batch deletes; **batch allocate** nodes if list semantics required.
 
+## Spark Engine in Practice
+
+Spark's `LinkedList<T>` is a **doubly linked list** with explicit node layout:
+
+```cpp
+struct LinkedListNode {
+    T value;
+    LinkedListNode* prev = nullptr;
+    LinkedListNode* next = nullptr;
+};
+```
+
+Nodes are allocated with `::operator new` + placement `new`; `Clear()` calls `~T()` and `::operator delete` on each node. Copy is deleted; the list is move-only.
+
+`HashMap` uses `LinkedList` for **bucket chains** — pointer stability matters because bucket arrays rehash but existing nodes stay at fixed addresses until erased.
+
 ## Chapter Summary
 
 - Lists trade **cache** for **O(1) splice**

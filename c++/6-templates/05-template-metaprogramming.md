@@ -85,6 +85,40 @@ Static reflection will reduce boilerplate TMP for serialization and enum mapping
 3. Keep TMP readable — comment complex metafunctions
 4. Limit depth — compile times explode on deep recursion
 
+## Spark Engine in Practice
+
+Spark implements its own type-trait layer in `TypeTraits.hpp` — a readable alternative to reading `<type_traits>` internals:
+
+```cpp
+template<typename T> struct RemoveReference { using Type = T; };
+template<typename T> struct RemoveReference<T&>  { using Type = T; };
+template<typename T> struct RemoveReference<T&&> { using Type = T; };
+
+template<typename... Ts> using VoidT = typename VoidImpl<Ts...>::Type;
+
+template<typename Derived, typename Base>
+inline constexpr bool IsDerivedFromV = /* pointer upcast probe */;
+
+template<typename Derived, typename Base>
+concept DerivedFrom = IsDerivedFromV<Derived, Base>;
+```
+
+`RemoveReference` powers `MoveTemp` and `Forward` — classic TMP that every standard library implements.
+
+**`if constexpr`** in `GameObjectHasAllComponents` replaces recursive template instantiation for the empty-pack base case:
+
+```cpp
+if constexpr (sizeof...(ComponentTypes) == 0) {
+    return object != nullptr;
+} else {
+    return GameObjectQueryDetail::HasAllComponents<ComponentTypes...>(object);
+}
+```
+
+**Compile-time enum** — `ComponentKind` has 70+ values; `GetComponent<T>()` compares `T::TypeKind` at runtime but the comparison is resolved at compile time per `T`.
+
+Spark favors **`constexpr`** trait functions over deep template recursion — keeping compile times manageable in a large engine.
+
 ## Chapter Summary
 
 - **TMP** computes at compile time via templates and `constexpr`

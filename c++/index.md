@@ -106,6 +106,12 @@ Read chapters in order within each part. Cross-references link related topics.
 | 4 | [Building on Windows, macOS, and Linux](11-cmake/04-building-on-windows-macos-linux.md) |
 | 5 | [Debugging with CMake and IDEs](11-cmake/05-debugging-with-cmake-and-ides.md) |
 
+## Spark Engine Examples
+
+Many chapters include a **Spark Engine in Practice** section that connects each concept to real code from **Spark** — a C++23 cross-platform game engine with ECS, Vulkan rendering, and custom STL-like containers (`UniquePtr`, `Array`, `HashMap`). Reading Spark source alongside these notes shows how ownership, templates, and design patterns appear in production game code.
+
+**Coverage:** Spark examples appear in all major chapters — foundations through CMake — including linked lists, atomics, coroutines (as contrast), trees, graphs, and STL topics.
+
 ## Reference Books & Resources
 
 - *Effective Modern C++* — Scott Meyers (C++11/14)

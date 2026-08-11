@@ -121,6 +121,40 @@ std::unique_ptr<Base> p = std::make_unique<Derived>();
 
 Never `delete` through base pointer without virtual destructor.
 
+## Spark Engine in Practice
+
+`GameObject`'s destructor demonstrates **deterministic teardown** in reverse attachment order:
+
+```cpp
+// spark/src/spark/ecs/GameObject.cpp
+GameObject::~GameObject() {
+    for (std::size_t i = 0; i < components.GetSize(); ++i) {
+        UniquePtr<GameComponent>& up = components[i];
+        if (up) {
+            up->OnDetach(*this);   // lifecycle hook before destruction
+            up.Reset();            // calls ~GameComponent (virtual)
+        }
+    }
+    components.Clear();
+}
+```
+
+Each component receives `OnDetach` before its destructor runs — mirrors calling `shutdown()` before `delete` in the NVI pattern. Because `GameComponent::~GameComponent()` is virtual, destroying through `UniquePtr<GameComponent>` correctly runs `~MeshComponent`, `~HealthComponent`, etc.
+
+`Array<T>` constructs elements with **placement new** into raw storage:
+
+```cpp
+// spark/include/spark/core/Array.hpp (copy constructor excerpt)
+data = static_cast<T*>(::operator new(sizeof(T) * capacity));
+for (std::size_t i = 0; i < count; ++i) {
+    new (data + i) T(other.data[i]);  // placement new
+}
+```
+
+Destruction calls destructors explicitly before freeing memory — the same object-lifetime rules as `std::vector`, visible in readable engine code.
+
+`Engine` uses a **pimpl** (`UniquePtr<Impl>`) so the public header never includes GLFW, Vulkan, or audio backends. Construction allocates `Impl`; destruction of `Engine` triggers `~Impl`, which tears down subsystems in a controlled order.
+
 ## Chapter Summary
 
 - Construct: **bases → members → body**; destroy **reverse**

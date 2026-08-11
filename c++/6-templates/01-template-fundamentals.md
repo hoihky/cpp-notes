@@ -105,6 +105,36 @@ auto get_value(T t) {
 
 Compile-time branch — discarded branch not instantiated.
 
+## Spark Engine in Practice
+
+Templates are everywhere in Spark — not as metaprogramming tricks, but as everyday factories and queries.
+
+`Engine::NewGame` is a static factory template:
+
+```cpp
+template<typename GameType, typename... Args>
+static UniquePtr<IGame> NewGame(Args&&... args) {
+    return UniquePtr<IGame>(new GameType(Forward<Args>(args)...));
+}
+```
+
+Usage: `auto game = Engine::NewGame<Connect3Demo>();` — the compiler generates a constructor call for exactly that game type.
+
+`GameObject::AddComponent<T, Args...>` combines a type constraint (`static_assert(std::is_base_of_v<GameComponent, T>)`) with perfect forwarding — one function handles `AddComponent<MeshComponent>()`, `AddComponent<HealthComponent>(100)`, etc.
+
+`VulkanRendererGpu::RunOneTimeCommands<Fn>` wraps a lambda in a one-shot command buffer — the template deduces `Fn`, records GPU commands, submits, and waits. No `std::function` overhead unless you need type erasure.
+
+`RegisterHandler<HandlerT>` in `ComponentSnapshotRegistry` registers a concrete handler as `UniquePtr<IComponentSnapshotHandler>`:
+
+```cpp
+template<typename HandlerT>
+void RegisterHandler() {
+  handlers.PushBack(MakeUnique<HandlerT>());
+}
+```
+
+Each call site picks the handler type; the registry stores the common base pointer.
+
 ## Chapter Summary
 
 - **Function templates** generate type-specific functions at compile time

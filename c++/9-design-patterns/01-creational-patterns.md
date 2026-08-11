@@ -139,6 +139,38 @@ std::unique_ptr<Widget> create_widget(WidgetConfig cfg) {
 }
 ```
 
+## Spark Engine in Practice
+
+Spark uses nearly every creational pattern from this chapter:
+
+**Factory Method** — `ShapeFactory2D` creates collision shapes:
+
+```cpp
+UniquePtr<IShape2D> CreateBox(float halfWidth, float halfHeight);
+UniquePtr<IShape2D> CreateCircle(float radius);
+```
+
+Each returns a uniquely owned polymorphic shape — the caller doesn't know the concrete type.
+
+**Abstract Factory** — `IUiControlsFactory` creates entire families of UI controls for one backend:
+
+```cpp
+class IUiControlsFactory {
+public:
+    virtual UniquePtr<IUiButton> CreateButton(const ButtonDesc& desc) = 0;
+    virtual UniquePtr<ISlider> CreateSlider(const SliderDesc& desc) = 0;
+    // ...
+};
+```
+
+`SparkUiControlsFactory` and `DearImguiControlsFactory` are the two concrete factories — swap the factory pointer, swap the entire UI toolkit.
+
+**Component pattern (ECS)** — `GameObject::AddComponent<T>` is a typed factory that constructs, attaches, and returns a component in one call. The entity doesn't know how `MeshComponent` is built; it just requests one.
+
+**Singleton** — `RenderLayerRegistry::Instance()` provides global render-layer lookup. Used sparingly — most subsystems prefer explicit ownership.
+
+**`MakeUnique` everywhere** — Spark's factory functions return `UniquePtr<T>`, the same modern idiom as `std::make_unique` in the chapter examples.
+
 ## Chapter Summary
 
 - **Singleton** — rare; prefer DI; Meyers static if needed

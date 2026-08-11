@@ -106,6 +106,39 @@ Runtime type storage without inheritance hierarchy.
 
 RTTI adds binary size and virtual table metadata — some embedded builds disable it (`-fno-rtti`).
 
+## Spark Engine in Practice
+
+Spark uses all four cast styles, each in its appropriate context:
+
+**`static_cast`** — upcasting and downcasting when the type is already verified:
+
+```cpp
+// GameObject::AddComponent — UniquePtr<Derived> → UniquePtr<Base>
+components.PushBack(UniquePtr<GameComponent>(
+    static_cast<GameComponent*>(ptr.Release())));
+
+// GetComponent<T> — Kind() enum check guarantees type
+return static_cast<T*>(c);
+```
+
+**`dynamic_cast`** — safe downcast through polymorphic UI hierarchy:
+
+```cpp
+// SparkMultiSelectList.cpp — find a SparkButton among IUiElement children
+SparkButton* btn = dynamic_cast<SparkButton*>(child.Get());
+```
+
+**`reinterpret_cast`** — C API interop boundary only:
+
+```cpp
+// SparkInteropComponents.cpp — opaque C handles ↔ C++ objects
+auto* component = reinterpret_cast<GameComponent*>(handle);
+```
+
+`Engine::Run()` uses `dynamic_cast<ISceneProvider*>(game.Get())` to optionally bind a scene when the game implements that secondary interface — runtime type query without a fat base class.
+
+`GetComponent<T>()` deliberately avoids RTTI: it compares `c->Kind() == T::TypeKind` (an `enum class`) then `static_cast`s. This is the **type tag** pattern from the table above — faster than `dynamic_cast`, with the trade-off that every component must register its kind.
+
 ## Chapter Summary
 
 - Use **`static_cast`** for known-safe conversions

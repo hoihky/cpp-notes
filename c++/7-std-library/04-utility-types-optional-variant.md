@@ -111,6 +111,45 @@ std::tuple<int, std::string, double> t{1, "a", 3.14};
 std::get<1>(t);
 ```
 
+## Spark Engine in Practice
+
+Spark largely **does not use** `std::optional`, `std::variant`, or `std::expected` — instead it uses patterns that predate or avoid those types:
+
+| Utility | Spark equivalent | Example |
+|---------|------------------|---------|
+| `optional<T>` | Nullable pointer | `GetComponent<T>()` returns `T*` or `nullptr` |
+| `variant<A,B,C>` | Virtual hierarchy + `Kind()` enum | `GameComponent` + `ComponentKind` |
+| `expected<T,E>` | `bool` return + out-parameter | `Mesh::TryLoadFromGltf(..., &texture)` |
+| `any` | `std::function` or virtual interface | `HealthComponent::SetOnDeath(std::function<...>)` |
+
+**Nullable pointer as optional:**
+
+```cpp
+if (auto* health = object->GetComponent<HealthComponent>()) {
+    health->ApplyDamage(amount);
+}
+```
+
+This is the pre-C++17 idiom `optional` replaced for heap objects — `nullptr` means "not found."
+
+**Enum discriminator instead of variant:**
+
+```cpp
+[[nodiscard]] virtual ComponentKind Kind() const noexcept = 0;
+// MeshComponent::TypeKind == ComponentKind::Mesh
+```
+
+`TryGetComponentByKind(ComponentKind)` dispatches without `std::visit` — open set of types via virtual functions.
+
+**Try-pattern instead of expected:**
+
+```cpp
+bool ok = Mesh::TryLoadFromGltf(path, *mesh, &tex);
+if (!ok) { /* handle error */ }
+```
+
+When reading Spark, ask whether `optional`/`variant` would simplify the code — often the pointer + enum approach wins in performance-critical engine paths where avoiding extra branches and heap allocations matters.
+
 ## Chapter Summary
 
 - **`optional`** — value or nothing

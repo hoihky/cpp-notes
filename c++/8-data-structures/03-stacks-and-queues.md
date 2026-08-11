@@ -110,6 +110,22 @@ std::priority_queue<int, std::vector<int>, std::greater<int>> min_pq;
 | Queue | BFS, task scheduling, message buffers |
 | Priority queue | Dijkstra, event simulation |
 
+## Spark Engine in Practice
+
+**FIFO job queue** — `GameWorldAssetLoader` uses `Array<PendingJob>` as a queue:
+
+```cpp
+pendingJobs.PushBack(job);           // enqueue (main thread)
+job = pendingJobs[0];
+pendingJobs.RemoveAt(0);             // dequeue (worker thread)
+```
+
+Completed results land in separate `Array<CompletedGltf>` buffers; `Pump()` on the main thread drains them — double-buffering between producer and consumer.
+
+**Stack-like z-order** — UI hit-testing walks children back-to-front (topmost child first).
+
+**Lightweight callbacks** — `UiVoidCallback` uses a function pointer + `void*` instead of `std::function` to avoid heap allocation on hot UI paths.
+
 ## Chapter Summary
 
 - **Stack** — `vector` + `back`; `std::stack` adaptor

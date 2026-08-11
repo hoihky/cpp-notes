@@ -113,6 +113,58 @@ thread_local int tls_id = 0;
 
 Per-thread copy — no locking for thread-private state.
 
+## Spark Engine in Practice
+
+`GameWorldAssetLoader` is Spark's primary multi-threaded subsystem — a classic **producer/consumer** with mutex and condition variable:
+
+```cpp
+// spark/include/spark/scene/GameWorldAssetLoader.hpp
+class GameWorldAssetLoader {
+    mutable std::mutex mutex;
+    std::condition_variable cv;
+    std::thread worker;
+    std::atomic<bool> stop{false};
+    Array<PendingJob> pendingJobs;
+};
+```
+
+**Main thread** (producer) calls `RequestGltf(path)` — enqueues a job and `notify_one()`.
+
+**Worker thread** (consumer) runs `WorkerLoop()`:
+
+```cpp
+void GameWorldAssetLoader::WorkerLoop() {
+    for (;;) {
+        PendingJob job{};
+        {
+            std::unique_lock<std::mutex> lock(mutex);
+            cv.wait(lock, [this]() {
+                return stop.load() || !pendingJobs.IsEmpty();
+            });
+            if (stop.load() && pendingJobs.IsEmpty()) {
+                return;
+            }
+            job = pendingJobs[0];
+            pendingJobs.RemoveAt(0);
+        }
+        // decode GLTF / texture outside the lock — long I/O
+        // push result to completed queue under lock
+    }
+}
+```
+
+Key patterns from this chapter in one class:
+
+- **`unique_lock` + `condition_variable`** — worker sleeps until work arrives
+- **Predicate to `wait`** — guards against spurious wakeups
+- **`lock_guard`** — short critical sections when updating `states` hash map
+- **`atomic<bool> stop`** — lock-free shutdown flag visible to both threads
+- **Small critical sections** — heavy file I/O and mesh decoding happen **outside** the mutex
+
+`Pump(GameWorld&)` on the main thread commits completed assets into caches — only the main thread touches `GameWorld`, avoiding data races on ECS state.
+
+Spark does **not** use `std::async` or futures for asset loading — explicit threads give predictable latency for a game frame budget. Contrast this with the `std::future` patterns in the previous chapter.
+
 ## Chapter Summary
 
 - **`lock_guard`** / **`scoped_lock`** for simple mutual exclusion

@@ -88,6 +88,41 @@ std::sort(std::execution::par, v.begin(), v.end());
 
 Parallel versions — require thread-safe element access.
 
+## Spark Engine in Practice
+
+Spark uses STL algorithms on its custom `Array` containers via raw pointer ranges — the same iterator interface `std::sort` expects:
+
+**Sort selected indices** in `SparkMultiSelectList`:
+
+```cpp
+// spark/src/spark/ui/spark/controls/SparkMultiSelectList.cpp
+std::sort(selected.GetData(), selected.GetData() + selected.GetSize());
+```
+
+**Stable sort components by update priority** before each frame:
+
+```cpp
+// spark/src/spark/ecs/GameObject.cpp
+std::stable_sort(order.GetData(), order.GetData() + order.GetSize(),
+    [this](const std::size_t a, const std::size_t b) {
+        return components[a]->UpdatePriority() < components[b]->UpdatePriority();
+    });
+```
+
+`stable_sort` preserves relative order among equal-priority components — important when animation drivers and playback must stay ordered.
+
+**Shadow candidate sorting** in `VulkanPunctualShadowPass.cpp` ranks lights by priority before allocating shadow maps.
+
+**`ForEach` templates** — Spark's `GameWorld::ForEachGameObject` and `Scene::ForEachDrawable` are hand-rolled iteration with lambdas — the pre-ranges style:
+
+```cpp
+world.ForEachActiveGameObject([&](GameObject* o) {
+    if (auto* mesh = o->GetComponent<MeshComponent>()) { /* ... */ }
+});
+```
+
+This is equivalent to `std::for_each` over a filtered range, but written before (or instead of) C++20 ranges — same algorithm, explicit callback.
+
 ## Chapter Summary
 
 - Algorithms take **`[begin, end)`** ranges

@@ -88,6 +88,36 @@ struct alignas(64) PaddedCounter {
 };
 ```
 
+## Spark Engine in Practice
+
+`GameWorldAssetLoader` uses atomics for **lock-free flags** while mutex protects shared data structures:
+
+```cpp
+std::atomic<bool> stop{false};
+std::atomic<bool> started{false};
+
+void Start() {
+    if (started.exchange(true)) { return; }  // only once
+    stop.store(false);
+    worker = std::thread([this]() { WorkerLoop(); });
+}
+
+void Shutdown() {
+    if (!started.exchange(false)) { return; }
+    stop.store(true);
+    cv.notify_all();
+    worker.join();
+}
+```
+
+**`exchange`** — atomically sets `started` to `true` and returns the previous value; if already `true`, `Start()` is a no-op. Same idiom for idempotent `Shutdown()`.
+
+**`load` / `store`** — `WorkerLoop` checks `stop.load()` in the wait predicate without holding the mutex for the flag read — the atomic is the cross-thread signal; the mutex protects `pendingJobs`.
+
+Spark does **not** use `memory_order_relaxed` explicitly — defaults to `seq_cst`, which is correct when unsure (as this chapter recommends).
+
+No lock-free queues or `compare_exchange` loops in Spark — atomics coordinate thread lifecycle; mutex + condition variable handle the job queue.
+
 ## Chapter Summary
 
 - **`std::atomic`** for lock-free counters, flags, pointers

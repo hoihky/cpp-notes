@@ -203,6 +203,22 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   color: var(--text-muted);
 }
 
+.doc-body h2#spark-engine-in-practice,
+.doc-body h2[id*="spark-engine-in-practice"] {
+  margin-top: 2.5rem;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+  border-left: 4px solid #6366f1;
+  border-bottom: none;
+  border-radius: var(--radius);
+  font-size: 1.35rem;
+}
+
+.doc-body h2#spark-engine-in-practice + p,
+.doc-body h2[id*="spark-engine-in-practice"] + p {
+  margin-top: 1rem;
+}
+
 .doc-body code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -210,6 +226,8 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   padding: 0.15em 0.4em;
   border-radius: 5px;
   color: #be185d;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
 }
 
 .doc-body pre {
@@ -226,6 +244,8 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   padding: 0;
   color: inherit;
   font-size: 0.85rem;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
 }
 
 .doc-body pre code.hljs {

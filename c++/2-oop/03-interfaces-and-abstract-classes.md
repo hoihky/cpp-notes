@@ -175,6 +175,45 @@ void audit(L& logger, std::string_view event) {
 | Heap allocation typical | Stack / inline |
 | Plugin systems | Generic algorithms |
 
+## Spark Engine in Practice
+
+The **Spark** game engine separates engine code from game code through pure virtual interfaces — a textbook application of **dependency inversion**.
+
+`IGame` is the contract every demo and shipped game implements. The engine owns the main loop; your code only fills in the hooks:
+
+```cpp
+// spark/include/spark/engine/IGame.hpp
+class IGame {
+public:
+    virtual ~IGame() = default;
+    virtual void OnAttach(IEngineContext& context) = 0;
+    virtual void OnDetach() = 0;
+    virtual void OnUpdate(const FrameTiming& timing, IEngineContext& context) = 0;
+    virtual void OnRender(IRenderFrame& frame, IEngineContext& context) = 0;
+};
+```
+
+`Engine` stores the game as `UniquePtr<IGame>` — it never includes concrete demo headers:
+
+```cpp
+// spark/include/spark/engine/Engine.hpp
+class Engine {
+public:
+    explicit Engine(UniquePtr<IGame> game);
+    // ...
+};
+```
+
+This mirrors the dependency-injection example above: production code passes a `Connect3Demo`, tests can pass a minimal stub, and the engine binary stays unchanged.
+
+Spark also applies **interface segregation** at finer granularity:
+
+- `IUiElement` — layout and painting for any UI control
+- `IUiControlsFactory` — creates families of controls for one backend (native Spark UI vs Dear ImGui)
+- `IComponentSnapshotHandler` — serializes one ECS component kind during scene save/load
+
+Each interface is small and focused. Editor panels depend on `IEditorPanel`; physics shapes implement `IShape2D` with `Overlaps` and `Raycast` — clients never see unrelated methods.
+
 ## Chapter Summary
 
 - Abstract classes define **contracts** via pure virtual functions

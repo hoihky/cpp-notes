@@ -91,6 +91,42 @@ Reallocation invalidates all iterators; erase invalidates from erase point onwar
 
 Custom dynamic arrays teach allocation; **`std::vector`** adds exception safety, allocators, debug checks.
 
+## Spark Engine in Practice
+
+Spark implements `Array<T>` — a `std::vector`-like dynamic array used throughout the engine instead of pulling in the full STL container for every subsystem.
+
+Key design points visible in the source:
+
+```cpp
+// spark/include/spark/core/Array.hpp
+template<typename T>
+class Array {
+    T* data = nullptr;
+    std::size_t count = 0;
+    std::size_t capacity = 0;
+public:
+    void PushBack(const T& value);
+    void PushBack(T&& value);
+    void Reserve(std::size_t newCapacity);
+    // Rule of Five: copy, move, destructor
+};
+```
+
+**Geometric growth** — `Reserve` doubles capacity when full, giving amortized O(1) `PushBack` — same strategy as `std::vector`.
+
+**Placement new** — elements are constructed in uninitialized storage:
+
+```cpp
+new (data + count) T(MoveTemp(value));
+++count;
+```
+
+**Contiguous iteration** — `GameWorld` stores `Array<UniquePtr<GameObject>>`; the update loop walks raw pointers with index access, maximizing cache locality.
+
+`GameObject::children` is `Array<GameObject*>` — non-owning pointers to child entities in the scene hierarchy. Ownership stays with `GameWorld`; the array is just a view of relationships.
+
+Reading `Array.hpp` side-by-side with the `std::vector` chapter makes the standard library's design choices concrete rather than magical.
+
 ## Chapter Summary
 
 - **Contiguous** storage — O(1) index, great cache locality

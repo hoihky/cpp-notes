@@ -145,6 +145,43 @@ s->~string();  // must destroy manually — no delete
 
 Used in allocators, embedded systems, and `std::optional`-style storage.
 
+## Spark Engine in Practice
+
+Spark's custom containers make memory layout visible in source you can read.
+
+**`LinkedListNode<T>`** — explicit three-pointer node layout:
+
+```cpp
+// spark/include/spark/core/LinkedList.hpp
+template<typename T>
+struct LinkedListNode {
+    T value;
+    LinkedListNode* prev = nullptr;
+    LinkedListNode* next = nullptr;
+};
+```
+
+**`SharedControlBlock<T>`** — separate heap block holding refcounts and object pointer (mirrors `std::shared_ptr`):
+
+```cpp
+// spark/include/spark/memory/SharedPtr.hpp
+struct SharedControlBlock {
+    std::size_t strongCount = 0;
+    std::size_t weakCount = 0;
+    T* object = nullptr;
+};
+```
+
+The `SharedPtr` object itself is just a pointer to this control block — two `sizeof(void*)` parts on the stack.
+
+**`Array<T>`** — contiguous `T* data` with `count` and `capacity`; elements constructed via placement `new` into raw storage from `::operator new`.
+
+**`GameComponent` hierarchy** — each polymorphic component carries a hidden **vptr** (typically 8 bytes on 64-bit) before its data members. `MeshComponent` adds mesh pointer + material refs after the vtable pointer.
+
+**`enum class ComponentKind : std::uint32_t`** — fixed underlying type, no padding surprises when stored in arrays or serialized.
+
+Reading `sizeof` implications in Spark helps connect abstract object-model rules to real engine structs.
+
 ## Chapter Summary
 
 - Objects have **size**, **alignment**, and optional **padding**

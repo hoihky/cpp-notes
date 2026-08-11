@@ -205,6 +205,49 @@ cmake --build build --verbose
 # MSVC: cmake --build build -- /v:diag
 ```
 
+## Spark Engine in Practice
+
+Spark's `CMakeLists.txt` handles all three platforms from one file:
+
+**Apple vs Windows vs Linux audio backends:**
+
+```cmake
+if (APPLE)
+    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputApple.cpp)
+elseif (WIN32)
+    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputWin32.cpp)
+else ()
+    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputNull.cpp)
+endif ()
+```
+
+**Static vs shared library:**
+
+```cmake
+option(SPARK_BUILD_ENGINE_SHARED "Build as shared library" OFF)
+if (SPARK_BUILD_ENGINE_SHARED)
+    add_library(SparkEngine SHARED ${SPARK_ENGINE_SOURCES})
+else ()
+    add_library(SparkEngine STATIC ${SPARK_ENGINE_SOURCES})
+endif ()
+```
+
+**Platform-specific link libraries:**
+
+```cmake
+if (APPLE)
+    target_link_libraries(SparkEngine PRIVATE
+        "-framework Cocoa" "-framework IOKit" ...)
+elseif (WIN32)
+    target_link_libraries(SparkDemo PRIVATE ole32 uuid)
+endif ()
+target_link_libraries(SparkEngine PRIVATE glfw Vulkan::Vulkan)
+```
+
+**Compiler-specific warnings** — `/W4 /permissive-` on MSVC, `-Wall -Wextra -Wpedantic` on Clang/GCC.
+
+Build on macOS with Ninja + `CMAKE_BUILD_TYPE=Debug`; on Windows with Visual Studio generator and `--config Release` — same `CMakeLists.txt`, different generators.
+
 ## Chapter Summary
 
 - **Linux/macOS:** Ninja + `-DCMAKE_BUILD_TYPE=...`

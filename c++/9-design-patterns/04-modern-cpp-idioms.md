@@ -120,6 +120,34 @@ std::optional<User> find_user(Id id);
 std::expected<Data, Error> load();
 ```
 
+## Spark Engine in Practice
+
+Spark embodies most idioms from this chapter:
+
+| Idiom | Spark example |
+|-------|---------------|
+| **RAII** | `UniquePtr`, `SharedPtr`, mutex `lock_guard` |
+| **Pimpl** | `Engine::UniquePtr<Impl>` |
+| **Strong enums** | `enum class ComponentKind`, `SignalId`, `AssetLoadState` |
+| **`[[nodiscard]]`** | `MakeUnique`, `GetComponent`, query functions |
+| **`final` / `override`** | All concrete components and UI controls |
+| **Type erasure** | `std::function` callbacks on `HealthComponent::SetOnDeath` |
+| **Dependency inversion** | `IGame`, `IEngineContext`, `IFramePresenter` |
+
+Spark deliberately avoids `std::optional` and `std::variant` in many places — nullable pointers and `enum class` discriminators serve the same role with less overhead in a game loop. Compare `GetComponent<T>()` returning `T*` (nullptr = not found) versus `std::optional<T&>`.
+
+`enum class` is used pervasively:
+
+```cpp
+enum class AssetLoadState : std::uint8_t {
+    None, Queued, Loading, Ready, Failed
+};
+```
+
+Scoped, typed, and compact — no accidental `int` comparison with unrelated enums.
+
+The engine's custom `UniquePtr` / `Array` / `HashMap` types are themselves modern C++ idioms: reimplement standard abstractions when you need to understand, customize, or minimize dependencies — then use `std::chrono` and `std::filesystem` where the standard library is clearly sufficient.
+
 ## Chapter Summary
 
 - Modern C++ favors **RAII**, **smart pointers**, **variants**, **concepts**

@@ -119,6 +119,57 @@ C++17 fold expressions:
 (template{std::forward<Args>(args)}, ...);
 ```
 
+## Spark Engine in Practice
+
+Spark names its forwarding utilities `MoveTemp` and `Forward` (same semantics as `std::move` and `std::forward`):
+
+```cpp
+// spark/include/spark/core/Utility.hpp
+template<typename T>
+constexpr typename RemoveReference<T>::Type&& MoveTemp(T&& value) noexcept {
+    return static_cast<typename RemoveReference<T>::Type&&>(value);
+}
+
+template<typename T>
+constexpr T&& Forward(typename RemoveReference<T>::Type& value) noexcept {
+    return static_cast<T&&>(value);
+}
+```
+
+`MakeUnique` is the canonical perfect-forwarding factory — arguments keep their value category all the way to `new T(...)`:
+
+```cpp
+template<typename T, typename... Args>
+UniquePtr<T> MakeUnique(Args&&... args) {
+    return UniquePtr<T>(new T(Forward<Args>(args)...));
+}
+```
+
+`GameObject::AddComponent<T, Args...>` is a member-template factory with the same pattern:
+
+```cpp
+template<typename T, typename... Args>
+T* AddComponent(Args&&... args) {
+    static_assert(std::is_base_of_v<GameComponent, T>);
+    auto ptr = MakeUnique<T>(Forward<Args>(args)...);
+    // ...
+}
+```
+
+If you pass an lvalue `config` object, `T` is constructed with a copy; if you pass `MoveTemp(config)`, it is move-constructed — all without overload explosion.
+
+`Scene::ForEachDrawableInViewFrustum` forwards a callable without knowing whether the caller passed a lambda, a function object, or a moved `std::function`:
+
+```cpp
+template<typename Fn>
+void ForEachDrawableInViewFrustum(Fn&& fn) {
+    // ...
+    std::forward<Fn>(fn)(drawable);
+}
+```
+
+This is the same technique behind `std::vector::emplace`, `std::thread` constructors, and every modern C++ factory.
+
 ## Chapter Summary
 
 - **Forwarding reference** = `T&&` with deduced `T`

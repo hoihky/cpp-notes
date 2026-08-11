@@ -122,6 +122,41 @@ public:
 };
 ```
 
+## Spark Engine in Practice
+
+Spark applies the Rule of Five deliberately — different types need different special-member policies:
+
+| Type | Policy | Reason |
+|------|--------|--------|
+| `GameObject` | All five **deleted** | Entity identity is immovable; lives at a fixed `GameWorld` index |
+| `GameComponent` | Copy **deleted**, destructor **default** | Components are non-copyable; polymorphic teardown via virtual dtor |
+| `UniquePtr<T>` | Copy **deleted**, move **defined** | Exclusive ownership |
+| `Array<T>` | Rule of Five **implemented** | Owns raw storage with placement-new |
+| `Engine` | Copy/move **deleted** | Single owner of subsystems via pimpl |
+
+`GameObject` is the clearest example of "delete what must not happen":
+
+```cpp
+GameObject(const GameObject&) = delete;
+GameObject& operator=(const GameObject&) = delete;
+GameObject(GameObject&&) = delete;
+GameObject& operator=(GameObject&&) = delete;
+```
+
+If entities could be moved, pointers held by scripts, physics, and the scene graph would dangle. Deleting move forces all code to work with stable `GameObject*` handles.
+
+`Array<T>` follows the full Rule of Five because it manages uninitialized storage:
+
+```cpp
+Array(Array&& other) noexcept : data(other.data), count(other.count), capacity(other.capacity) {
+    other.data = nullptr;
+    other.count = 0;
+    other.capacity = 0;
+}
+```
+
+This is the same pointer-theft pattern as `std::vector`'s move constructor — a textbook Rule-of-Five implementation you can read without template noise from the standard library.
+
 ## Chapter Summary
 
 - **Rule of Zero** — use RAII members; let compiler generate specials

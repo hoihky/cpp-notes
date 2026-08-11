@@ -127,6 +127,54 @@ auto c = std::make_shared<Connection>();
 auto self = c->get_ptr();
 ```
 
+## Spark Engine in Practice
+
+Spark re-implements `std::unique_ptr`, `std::shared_ptr`, and `std::weak_ptr` as `Spark::UniquePtr`, `Spark::SharedPtr`, and `Spark::WeakPtr`. Reading the engine source is one of the clearest ways to understand what the standard library does under the hood.
+
+`UniquePtr` is move-only — copy is deleted, destructor calls `delete`:
+
+```cpp
+// spark/include/spark/memory/UniquePtr.hpp
+template<typename T>
+class UniquePtr {
+public:
+    UniquePtr(const UniquePtr&) = delete;
+    UniquePtr& operator=(const UniquePtr&) = delete;
+
+    constexpr UniquePtr(UniquePtr&& other) noexcept : ptr(other.ptr) {
+        other.ptr = nullptr;
+    }
+    ~UniquePtr() { Reset(); }
+    // ...
+};
+
+template<typename T, typename... Args>
+UniquePtr<T> MakeUnique(Args&&... args) {
+    return UniquePtr<T>(new T(Forward<Args>(args)...));
+}
+```
+
+Ownership in the ECS mirrors the guidelines table above:
+
+| Object | Pointer type | Why |
+|--------|--------------|-----|
+| `GameWorld` → `GameObject` | `UniquePtr<GameObject>` | World exclusively owns each entity |
+| `GameObject` → `GameComponent` | `UniquePtr<GameComponent>` | Components die with their entity |
+| Asset cache → `Mesh`, `Texture2D` | `SharedPtr<Mesh>` | Many drawables reference the same GPU asset |
+
+`GameObject::AddComponent` creates a `UniquePtr<T>`, calls `OnAttach`, then **releases** ownership into a `UniquePtr<GameComponent>` stored in an `Array` — the same upcast pattern you use when converting `unique_ptr<Derived>` to `unique_ptr<Base>`:
+
+```cpp
+auto ptr = MakeUnique<T>(Forward<Args>(args)...);
+T* raw = ptr.Get();
+components.PushBack(UniquePtr<GameComponent>(
+    static_cast<GameComponent*>(ptr.Release())));
+raw->OnAttach(*this);
+return raw;  // non-owning handle for immediate use
+```
+
+The returned `T*` is a **borrow**; the `Array` holds the owning `UniquePtr`.
+
 ## Chapter Summary
 
 - **`unique_ptr`** — default owning pointer; move-only

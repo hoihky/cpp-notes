@@ -167,6 +167,18 @@ public:
 };
 ```
 
+## Spark Engine in Practice
+
+**Scene tree** — `GameObject` parent/child links form a directed tree; `SetParent` rejects cycles.
+
+**Grid adjacency** — `Connect3Demo` treats the board as a graph of adjacent cells for swap and match detection.
+
+**Traversal** — `GameWorld::ForEachGameObject` visits all entities; `SparkTreeView::VisitNode` DFS-walks UI nodes.
+
+**Update ordering** — `std::stable_sort` on component `UpdatePriority()` is a per-entity topological ordering of dependencies.
+
+Spark uses domain-specific graphs (scene tree, tile grid) rather than a generic `Graph` class.
+
 ## Chapter Summary
 
 - **Adjacency list** — default for sparse graphs

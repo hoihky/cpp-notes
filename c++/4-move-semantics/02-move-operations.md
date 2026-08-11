@@ -113,6 +113,40 @@ public:
 
 Better: wrap in `std::unique_ptr` with custom deleter → Rule of Zero.
 
+## Spark Engine in Practice
+
+Spark's `Array<T>` move constructor **steals** the three-tuple `(data, count, capacity)` in O(1):
+
+```cpp
+Array(Array&& other) noexcept
+    : data(other.data), count(other.count), capacity(other.capacity) {
+    other.data = nullptr;
+    other.count = 0;
+    other.capacity = 0;
+}
+```
+
+The moved-from `Array` is empty but valid — exactly the moved-from state requirement from this chapter.
+
+`UniquePtr`'s move constructor nulls the source pointer:
+
+```cpp
+constexpr UniquePtr(UniquePtr&& other) noexcept : ptr(other.ptr) {
+    other.ptr = nullptr;
+}
+```
+
+`Utf8String` uses `= default` on its move operations because its only member is an `Array<char>` that already moves correctly — Rule of Zero through composition.
+
+In demo code, `Connect3Demo::MakeGemAtlas()` builds a pixel buffer, then chains moves into a texture and finally into a `SharedPtr` — no copies of large buffers:
+
+```cpp
+auto pixels = GenerateGemPixels(width, height);
+auto texture = MakeShared<Texture2D>(MoveTemp(pixels), width, height);
+```
+
+`ReleaseRootElement() { return MoveTemp(root); }` on editor panels transfers `UniquePtr<IUiElement>` ownership to the caller — move as return value avoids copying an entire UI subtree.
+
 ## Chapter Summary
 
 - **Move** transfers ownership in O(1) for heap buffers

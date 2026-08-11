@@ -213,6 +213,45 @@ class Widget {
 
 Use Doxygen or similar; document invariants and thread safety.
 
+## Spark Engine in Practice
+
+Spark follows the conventions from this chapter in its repository layout and build:
+
+**Project structure:**
+
+```
+spark/
+  include/spark/     # public headers (IGame.hpp, ecs/, render/, ui/)
+  src/spark/         # implementation (.cpp)
+  assets/            # textures, audio, shaders
+  CMakeLists.txt     # single top-level build
+```
+
+**Warnings enabled per compiler** — the same MSVC vs GCC/Clang split taught here:
+
+```cmake
+# spark/CMakeLists.txt
+if (MSVC)
+    target_compile_options(SparkEngine PRIVATE /W4 /permissive-)
+else ()
+    target_compile_options(SparkEngine PRIVATE
+        -Wall -Wextra -Wpedantic
+        -Wno-missing-field-initializers)
+endif ()
+```
+
+**Feature options** gate optional modules without `#ifdef` soup in source:
+
+```cmake
+option(SPARK_BUILD_TESTS "Build Spark unit tests (GoogleTest)" OFF)
+option(SPARK_BUILD_EDITOR "Compile editor module" OFF)
+option(SPARK_ENABLE_IMGUI "Build Dear ImGui backend" ON)
+```
+
+**Documentation in headers** — Spark uses block comments on public APIs (`/** Game contract — implement IGame */`), documenting lifecycle, thread safety, and ownership expectations directly above classes like `GameWorldAssetLoader` and `IGame`.
+
+**Dependency injection** — games implement `IGame`; the engine never includes demo headers. Tests can stub `IEngineContext` without linking GLFW or Vulkan.
+
 ## Chapter Summary
 
 - Use **CMake** (or equivalent) with explicit `CMAKE_CXX_STANDARD`

@@ -121,6 +121,45 @@ Probing sequences (linear, quadratic) store entries in table array — better ca
 | Worst case | O(n) collisions | O(log n) |
 | Iterator stability | Rehash invalidates | Stable |
 
+## Spark Engine in Practice
+
+Spark's `HashMap<K, V, Hasher, KeyEq>` uses **separate chaining** — the same collision strategy as `std::unordered_map`:
+
+```cpp
+// spark/include/spark/core/HashMap.hpp
+template<typename K, typename V,
+         typename Hasher = DefaultHash<K>,
+         typename KeyEq = DefaultKeyEqual<K>>
+class HashMap {
+    Array<HashMapNode<K, V>*> buckets;  // each bucket is a linked list
+    std::size_t numEntries = 0;
+};
+```
+
+Each `HashMapNode` holds `key`, `value`, and `next` pointer — classic bucket chaining.
+
+`GameWorldAssetLoader` tracks load state per asset with a custom key type:
+
+```cpp
+struct JobKey {
+    Utf8String path;
+    AssetLoadJobKind kind;
+    bool operator==(const JobKey& o) const noexcept { /* ... */ }
+};
+
+struct JobKeyHasher {
+    std::size_t operator()(const JobKey& k) const noexcept {
+        // djb2-style hash over kind + path bytes
+    }
+};
+
+HashMap<JobKey, AssetLoadState, JobKeyHasher> states;
+```
+
+This is exactly the **custom hash + equality** pattern from this chapter — composite keys need both functors. The loader's `states` map is accessed from both the main thread (`Pump`) and the worker thread (`WorkerLoop`), always under `std::mutex` — hash table correctness depends on external synchronization, just like `std::unordered_map`.
+
+`HashMap` is move-only (copy deleted) — ownership of the bucket array transfers with move semantics, matching `UniquePtr` and `Array` policies elsewhere in Spark.
+
 ## Chapter Summary
 
 - **Hash + bucket** + **collision resolution**

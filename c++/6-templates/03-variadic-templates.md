@@ -88,6 +88,49 @@ std::apply([](int a, double b, const char* c) {
 }, t);
 ```
 
+## Spark Engine in Practice
+
+Spark's ECS queries are built on **variadic templates** — the same technique behind `std::tuple`, `std::apply`, and `std::make_unique`.
+
+`GameWorld::ForEachGameObjectWithComponents` takes a parameter pack of component types:
+
+```cpp
+// spark/include/spark/scene/GameWorld.hpp
+template<typename... ComponentTypes, typename Fn>
+void ForEachGameObjectWithComponents(Fn&& fn, const GameObjectQueryFilter& filter = {}) {
+    ForEachGameObject([&](GameObject* object) {
+        if (GameObjectHasAllComponents<ComponentTypes...>(object)) {
+            fn(object);
+        }
+    }, filter);
+}
+```
+
+Usage reads like a query language:
+
+```cpp
+world.ForEachGameObjectWithComponents<MeshComponent, MaterialComponent>(
+    [](GameObject* obj) {
+        // only objects with BOTH components
+    });
+```
+
+The helper `GameObjectHasAllComponents` uses **recursive variadic templates** with `if constexpr`:
+
+```cpp
+// spark/include/spark/ecs/GameObjectQuery.hpp
+template<typename... ComponentTypes>
+bool GameObjectHasAllComponents(const GameObject* object) noexcept {
+    if constexpr (sizeof...(ComponentTypes) == 0) {
+        return object != nullptr;
+    } else {
+        return GameObjectQueryDetail::HasAllComponents<ComponentTypes...>(object);
+    }
+}
+```
+
+The empty pack (`sizeof... == 0`) is the base case — same pattern as recursive `count` in this chapter. `MakeUnique<T, Args...>` and `Engine::NewGame<GameType, Args...>` use the same `typename... Args` syntax for constructor forwarding.
+
 ## Chapter Summary
 
 - **`typename... Args`** — variadic template parameters

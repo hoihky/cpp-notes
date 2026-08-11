@@ -88,6 +88,21 @@ auto result = get_records()
     | std::views::take(100);
 ```
 
+## Spark Engine in Practice
+
+Spark predates heavy `std::ranges` adoption and instead implements **composable iteration** through template member functions:
+
+```cpp
+world.ForEachGameObjectWithComponents<MeshComponent, MaterialComponent>(
+    [](GameObject* obj) { /* draw */ });
+
+scene.ForEachDrawableInViewFrustum(viewProj, [&](/* ... */) { /* ... */ });
+```
+
+Compare to a ranges pipeline: `objects() | views::filter(...) | views::transform(...)`. Spark's `ForEach*` methods are **eager**; ranges views are **lazy**. For a game frame loop, eager iteration with early-exit is often clearer.
+
+For **non-owning spans**, Spark passes `Array::GetData()` + `GetSize()` to `std::sort` — the same contract as `std::span<T>`. `Utf8StringView` is Spark's `string_view`.
+
 ## Chapter Summary
 
 - **Views** compose with `|` — lazy, non-owning

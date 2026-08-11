@@ -224,6 +224,30 @@ if (std::any_of(v.begin(), v.end(), pred)) { /* ... */ }
 // Over manual loop when intent is clearer
 ```
 
+## Spark Engine in Practice
+
+Spark is written in **C++23** and uses modern idioms consistently — a good codebase to study after reading this chapter.
+
+```cpp
+// spark/CMakeLists.txt
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+```
+
+Throughout the engine you will see:
+
+- **`nullptr`** instead of `NULL` — every pointer default-initializes to `nullptr`
+- **`enum class`** — `ComponentKind`, `SignalId`, `AssetLoadState` (scoped, no implicit int conversion)
+- **`[[nodiscard]]`** — on `MakeUnique`, `GetComponent`, factory functions (ignore-at-your-peril returns)
+- **`noexcept`** — on move operations, accessors, and hot-path queries
+- **`override` / `final`** — on every virtual override in components and UI controls
+- **`= delete`** — on copy for `GameObject`, `GameComponent`, `UniquePtr`
+- **Range-for** — iterating `Array<UniquePtr<GameComponent>>` in destructors and update loops
+- **Lambdas** — `GameWorld::ForEachGameObject([&](GameObject* o) { ... })`
+
+The engine compiles as a **static library** (`SparkEngine`) plus demo executables — headers in `include/spark/`, sources in `src/spark/`, matching the project layout recommended in the building chapter.
+
 ## Chapter Summary
 
 - Modern C++ emphasizes **RAII**, **value semantics**, and the **standard library**

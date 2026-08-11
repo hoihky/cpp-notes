@@ -102,6 +102,34 @@ int Counter<T>::count = 0;  // pre-C++17 definition required
 
 Each `Counter<T>` has its own `count`.
 
+## Spark Engine in Practice
+
+Spark's container templates show class templates, default parameters, and specialization in one codebase.
+
+**Default type parameters** — `HashMap` accepts custom hash and equality functors:
+
+```cpp
+template<typename K, typename V,
+         typename Hasher = DefaultHash<K>,
+         typename KeyEq = DefaultKeyEqual<K>>
+class HashMap { /* ... */ };
+```
+
+`GameWorldAssetLoader` specializes with `JobKeyHasher` for composite keys.
+
+**Template specialization** — `UniquePtr` has a primary template and an array specialization:
+
+```cpp
+template<typename T> class UniquePtr { /* single object, delete */ };
+template<typename T> class UniquePtr<T[]> { /* operator[], delete[] */ };
+```
+
+`MakeUnique<T>` vs `MakeUnique<T[]>(count)` dispatch to the correct specialization — same pattern as `std::unique_ptr`.
+
+**Member templates** — `GameObject::AddComponent<T, Args...>` is a template member function on a non-template class.
+
+**CTAD-like factories** — `MakeUnique<Mesh>(path)` deduces nothing (explicit `T`), but `MakeShared<Texture2D>(MoveTemp(pixels), w, h)` reads like a constructor call with deduced argument types.
+
 ## Chapter Summary
 
 - **Class templates** parameterize types across the whole class

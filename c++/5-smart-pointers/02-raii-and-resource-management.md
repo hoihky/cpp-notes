@@ -103,6 +103,36 @@ void f() {
 }
 ```
 
+## Spark Engine in Practice
+
+RAII is the organizing principle of Spark's resource management:
+
+**Pimpl** — `Engine` owns `UniquePtr<Impl>`. When `Engine` is destroyed, `~Impl` shuts down GLFW, Vulkan, audio, and input in the correct order without exposing any of those types in the public header.
+
+**Exclusive ownership** — `GameWorld` stores `Array<UniquePtr<GameObject>>`. When the world is destroyed, every entity and its components are cleaned up automatically.
+
+**Shared GPU assets** — `SharedPtr<Mesh>` and `SharedPtr<Texture2D>` live in asset caches. When the last drawable releases a mesh, the destructor runs and GPU buffers are freed.
+
+**Thread lifecycle** — `GameWorldAssetLoader::Shutdown()` is explicit RAII-by-convention:
+
+```cpp
+void GameWorldAssetLoader::Shutdown() {
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        stop.store(true);
+    }
+    cv.notify_all();
+    if (worker.joinable()) {
+        worker.join();  // wait for worker to finish current job
+    }
+    // clear queues under lock
+}
+```
+
+The destructor calls `Shutdown()` if the user forgot — defense in depth. Compare to Vulkan capture helpers (`VulkanVideoCapture::Destroy()`) that release GPU resources deterministically before the device is destroyed.
+
+Every `UniquePtr::Reset()` and `SharedPtr` refcount reaching zero triggers the correct destructor — no manual `delete` scattered through gameplay code.
+
 ## Chapter Summary
 
 - **RAII** — acquire in ctor, release in dtor

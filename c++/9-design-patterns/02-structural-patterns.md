@@ -156,6 +156,30 @@ Widget::~Widget() = default;
 
 Reduces compile dependencies — common in libraries.
 
+## Spark Engine in Practice
+
+**Bridge** — `IUiBackend` separates the UI abstraction from implementation. `SparkUiBackend` renders native controls; `DearImguiUiBackend` wraps Dear ImGui. Game and editor code talk to `IUiBackend&` — never to either concrete backend.
+
+**Composite** — the UI tree is a composite of `IUiElement` nodes. `parent.AddChild(UniquePtr<IUiElement>)` builds trees of panels, buttons, and lists with uniform `Measure` / `Arrange` / `Paint` traversal.
+
+**Facade** — `Engine` is a facade over windowing, rendering, input, audio, and timing. Game code calls `OnUpdate` / `OnRender`; it never touches Vulkan or GLFW directly.
+
+**Pimpl** — `Engine` stores `UniquePtr<Impl>`:
+
+```cpp
+// spark/include/spark/engine/Engine.hpp
+class Engine {
+    // ...
+private:
+    struct Impl;
+    UniquePtr<Impl> impl;
+};
+```
+
+The public header includes only `IGame.hpp` and `UniquePtr.hpp` — not megabytes of graphics headers. This is the same compile-time firewall described in the Pimpl section above, used at the top level of the engine.
+
+**Adapter** — `DearImguiUiBackend` adapts Dear ImGui's immediate-mode API to Spark's retained-mode `IUiElement` interface.
+
 ## Chapter Summary
 
 - **Adapter** — legacy interop

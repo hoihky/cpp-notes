@@ -98,6 +98,40 @@ error: constraint 'Sortable<T>' not satisfied
 | Hard errors deep in template | Early constraint failure |
 | C++11 era | C++20 preferred |
 
+## Spark Engine in Practice
+
+Spark ships without relying on `<concepts>` for every constraint — it implements a custom `DerivedFrom` concept using classic type-trait techniques, then uses C++20 `requires` at call sites:
+
+```cpp
+// spark/include/spark/core/TypeTraits.hpp
+template<typename Derived, typename Base>
+inline constexpr bool IsDerivedFromV =
+    Detail::IsPublicSubobjectPointerUpcastV<RemoveCvT<Derived>, RemoveCvT<Base>>;
+
+template<typename Derived, typename Base>
+concept DerivedFrom = IsDerivedFromV<Derived, Base>;
+```
+
+The implementation probes whether `static_cast<const volatile Base*>(static_cast<const volatile Derived*>(nullptr))` is well-formed — private or protected inheritance fails at compile time, just like `std::derived_from`.
+
+`AdoptUiChild` constrains the template parameter so only real UI elements can be adopted into a parent:
+
+```cpp
+// spark/include/spark/ui/spark/UiChild.hpp
+template<typename T>
+    requires DerivedFrom<T, IUiElement>
+inline void AdoptUiChild(IUiElement& parent, UniquePtr<T> child) {
+    if (child) {
+        parent.AddChild(UniquePtr<IUiElement>(
+            static_cast<IUiElement*>(child.Release())));
+    }
+}
+```
+
+Without the concept, a typo like `AdoptUiChild(parent, MoveTemp(mesh))` would fail deep inside `AddChild` with a confusing error. With `requires DerivedFrom<T, IUiElement>`, the compiler rejects it at the call site.
+
+`GameObject::AddComponent<T>` uses `static_assert(std::is_base_of_v<GameComponent, T>)` — the pre-concepts equivalent of the same idea.
+
 ## Chapter Summary
 
 - **Concepts** document and enforce template requirements

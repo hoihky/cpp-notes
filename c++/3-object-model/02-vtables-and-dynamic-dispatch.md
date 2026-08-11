@@ -133,6 +133,27 @@ public:
 
 - **std::variant** for closed type sets
 
+## Spark Engine in Practice
+
+Every `GameComponent` subclass carries a **vtable pointer** (vptr). When `GameObject::UpdateComponents` calls `c->OnUpdate(...)`, the CPU loads the vptr, indexes into the vtable, and jumps indirectly — exactly the mechanism described above.
+
+`GameComponent` declares six virtual functions (`Kind`, `OnAttach`, `OnDetach`, `OnUpdate`, `OnSignal`, `UpdatePriority`). Concrete components override only what they need; defaults in the base handle the rest.
+
+`ComponentSnapshotRegistry` dispatches serialization through `IComponentSnapshotHandler` — another vtable:
+
+```cpp
+class IComponentSnapshotHandler {
+public:
+    virtual ~IComponentSnapshotHandler() = default;
+    virtual bool TryCapture(const GameComponent& component, /* ... */) = 0;
+    virtual bool TryRestore(GameObject& object, /* ... */) = 0;
+};
+```
+
+Each handler (`TransformSnapshotHandler`, `MeshSnapshotHandler`, …) is a `final` class registered at startup. The registry stores `UniquePtr<IComponentSnapshotHandler>` and calls `TryCapture` through the base pointer — runtime plugin-style extensibility without recompiling the serializer.
+
+Compare this to `GetComponent<T>()`, which uses `static_cast` after a `Kind()` enum check — **no vtable** on the query path, only on the lifecycle hooks. Spark chooses virtual dispatch where behavior varies at runtime, and compile-time dispatch where the type is known.
+
 ## Chapter Summary
 
 - **vptr** per object → **vtable** per class → indirect call

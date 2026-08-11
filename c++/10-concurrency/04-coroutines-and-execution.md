@@ -105,6 +105,35 @@ std::sort(std::execution::par_unseq, v.begin(), v.end());
 
 Requires thread-safe element access; distinct from `std::execution` C++26 framework.
 
+## Spark Engine in Practice
+
+Spark does **not use C++ coroutines** (`co_await`, `co_yield`, `co_return`) anywhere in the engine. Async work is handled by:
+
+| Approach | Spark example |
+|----------|---------------|
+| **Worker thread** | `GameWorldAssetLoader::WorkerLoop` |
+| **Callback** | `HealthComponent::SetOnDeath(std::function<...>)` |
+| **Polling** | `Pump(GameWorld&)` commits completed assets each frame |
+
+This is a deliberate trade-off:
+
+- **Coroutines** shine for I/O-bound async with many concurrent waits (network, disk)
+- **Game engines** often prefer explicit threads with known join points — frame budgets require predictable latency
+- **Callbacks** (`std::function`, `UiVoidCallback`) handle one-shot events without async state machines
+
+A hypothetical coroutine version of asset loading might look like:
+
+```cpp
+Task<SharedPtr<Mesh>> LoadMeshAsync(std::string path) {
+    auto data = co_await ReadFileAsync(path);
+    co_return DecodeMesh(data);
+}
+```
+
+Spark's actual code blocks on file I/O in a worker thread and signals completion via condition variable — simpler to debug, no coroutine allocator overhead.
+
+When C++26 `std::execution` matures, engines may adopt sender/receiver for GPU/CPU pipeline composition; Spark's current model is the **thread + mutex + cv** baseline this chapter's coroutines would replace.
+
 ## Chapter Summary
 
 - **Coroutines** — `co_await`, `co_yield`, `co_return` for async generators

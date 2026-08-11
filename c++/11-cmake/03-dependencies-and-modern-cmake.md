@@ -246,6 +246,55 @@ find_package(Threads REQUIRED)
 target_link_libraries(app PRIVATE Threads::Threads)
 ```
 
+## Spark Engine in Practice
+
+Spark's root `CMakeLists.txt` is a real-world application of modern CMake from this chapter:
+
+**`FetchContent` for dependencies** — GLFW is downloaded at configure time, no system install required:
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(glfw
+    GIT_REPOSITORY https://github.com/glfw/glfw.git
+    GIT_TAG 3.4)
+FetchContent_MakeAvailable(glfw)
+```
+
+**`find_package` for system libs** — Vulkan is required on the host:
+
+```cmake
+find_package(Vulkan REQUIRED)
+```
+
+**Imported targets, not raw flags**:
+
+```cmake
+target_link_libraries(SparkEngine PRIVATE glfw Vulkan::Vulkan)
+```
+
+**`target_include_directories` with visibility**:
+
+```cmake
+target_include_directories(SparkEngine
+    PUBLIC  $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
+    PRIVATE ${CMAKE_SOURCE_DIR}/src)
+```
+
+`PUBLIC` propagates include paths to `SparkDemo` and tests; `PRIVATE` keeps internal sources hidden.
+
+**Feature options**:
+
+```cmake
+option(SPARK_ENABLE_IMGUI "Build Dear ImGui backend" ON)
+option(SPARK_BUILD_TESTS "Build unit tests" OFF)
+```
+
+**Platform-conditional sources** — different audio backends per OS are selected with `if(APPLE)` / `elseif(WIN32)` blocks, keeping one `CMakeLists.txt` cross-platform.
+
+**`CMAKE_EXPORT_COMPILE_COMMANDS ON`** — generates `compile_commands.json` for clangd and IDE navigation — the workflow from the debugging chapter.
+
+This is the same target-based, transitive-dependency model taught here — applied to a C++23 engine with shaders, optional ImGui, and GoogleTest via `cmake/SparkTests.cmake`.
+
 ## Chapter Summary
 
 - Link with `target_link_libraries` and visibility `PUBLIC`/`PRIVATE`/`INTERFACE`
