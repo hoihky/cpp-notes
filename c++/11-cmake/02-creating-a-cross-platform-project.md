@@ -272,14 +272,14 @@ cmake --install build --prefix ./dist
 
 Other projects can `find_package(CalcApp)` after install.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark mirrors the multi-target project structure from this chapter:
+Afire mirrors the multi-target project structure from this chapter:
 
 ```
-spark/
-  include/spark/          # PUBLIC headers
-  src/spark/              # PRIVATE sources
+afire/
+  include/afire/          # PUBLIC headers
+  src/afire/              # PRIVATE sources
   assets/                 # runtime data
   CMakeLists.txt
 ```
@@ -287,15 +287,15 @@ spark/
 **Library + executable:**
 
 ```cmake
-add_library(SparkEngine STATIC ${SPARK_ENGINE_SOURCES})
-add_executable(SparkDemo ${SPARK_DEMO_SOURCES})
-target_link_libraries(SparkDemo PRIVATE SparkEngine)
+add_library(AfireEngine STATIC ${AFIRE_ENGINE_SOURCES})
+add_executable(AfireDemo ${SPARK_DEMO_SOURCES})
+target_link_libraries(AfireDemo PRIVATE AfireEngine)
 ```
 
 **Include directories with visibility:**
 
 ```cmake
-target_include_directories(SparkEngine PUBLIC
+target_include_directories(AfireEngine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_BINARY_DIR}/include
     PRIVATE ${SPARK_STB_DIR})
@@ -305,13 +305,13 @@ target_include_directories(SparkEngine PUBLIC
 
 ```cmake
 configure_file(
-    ${CMAKE_SOURCE_DIR}/include/spark/config.hpp.in
-    ${CMAKE_BINARY_DIR}/include/spark/config.hpp)
+    ${CMAKE_SOURCE_DIR}/include/afire/config.hpp.in
+    ${CMAKE_BINARY_DIR}/include/afire/config.hpp)
 ```
 
-**Custom build step for shaders** — `add_custom_command` compiles GLSL to SPIR-V; `add_custom_target(SparkShaders)` groups the outputs; `add_dependencies(SparkEngine SparkShaders)` ensures shaders build first.
+**Custom build step for shaders** — `add_custom_command` compiles GLSL to SPIR-V; `add_custom_target(AfireShaders)` groups the outputs; `add_dependencies(AfireEngine AfireShaders)` ensures shaders build first.
 
-**Tests** (optional) — `cmake/SparkTests.cmake` uses `enable_testing()` + GoogleTest via `FetchContent`, gated by `SPARK_BUILD_TESTS`.
+**Tests** (optional) — `cmake/AfireTests.cmake` uses `enable_testing()` + GoogleTest via `FetchContent`, gated by `AFIRE_BUILD_TESTS`.
 
 ## Chapter Summary
 

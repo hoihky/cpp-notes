@@ -121,12 +121,12 @@ std::unique_ptr<Base> p = std::make_unique<Derived>();
 
 Never `delete` through base pointer without virtual destructor.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
 `GameObject`'s destructor demonstrates **deterministic teardown** in reverse attachment order:
 
 ```cpp
-// spark/src/spark/ecs/GameObject.cpp
+// afire/src/afire/ecs/GameObject.cpp
 GameObject::~GameObject() {
     for (std::size_t i = 0; i < components.GetSize(); ++i) {
         UniquePtr<GameComponent>& up = components[i];
@@ -144,7 +144,7 @@ Each component receives `OnDetach` before its destructor runs — mirrors callin
 `Array<T>` constructs elements with **placement new** into raw storage:
 
 ```cpp
-// spark/include/spark/core/Array.hpp (copy constructor excerpt)
+// afire/include/afire/core/Array.hpp (copy constructor excerpt)
 data = static_cast<T*>(::operator new(sizeof(T) * capacity));
 for (std::size_t i = 0; i < count; ++i) {
     new (data + i) T(other.data[i]);  // placement new

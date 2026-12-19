@@ -510,7 +510,7 @@ public:
 <ul>
 <li><strong>std::variant</strong> for closed type sets</li>
 </ul>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
 <p>Every <code>GameComponent</code> subclass carries a <strong>vtable pointer</strong> (vptr). When <code>GameObject::UpdateComponents</code> calls <code>c-&gt;OnUpdate(...)</code>, the CPU loads the vptr, indexes into the vtable, and jumps indirectly — exactly the mechanism described above.</p>
 <p><code>GameComponent</code> declares six virtual functions (<code>Kind</code>, <code>OnAttach</code>, <code>OnDetach</code>, <code>OnUpdate</code>, <code>OnSignal</code>, <code>UpdatePriority</code>). Concrete components override only what they need; defaults in the base handle the rest.</p>
 <p><code>ComponentSnapshotRegistry</code> dispatches serialization through <code>IComponentSnapshotHandler</code> — another vtable:</p>
@@ -522,7 +522,7 @@ public:
 };
 </code></pre>
 <p>Each handler (<code>TransformSnapshotHandler</code>, <code>MeshSnapshotHandler</code>, …) is a <code>final</code> class registered at startup. The registry stores <code>UniquePtr&lt;IComponentSnapshotHandler&gt;</code> and calls <code>TryCapture</code> through the base pointer — runtime plugin-style extensibility without recompiling the serializer.</p>
-<p>Compare this to <code>GetComponent&lt;T&gt;()</code>, which uses <code>static_cast</code> after a <code>Kind()</code> enum check — <strong>no vtable</strong> on the query path, only on the lifecycle hooks. Spark chooses virtual dispatch where behavior varies at runtime, and compile-time dispatch where the type is known.</p>
+<p>Compare this to <code>GetComponent&lt;T&gt;()</code>, which uses <code>static_cast</code> after a <code>Kind()</code> enum check — <strong>no vtable</strong> on the query path, only on the lifecycle hooks. Afire chooses virtual dispatch where behavior varies at runtime, and compile-time dispatch where the type is known.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>vptr</strong> per object → <strong>vtable</strong> per class → indirect call</li>
@@ -582,7 +582,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

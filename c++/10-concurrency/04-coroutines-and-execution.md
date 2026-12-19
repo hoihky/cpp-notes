@@ -105,11 +105,11 @@ std::sort(std::execution::par_unseq, v.begin(), v.end());
 
 Requires thread-safe element access; distinct from `std::execution` C++26 framework.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark does **not use C++ coroutines** (`co_await`, `co_yield`, `co_return`) anywhere in the engine. Async work is handled by:
+Afire does **not use C++ coroutines** (`co_await`, `co_yield`, `co_return`) anywhere in the engine. Async work is handled by:
 
-| Approach | Spark example |
+| Approach | Afire example |
 |----------|---------------|
 | **Worker thread** | `GameWorldAssetLoader::WorkerLoop` |
 | **Callback** | `HealthComponent::SetOnDeath(std::function<...>)` |
@@ -130,9 +130,9 @@ Task<SharedPtr<Mesh>> LoadMeshAsync(std::string path) {
 }
 ```
 
-Spark's actual code blocks on file I/O in a worker thread and signals completion via condition variable — simpler to debug, no coroutine allocator overhead.
+Afire's actual code blocks on file I/O in a worker thread and signals completion via condition variable — simpler to debug, no coroutine allocator overhead.
 
-When C++26 `std::execution` matures, engines may adopt sender/receiver for GPU/CPU pipeline composition; Spark's current model is the **thread + mutex + cv** baseline this chapter's coroutines would replace.
+When C++26 `std::execution` matures, engines may adopt sender/receiver for GPU/CPU pipeline composition; Afire's current model is the **thread + mutex + cv** baseline this chapter's coroutines would replace.
 
 ## Chapter Summary
 

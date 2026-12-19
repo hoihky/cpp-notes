@@ -605,31 +605,31 @@ class Widget {
 };
 </code></pre>
 <p>Use Doxygen or similar; document invariants and thread safety.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark follows the conventions from this chapter in its repository layout and build:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire follows the conventions from this chapter in its repository layout and build:</p>
 <p><strong>Project structure:</strong></p>
-<pre><code>spark/
-include/spark/     # public headers (IGame.hpp, ecs/, render/, ui/)
-src/spark/         # implementation (.cpp)
+<pre><code>afire/
+include/afire/     # public headers (IGame.hpp, ecs/, render/, ui/)
+src/afire/         # implementation (.cpp)
 assets/            # textures, audio, shaders
 CMakeLists.txt     # single top-level build
 </code></pre>
 <p><strong>Warnings enabled per compiler</strong> — the same MSVC vs GCC/Clang split taught here:</p>
-<pre><code class="language-cmake"># spark/CMakeLists.txt
+<pre><code class="language-cmake"># afire/CMakeLists.txt
 if (MSVC)
-    target_compile_options(SparkEngine PRIVATE /W4 /permissive-)
+    target_compile_options(AfireEngine PRIVATE /W4 /permissive-)
 else ()
-    target_compile_options(SparkEngine PRIVATE
+    target_compile_options(AfireEngine PRIVATE
         -Wall -Wextra -Wpedantic
         -Wno-missing-field-initializers)
 endif ()
 </code></pre>
 <p><strong>Feature options</strong> gate optional modules without <code>#ifdef</code> soup in source:</p>
-<pre><code class="language-cmake">option(SPARK_BUILD_TESTS "Build Spark unit tests (GoogleTest)" OFF)
-option(SPARK_BUILD_EDITOR "Compile editor module" OFF)
+<pre><code class="language-cmake">option(AFIRE_BUILD_TESTS "Build Afire unit tests (GoogleTest)" OFF)
+option(AFIRE_BUILD_EDITOR "Compile editor module" OFF)
 option(SPARK_ENABLE_IMGUI "Build Dear ImGui backend" ON)
 </code></pre>
-<p><strong>Documentation in headers</strong> — Spark uses block comments on public APIs (<code>/** Game contract — implement IGame */</code>), documenting lifecycle, thread safety, and ownership expectations directly above classes like <code>GameWorldAssetLoader</code> and <code>IGame</code>.</p>
+<p><strong>Documentation in headers</strong> — Afire uses block comments on public APIs (<code>/** Game contract — implement IGame */</code>), documenting lifecycle, thread safety, and ownership expectations directly above classes like <code>GameWorldAssetLoader</code> and <code>IGame</code>.</p>
 <p><strong>Dependency injection</strong> — games implement <code>IGame</code>; the engine never includes demo headers. Tests can stub <code>IEngineContext</code> without linking GLFW or Vulkan.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
@@ -703,7 +703,7 @@ option(SPARK_ENABLE_IMGUI "Build Dear ImGui backend" ON)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

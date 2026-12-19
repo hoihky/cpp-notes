@@ -470,15 +470,15 @@ process({1, 2, 3});  // from array / initializer
 | std::views::transform(extract_id)
 | std::views::take(100);
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark predates heavy <code>std::ranges</code> adoption and instead implements <strong>composable iteration</strong> through template member functions:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire predates heavy <code>std::ranges</code> adoption and instead implements <strong>composable iteration</strong> through template member functions:</p>
 <pre><code class="language-cpp">world.ForEachGameObjectWithComponents&lt;MeshComponent, MaterialComponent&gt;(
     [](GameObject* obj) { /* draw */ });
 
 scene.ForEachDrawableInViewFrustum(viewProj, [&amp;](/* ... */) { /* ... */ });
 </code></pre>
-<p>Compare to a ranges pipeline: <code>objects() | views::filter(...) | views::transform(...)</code>. Spark's <code>ForEach*</code> methods are <strong>eager</strong>; ranges views are <strong>lazy</strong>. For a game frame loop, eager iteration with early-exit is often clearer.</p>
-<p>For <strong>non-owning spans</strong>, Spark passes <code>Array::GetData()</code> + <code>GetSize()</code> to <code>std::sort</code> — the same contract as <code>std::span&lt;T&gt;</code>. <code>Utf8StringView</code> is Spark's <code>string_view</code>.</p>
+<p>Compare to a ranges pipeline: <code>objects() | views::filter(...) | views::transform(...)</code>. Afire's <code>ForEach*</code> methods are <strong>eager</strong>; ranges views are <strong>lazy</strong>. For a game frame loop, eager iteration with early-exit is often clearer.</p>
+<p>For <strong>non-owning spans</strong>, Afire passes <code>Array::GetData()</code> + <code>GetSize()</code> to <code>std::sort</code> — the same contract as <code>std::span&lt;T&gt;</code>. <code>Utf8StringView</code> is Afire's <code>string_view</code>.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>Views</strong> compose with <code>|</code> — lazy, non-owning</li>
@@ -531,7 +531,7 @@ scene.ForEachDrawableInViewFrustum(viewProj, [&amp;](/* ... */) { /* ... */ });
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

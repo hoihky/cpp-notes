@@ -474,9 +474,9 @@ opt.reset();              // destroy
 // unique_ptr calls ~Derived via virtual ~Base
 </code></pre>
 <p>Never <code>delete</code> through base pointer without virtual destructor.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
 <p><code>GameObject</code>'s destructor demonstrates <strong>deterministic teardown</strong> in reverse attachment order:</p>
-<pre><code class="language-cpp">// spark/src/spark/ecs/GameObject.cpp
+<pre><code class="language-cpp">// afire/src/afire/ecs/GameObject.cpp
 GameObject::~GameObject() {
     for (std::size_t i = 0; i &lt; components.GetSize(); ++i) {
         UniquePtr&lt;GameComponent&gt;&amp; up = components[i];
@@ -490,7 +490,7 @@ GameObject::~GameObject() {
 </code></pre>
 <p>Each component receives <code>OnDetach</code> before its destructor runs — mirrors calling <code>shutdown()</code> before <code>delete</code> in the NVI pattern. Because <code>GameComponent::~GameComponent()</code> is virtual, destroying through <code>UniquePtr&lt;GameComponent&gt;</code> correctly runs <code>~MeshComponent</code>, <code>~HealthComponent</code>, etc.</p>
 <p><code>Array&lt;T&gt;</code> constructs elements with <strong>placement new</strong> into raw storage:</p>
-<pre><code class="language-cpp">// spark/include/spark/core/Array.hpp (copy constructor excerpt)
+<pre><code class="language-cpp">// afire/include/afire/core/Array.hpp (copy constructor excerpt)
 data = static_cast&lt;T*&gt;(::operator new(sizeof(T) * capacity));
 for (std::size_t i = 0; i &lt; count; ++i) {
     new (data + i) T(other.data[i]);  // placement new
@@ -570,7 +570,7 @@ for (std::size_t i = 0; i &lt; count; ++i) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

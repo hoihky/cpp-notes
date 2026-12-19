@@ -517,9 +517,9 @@ std::unordered_map&lt;Point, int, PointHash, PointEq&gt; grid;
 </tr>
 </tbody>
 </table>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's <code>HashMap&lt;K, V, Hasher, KeyEq&gt;</code> uses <strong>separate chaining</strong> — the same collision strategy as <code>std::unordered_map</code>:</p>
-<pre><code class="language-cpp">// spark/include/spark/core/HashMap.hpp
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's <code>HashMap&lt;K, V, Hasher, KeyEq&gt;</code> uses <strong>separate chaining</strong> — the same collision strategy as <code>std::unordered_map</code>:</p>
+<pre><code class="language-cpp">// afire/include/afire/core/HashMap.hpp
 template&lt;typename K, typename V,
          typename Hasher = DefaultHash&lt;K&gt;,
          typename KeyEq = DefaultKeyEqual&lt;K&gt;&gt;
@@ -545,7 +545,7 @@ struct JobKeyHasher {
 HashMap&lt;JobKey, AssetLoadState, JobKeyHasher&gt; states;
 </code></pre>
 <p>This is exactly the <strong>custom hash + equality</strong> pattern from this chapter — composite keys need both functors. The loader's <code>states</code> map is accessed from both the main thread (<code>Pump</code>) and the worker thread (<code>WorkerLoop</code>), always under <code>std::mutex</code> — hash table correctness depends on external synchronization, just like <code>std::unordered_map</code>.</p>
-<p><code>HashMap</code> is move-only (copy deleted) — ownership of the bucket array transfers with move semantics, matching <code>UniquePtr</code> and <code>Array</code> policies elsewhere in Spark.</p>
+<p><code>HashMap</code> is move-only (copy deleted) — ownership of the bucket array transfers with move semantics, matching <code>UniquePtr</code> and <code>Array</code> policies elsewhere in Afire.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>Hash + bucket</strong> + <strong>collision resolution</strong></li>
@@ -594,7 +594,7 @@ HashMap&lt;JobKey, AssetLoadState, JobKeyHasher&gt; states;
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

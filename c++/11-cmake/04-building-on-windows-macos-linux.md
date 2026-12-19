@@ -205,30 +205,30 @@ cmake --build build --verbose
 # MSVC: cmake --build build -- /v:diag
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's `CMakeLists.txt` handles all three platforms from one file:
+Afire's `CMakeLists.txt` handles all three platforms from one file:
 
 **Apple vs Windows vs Linux audio backends:**
 
 ```cmake
 if (APPLE)
-    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputApple.cpp)
+    list(APPEND AFIRE_ENGINE_SOURCES src/afire/audio/SoundOutputApple.cpp)
 elseif (WIN32)
-    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputWin32.cpp)
+    list(APPEND AFIRE_ENGINE_SOURCES src/afire/audio/SoundOutputWin32.cpp)
 else ()
-    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputNull.cpp)
+    list(APPEND AFIRE_ENGINE_SOURCES src/afire/audio/SoundOutputNull.cpp)
 endif ()
 ```
 
 **Static vs shared library:**
 
 ```cmake
-option(SPARK_BUILD_ENGINE_SHARED "Build as shared library" OFF)
-if (SPARK_BUILD_ENGINE_SHARED)
-    add_library(SparkEngine SHARED ${SPARK_ENGINE_SOURCES})
+option(AFIRE_BUILD_ENGINE_SHARED "Build as shared library" OFF)
+if (AFIRE_BUILD_ENGINE_SHARED)
+    add_library(AfireEngine SHARED ${AFIRE_ENGINE_SOURCES})
 else ()
-    add_library(SparkEngine STATIC ${SPARK_ENGINE_SOURCES})
+    add_library(AfireEngine STATIC ${AFIRE_ENGINE_SOURCES})
 endif ()
 ```
 
@@ -236,12 +236,12 @@ endif ()
 
 ```cmake
 if (APPLE)
-    target_link_libraries(SparkEngine PRIVATE
+    target_link_libraries(AfireEngine PRIVATE
         "-framework Cocoa" "-framework IOKit" ...)
 elseif (WIN32)
-    target_link_libraries(SparkDemo PRIVATE ole32 uuid)
+    target_link_libraries(AfireDemo PRIVATE ole32 uuid)
 endif ()
-target_link_libraries(SparkEngine PRIVATE glfw Vulkan::Vulkan)
+target_link_libraries(AfireEngine PRIVATE glfw Vulkan::Vulkan)
 ```
 
 **Compiler-specific warnings** — `/W4 /permissive-` on MSVC, `-Wall -Wextra -Wpedantic` on Clang/GCC.

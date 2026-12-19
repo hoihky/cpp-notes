@@ -471,13 +471,13 @@ void set_color(Color c);
 <pre><code class="language-cpp">std::optional&lt;User&gt; find_user(Id id);
 std::expected&lt;Data, Error&gt; load();
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark embodies most idioms from this chapter:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire embodies most idioms from this chapter:</p>
 <table class="table">
 <thead>
 <tr>
 <th>Idiom</th>
-<th>Spark example</th>
+<th>Afire example</th>
 </tr>
 </thead>
 <tbody>
@@ -511,7 +511,7 @@ std::expected&lt;Data, Error&gt; load();
 </tr>
 </tbody>
 </table>
-<p>Spark deliberately avoids <code>std::optional</code> and <code>std::variant</code> in many places — nullable pointers and <code>enum class</code> discriminators serve the same role with less overhead in a game loop. Compare <code>GetComponent&lt;T&gt;()</code> returning <code>T*</code> (nullptr = not found) versus <code>std::optional&lt;T&amp;&gt;</code>.</p>
+<p>Afire deliberately avoids <code>std::optional</code> and <code>std::variant</code> in many places — nullable pointers and <code>enum class</code> discriminators serve the same role with less overhead in a game loop. Compare <code>GetComponent&lt;T&gt;()</code> returning <code>T*</code> (nullptr = not found) versus <code>std::optional&lt;T&amp;&gt;</code>.</p>
 <p><code>enum class</code> is used pervasively:</p>
 <pre><code class="language-cpp">enum class AssetLoadState : std::uint8_t {
     None, Queued, Loading, Ready, Failed
@@ -591,7 +591,7 @@ std::expected&lt;Data, Error&gt; load();
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

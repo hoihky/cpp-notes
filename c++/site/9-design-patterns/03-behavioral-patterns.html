@@ -501,8 +501,8 @@ public:
 </code></pre>
 <h2 id="visitor">Visitor</h2>
 <p>Double dispatch on heterogeneous hierarchy — <code>std::visit</code> on <code>variant</code> often replaces classic Visitor in modern C++.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p><strong>Observer</strong> — Spark's signal system is a lightweight observer pattern:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p><strong>Observer</strong> — Afire's signal system is a lightweight observer pattern:</p>
 <pre><code class="language-cpp">// GameObject broadcasts to all sibling components
 void GameObject::EmitSignal(SignalId id, const SignalPayload&amp; payload,
                             GameComponent* sender);
@@ -512,7 +512,7 @@ virtual void OnSignal(GameObject&amp; owner, SignalId id, const SignalPayload&am
 </code></pre>
 <p><code>HealthComponent</code> emits <code>SignalId::Died</code> when HP reaches zero; <code>AnimationEventReceiver</code> listens for <code>SignalId::DamageApplied</code>. The sender is excluded from its own broadcast — no accidental self-notification.</p>
 <p><strong>Strategy</strong> — <code>IComponentSnapshotHandler</code> encapsulates serialize/deserialize logic per component kind. <code>ComponentSnapshotRegistry</code> picks the right strategy at runtime based on <code>ComponentKind</code>.</p>
-<p><strong>State</strong> — <code>FsmStateMachine</code> with <code>IFsmState</code> drives character animation (<code>Sprite2DCharacterAnimFsm</code>, <code>Character3DAnimFsm</code> components). Each state implements <code>OnEnter</code>, <code>OnUpdate</code>, <code>OnExit</code> — classic State pattern without <code>std::variant</code> (Spark uses virtual states for open-ended animation graphs).</p>
+<p><strong>State</strong> — <code>FsmStateMachine</code> with <code>IFsmState</code> drives character animation (<code>Sprite2DCharacterAnimFsm</code>, <code>Character3DAnimFsm</code> components). Each state implements <code>OnEnter</code>, <code>OnUpdate</code>, <code>OnExit</code> — classic State pattern without <code>std::variant</code> (Afire uses virtual states for open-ended animation graphs).</p>
 <p><strong>Template Method</strong> — <code>UiElementBase::Measure()</code> calls protected <code>DoMeasure()</code> — invariant layout logic runs in the base; subclasses customize sizing.</p>
 <p><strong>Object Pool</strong> — <code>Platformer2D::BulletPool</code> reuses sprite bullets to avoid per-shot allocations:</p>
 <pre><code class="language-cpp">/** Object-pool of lightweight sprite bullets.
@@ -573,7 +573,7 @@ class BulletPool final { /* ... */ };
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

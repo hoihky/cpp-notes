@@ -470,10 +470,10 @@ std::apply([](int a, double b, const char* c) {
     std::println("{} {} {}", a, b, c);
 }, t);
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's ECS queries are built on <strong>variadic templates</strong> — the same technique behind <code>std::tuple</code>, <code>std::apply</code>, and <code>std::make_unique</code>.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's ECS queries are built on <strong>variadic templates</strong> — the same technique behind <code>std::tuple</code>, <code>std::apply</code>, and <code>std::make_unique</code>.</p>
 <p><code>GameWorld::ForEachGameObjectWithComponents</code> takes a parameter pack of component types:</p>
-<pre><code class="language-cpp">// spark/include/spark/scene/GameWorld.hpp
+<pre><code class="language-cpp">// afire/include/afire/scene/GameWorld.hpp
 template&lt;typename... ComponentTypes, typename Fn&gt;
 void ForEachGameObjectWithComponents(Fn&amp;&amp; fn, const GameObjectQueryFilter&amp; filter = {}) {
     ForEachGameObject([&amp;](GameObject* object) {
@@ -490,7 +490,7 @@ void ForEachGameObjectWithComponents(Fn&amp;&amp; fn, const GameObjectQueryFilte
 });
 </code></pre>
 <p>The helper <code>GameObjectHasAllComponents</code> uses <strong>recursive variadic templates</strong> with <code>if constexpr</code>:</p>
-<pre><code class="language-cpp">// spark/include/spark/ecs/GameObjectQuery.hpp
+<pre><code class="language-cpp">// afire/include/afire/ecs/GameObjectQuery.hpp
 template&lt;typename... ComponentTypes&gt;
 bool GameObjectHasAllComponents(const GameObject* object) noexcept {
     if constexpr (sizeof...(ComponentTypes) == 0) {
@@ -549,7 +549,7 @@ bool GameObjectHasAllComponents(const GameObject* object) noexcept {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

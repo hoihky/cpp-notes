@@ -503,8 +503,8 @@ if (a.type() == typeid(std::string)) {
 </tbody>
 </table>
 <p>RTTI adds binary size and virtual table metadata — some embedded builds disable it (<code>-fno-rtti</code>).</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark uses all four cast styles, each in its appropriate context:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire uses all four cast styles, each in its appropriate context:</p>
 <p><strong><code>static_cast</code></strong> — upcasting and downcasting when the type is already verified:</p>
 <pre><code class="language-cpp">// GameObject::AddComponent — UniquePtr&lt;Derived&gt; → UniquePtr&lt;Base&gt;
 components.PushBack(UniquePtr&lt;GameComponent&gt;(
@@ -514,11 +514,11 @@ components.PushBack(UniquePtr&lt;GameComponent&gt;(
 return static_cast&lt;T*&gt;(c);
 </code></pre>
 <p><strong><code>dynamic_cast</code></strong> — safe downcast through polymorphic UI hierarchy:</p>
-<pre><code class="language-cpp">// SparkMultiSelectList.cpp — find a SparkButton among IUiElement children
-SparkButton* btn = dynamic_cast&lt;SparkButton*&gt;(child.Get());
+<pre><code class="language-cpp">// AfireMultiSelectList.cpp — find an AfireButton among IUiElement children
+AfireButton* btn = dynamic_cast&lt;AfireButton*&gt;(child.Get());
 </code></pre>
 <p><strong><code>reinterpret_cast</code></strong> — C API interop boundary only:</p>
-<pre><code class="language-cpp">// SparkInteropComponents.cpp — opaque C handles ↔ C++ objects
+<pre><code class="language-cpp">// AfireInteropComponents.cpp — opaque C handles ↔ C++ objects
 auto* component = reinterpret_cast&lt;GameComponent*&gt;(handle);
 </code></pre>
 <p><code>Engine::Run()</code> uses <code>dynamic_cast&lt;ISceneProvider*&gt;(game.Get())</code> to optionally bind a scene when the game implements that secondary interface — runtime type query without a fat base class.</p>
@@ -567,7 +567,7 @@ auto* component = reinterpret_cast&lt;GameComponent*&gt;(handle);
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

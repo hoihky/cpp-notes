@@ -278,9 +278,9 @@ Attach to running process:
 
 Docker: build Debug inside container with `-g`, run `gdbserver :2345 ./app`, connect from host IDE.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark is configured for IDE debugging out of the box:
+Afire is configured for IDE debugging out of the box:
 
 ```cmake
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -298,16 +298,16 @@ ln -sf build/compile_commands.json .
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
-./build/SparkDemo
+./build/AfireDemo
 ```
 
-**Launch configuration** — point your debugger at `build/SparkDemo` (or `build/Debug/SparkDemo.exe` on MSVC multi-config).
+**Launch configuration** — point your debugger at `build/AfireDemo` (or `build/Debug/AfireDemo.exe` on MSVC multi-config).
 
 **Shader build errors** — `add_custom_command` for SPIR-V shows up in verbose builds (`cmake --build build --verbose`); fix GLSL in `assets/shaders/`.
 
 **Sanitizers** — add `-fsanitize=address` via `target_compile_options` for development builds to catch use-after-free in custom containers (`Array`, `UniquePtr`).
 
-**GoogleTest** — enable with `-DSPARK_BUILD_TESTS=ON` and run `ctest --test-dir build` when tests are configured in `cmake/SparkTests.cmake`.
+**GoogleTest** — enable with `-DAFIRE_BUILD_TESTS=ON` and run `ctest --test-dir build` when tests are configured in `cmake/AfireTests.cmake`.
 
 ## Chapter Summary
 

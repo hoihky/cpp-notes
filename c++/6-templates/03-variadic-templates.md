@@ -88,14 +88,14 @@ std::apply([](int a, double b, const char* c) {
 }, t);
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's ECS queries are built on **variadic templates** — the same technique behind `std::tuple`, `std::apply`, and `std::make_unique`.
+Afire's ECS queries are built on **variadic templates** — the same technique behind `std::tuple`, `std::apply`, and `std::make_unique`.
 
 `GameWorld::ForEachGameObjectWithComponents` takes a parameter pack of component types:
 
 ```cpp
-// spark/include/spark/scene/GameWorld.hpp
+// afire/include/afire/scene/GameWorld.hpp
 template<typename... ComponentTypes, typename Fn>
 void ForEachGameObjectWithComponents(Fn&& fn, const GameObjectQueryFilter& filter = {}) {
     ForEachGameObject([&](GameObject* object) {
@@ -118,7 +118,7 @@ world.ForEachGameObjectWithComponents<MeshComponent, MaterialComponent>(
 The helper `GameObjectHasAllComponents` uses **recursive variadic templates** with `if constexpr`:
 
 ```cpp
-// spark/include/spark/ecs/GameObjectQuery.hpp
+// afire/include/afire/ecs/GameObjectQuery.hpp
 template<typename... ComponentTypes>
 bool GameObjectHasAllComponents(const GameObject* object) noexcept {
     if constexpr (sizeof...(ComponentTypes) == 0) {

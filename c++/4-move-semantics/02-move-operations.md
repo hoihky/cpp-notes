@@ -113,9 +113,9 @@ public:
 
 Better: wrap in `std::unique_ptr` with custom deleter → Rule of Zero.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's `Array<T>` move constructor **steals** the three-tuple `(data, count, capacity)` in O(1):
+Afire's `Array<T>` move constructor **steals** the three-tuple `(data, count, capacity)` in O(1):
 
 ```cpp
 Array(Array&& other) noexcept

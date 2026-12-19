@@ -491,7 +491,7 @@ std::priority_queue&lt;int, std::vector&lt;int&gt;, std::greater&lt;int&gt;&gt; 
 </tr>
 </tbody>
 </table>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
 <p><strong>FIFO job queue</strong> — <code>GameWorldAssetLoader</code> uses <code>Array&lt;PendingJob&gt;</code> as a queue:</p>
 <pre><code class="language-cpp">pendingJobs.PushBack(job);           // enqueue (main thread)
 job = pendingJobs[0];
@@ -548,7 +548,7 @@ pendingJobs.RemoveAt(0);             // dequeue (worker thread)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -519,12 +519,12 @@ Widget::Widget() : pimpl_{std::make_unique&lt;Impl&gt;()} {}
 Widget::~Widget() = default;
 </code></pre>
 <p>Reduces compile dependencies — common in libraries.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p><strong>Bridge</strong> — <code>IUiBackend</code> separates the UI abstraction from implementation. <code>SparkUiBackend</code> renders native controls; <code>DearImguiUiBackend</code> wraps Dear ImGui. Game and editor code talk to <code>IUiBackend&amp;</code> — never to either concrete backend.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p><strong>Bridge</strong> — <code>IUiBackend</code> separates the UI abstraction from implementation. <code>AfireUiBackend</code> renders native controls; <code>DearImguiUiBackend</code> wraps Dear ImGui. Game and editor code talk to <code>IUiBackend&amp;</code> — never to either concrete backend.</p>
 <p><strong>Composite</strong> — the UI tree is a composite of <code>IUiElement</code> nodes. <code>parent.AddChild(UniquePtr&lt;IUiElement&gt;)</code> builds trees of panels, buttons, and lists with uniform <code>Measure</code> / <code>Arrange</code> / <code>Paint</code> traversal.</p>
 <p><strong>Facade</strong> — <code>Engine</code> is a facade over windowing, rendering, input, audio, and timing. Game code calls <code>OnUpdate</code> / <code>OnRender</code>; it never touches Vulkan or GLFW directly.</p>
 <p><strong>Pimpl</strong> — <code>Engine</code> stores <code>UniquePtr&lt;Impl&gt;</code>:</p>
-<pre><code class="language-cpp">// spark/include/spark/engine/Engine.hpp
+<pre><code class="language-cpp">// afire/include/afire/engine/Engine.hpp
 class Engine {
     // ...
 private:
@@ -533,7 +533,7 @@ private:
 };
 </code></pre>
 <p>The public header includes only <code>IGame.hpp</code> and <code>UniquePtr.hpp</code> — not megabytes of graphics headers. This is the same compile-time firewall described in the Pimpl section above, used at the top level of the engine.</p>
-<p><strong>Adapter</strong> — <code>DearImguiUiBackend</code> adapts Dear ImGui's immediate-mode API to Spark's retained-mode <code>IUiElement</code> interface.</p>
+<p><strong>Adapter</strong> — <code>DearImguiUiBackend</code> adapts Dear ImGui's immediate-mode API to Afire's retained-mode <code>IUiElement</code> interface.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>Adapter</strong> — legacy interop</li>
@@ -583,7 +583,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

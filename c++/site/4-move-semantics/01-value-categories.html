@@ -509,9 +509,9 @@ std::vector&lt;int&gt; c = std::move(a);  // move
 decltype(x) a = x;      // int
 decltype((x)) b = x;  // int&amp; — (x) is lvalue
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's <code>MoveTemp</code> and <code>Forward</code> utilities make value categories explicit in engine code:</p>
-<pre><code class="language-cpp">// spark/include/spark/core/Utility.hpp
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's <code>MoveTemp</code> and <code>Forward</code> utilities make value categories explicit in engine code:</p>
+<pre><code class="language-cpp">// afire/include/afire/core/Utility.hpp
 template&lt;typename T&gt;
 constexpr typename RemoveReference&lt;T&gt;::Type&amp;&amp; MoveTemp(T&amp;&amp; value) noexcept {
     return static_cast&lt;typename RemoveReference&lt;T&gt;::Type&amp;&amp;&gt;(value);
@@ -523,7 +523,7 @@ constexpr typename RemoveReference&lt;T&gt;::Type&amp;&amp; MoveTemp(T&amp;&amp;
 void PushBack(T&amp;&amp; value);       // rvalue → MoveTemp inside
 </code></pre>
 <p><code>UniquePtr</code> is move-only: assigning or returning transfers the rvalue reference; copying an lvalue <code>UniquePtr</code> is a compile error because the copy constructor is deleted.</p>
-<p>Reading Spark's ownership code trains you to ask "is this an lvalue or rvalue?" at every transfer point — the same discipline required for correct <code>std::move</code> usage.</p>
+<p>Reading Afire's ownership code trains you to ask "is this an lvalue or rvalue?" at every transfer point — the same discipline required for correct <code>std::move</code> usage.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>lvalue</strong> — named, persistent; <strong>prvalue</strong> — pure temporary</li>
@@ -580,7 +580,7 @@ void PushBack(T&amp;&amp; value);       // rvalue → MoveTemp inside
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

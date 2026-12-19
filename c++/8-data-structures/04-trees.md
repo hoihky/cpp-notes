@@ -127,7 +127,7 @@ public:
 };
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
 **Scene hierarchy** — `GameObject` forms an N-ary tree:
 
@@ -137,7 +137,7 @@ Array<GameObject*> children;
 bool IsActiveInHierarchy() const;  // walks ancestors to root
 ```
 
-**UI tree view** — `SparkTreeView` stores flat nodes with parent indices, then DFS to build visible rows:
+**UI tree view** — `AfireTreeView` stores flat nodes with parent indices, then DFS to build visible rows:
 
 ```cpp
 void VisitNode(int id, int depth) {
@@ -149,7 +149,7 @@ void VisitNode(int id, int depth) {
 }
 ```
 
-Sorted order uses `std::stable_sort` on `Array` data — not a BST. Spark relies on standard algorithms over hand-rolled balanced trees.
+Sorted order uses `std::stable_sort` on `Array` data — not a BST. Afire relies on standard algorithms over hand-rolled balanced trees.
 
 ## Chapter Summary
 

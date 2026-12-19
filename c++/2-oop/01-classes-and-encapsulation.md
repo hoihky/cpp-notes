@@ -209,14 +209,14 @@ auto alias = doc;    // same document
 
 Modern C++ defaults to **value semantics** with optional shared ownership when needed.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's ECS is built around **encapsulated entities** (`GameObject`) and **behavior components** (`GameComponent`).
+Afire's ECS is built around **encapsulated entities** (`GameObject`) and **behavior components** (`GameComponent`).
 
 `GameObject` hides its storage and exposes only intentional operations — you cannot copy or move an entity (identity is tied to a stable slot in `GameWorld`):
 
 ```cpp
-// spark/include/spark/ecs/GameObject.hpp
+// afire/include/afire/ecs/GameObject.hpp
 class GameObject {
 public:
     GameObject(const GameObject&) = delete;

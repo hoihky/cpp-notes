@@ -481,14 +481,14 @@ std::erase_if(v, [](int x) { return x &lt; 0; });
 std::sort(std::execution::par, v.begin(), v.end());
 </code></pre>
 <p>Parallel versions — require thread-safe element access.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark uses STL algorithms on its custom <code>Array</code> containers via raw pointer ranges — the same iterator interface <code>std::sort</code> expects:</p>
-<p><strong>Sort selected indices</strong> in <code>SparkMultiSelectList</code>:</p>
-<pre><code class="language-cpp">// spark/src/spark/ui/spark/controls/SparkMultiSelectList.cpp
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire uses STL algorithms on its custom <code>Array</code> containers via raw pointer ranges — the same iterator interface <code>std::sort</code> expects:</p>
+<p><strong>Sort selected indices</strong> in <code>AfireMultiSelectList</code>:</p>
+<pre><code class="language-cpp">// afire/src/afire/ui/afire/controls/AfireMultiSelectList.cpp
 std::sort(selected.GetData(), selected.GetData() + selected.GetSize());
 </code></pre>
 <p><strong>Stable sort components by update priority</strong> before each frame:</p>
-<pre><code class="language-cpp">// spark/src/spark/ecs/GameObject.cpp
+<pre><code class="language-cpp">// afire/src/afire/ecs/GameObject.cpp
 std::stable_sort(order.GetData(), order.GetData() + order.GetSize(),
     [this](const std::size_t a, const std::size_t b) {
         return components[a]-&gt;UpdatePriority() &lt; components[b]-&gt;UpdatePriority();
@@ -496,7 +496,7 @@ std::stable_sort(order.GetData(), order.GetData() + order.GetSize(),
 </code></pre>
 <p><code>stable_sort</code> preserves relative order among equal-priority components — important when animation drivers and playback must stay ordered.</p>
 <p><strong>Shadow candidate sorting</strong> in <code>VulkanPunctualShadowPass.cpp</code> ranks lights by priority before allocating shadow maps.</p>
-<p><strong><code>ForEach</code> templates</strong> — Spark's <code>GameWorld::ForEachGameObject</code> and <code>Scene::ForEachDrawable</code> are hand-rolled iteration with lambdas — the pre-ranges style:</p>
+<p><strong><code>ForEach</code> templates</strong> — Afire's <code>GameWorld::ForEachGameObject</code> and <code>Scene::ForEachDrawable</code> are hand-rolled iteration with lambdas — the pre-ranges style:</p>
 <pre><code class="language-cpp">world.ForEachActiveGameObject([&amp;](GameObject* o) {
     if (auto* mesh = o-&gt;GetComponent&lt;MeshComponent&gt;()) { /* ... */ }
 });
@@ -554,7 +554,7 @@ std::stable_sort(order.GetData(), order.GetData() + order.GetSize(),
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

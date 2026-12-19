@@ -468,8 +468,8 @@ template&lt;typename T&gt;
 int Counter&lt;T&gt;::count = 0;  // pre-C++17 definition required
 </code></pre>
 <p>Each <code>Counter&lt;T&gt;</code> has its own <code>count</code>.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's container templates show class templates, default parameters, and specialization in one codebase.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's container templates show class templates, default parameters, and specialization in one codebase.</p>
 <p><strong>Default type parameters</strong> — <code>HashMap</code> accepts custom hash and equality functors:</p>
 <pre><code class="language-cpp">template&lt;typename K, typename V,
          typename Hasher = DefaultHash&lt;K&gt;,
@@ -536,7 +536,7 @@ template&lt;typename T&gt; class UniquePtr&lt;T[]&gt; { /* operator[], delete[] 
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

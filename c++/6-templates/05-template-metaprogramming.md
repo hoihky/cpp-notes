@@ -85,9 +85,9 @@ Static reflection will reduce boilerplate TMP for serialization and enum mapping
 3. Keep TMP readable — comment complex metafunctions
 4. Limit depth — compile times explode on deep recursion
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark implements its own type-trait layer in `TypeTraits.hpp` — a readable alternative to reading `<type_traits>` internals:
+Afire implements its own type-trait layer in `TypeTraits.hpp` — a readable alternative to reading `<type_traits>` internals:
 
 ```cpp
 template<typename T> struct RemoveReference { using Type = T; };
@@ -117,7 +117,7 @@ if constexpr (sizeof...(ComponentTypes) == 0) {
 
 **Compile-time enum** — `ComponentKind` has 70+ values; `GetComponent<T>()` compares `T::TypeKind` at runtime but the comparison is resolved at compile time per `T`.
 
-Spark favors **`constexpr`** trait functions over deep template recursion — keeping compile times manageable in a large engine.
+Afire favors **`constexpr`** trait functions over deep template recursion — keeping compile times manageable in a large engine.
 
 ## Chapter Summary
 

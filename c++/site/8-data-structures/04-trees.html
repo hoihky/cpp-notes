@@ -517,13 +517,13 @@ public:
     }
 };
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
 <p><strong>Scene hierarchy</strong> — <code>GameObject</code> forms an N-ary tree:</p>
 <pre><code class="language-cpp">GameObject* parent = nullptr;
 Array&lt;GameObject*&gt; children;
 bool IsActiveInHierarchy() const;  // walks ancestors to root
 </code></pre>
-<p><strong>UI tree view</strong> — <code>SparkTreeView</code> stores flat nodes with parent indices, then DFS to build visible rows:</p>
+<p><strong>UI tree view</strong> — <code>AfireTreeView</code> stores flat nodes with parent indices, then DFS to build visible rows:</p>
 <pre><code class="language-cpp">void VisitNode(int id, int depth) {
     visibleRows.PushBack(VisibleRow{id, depth});
     if (!nodes[id].expanded) return;
@@ -532,7 +532,7 @@ bool IsActiveInHierarchy() const;  // walks ancestors to root
     }
 }
 </code></pre>
-<p>Sorted order uses <code>std::stable_sort</code> on <code>Array</code> data — not a BST. Spark relies on standard algorithms over hand-rolled balanced trees.</p>
+<p>Sorted order uses <code>std::stable_sort</code> on <code>Array</code> data — not a BST. Afire relies on standard algorithms over hand-rolled balanced trees.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li>Know <strong>four traversals</strong> — inorder for BST sorted order</li>
@@ -577,7 +577,7 @@ bool IsActiveInHierarchy() const;  // walks ancestors to root
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

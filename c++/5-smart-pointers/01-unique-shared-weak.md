@@ -127,14 +127,14 @@ auto c = std::make_shared<Connection>();
 auto self = c->get_ptr();
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark re-implements `std::unique_ptr`, `std::shared_ptr`, and `std::weak_ptr` as `Spark::UniquePtr`, `Spark::SharedPtr`, and `Spark::WeakPtr`. Reading the engine source is one of the clearest ways to understand what the standard library does under the hood.
+Afire re-implements `std::unique_ptr`, `std::shared_ptr`, and `std::weak_ptr` as `Afire::UniquePtr`, `Afire::SharedPtr`, and `Afire::WeakPtr`. Reading the engine source is one of the clearest ways to understand what the standard library does under the hood.
 
 `UniquePtr` is move-only — copy is deleted, destructor calls `delete`:
 
 ```cpp
-// spark/include/spark/memory/UniquePtr.hpp
+// afire/include/afire/memory/UniquePtr.hpp
 template<typename T>
 class UniquePtr {
 public:

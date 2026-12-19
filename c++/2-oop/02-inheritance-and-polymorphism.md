@@ -190,14 +190,14 @@ std::visit(DrawVisitor{}, s);
 
 Trade-off: closed set only; no runtime plugin extensibility.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's component hierarchy is a real polymorphic tree. `GameComponent` defines the virtual contract; dozens of `final` subclasses (`MeshComponent`, `Rigidbody2D`, `HealthComponent`, …) override `Kind()` and selective hooks.
+Afire's component hierarchy is a real polymorphic tree. `GameComponent` defines the virtual contract; dozens of `final` subclasses (`MeshComponent`, `Rigidbody2D`, `HealthComponent`, …) override `Kind()` and selective hooks.
 
 When the engine updates a frame, it calls through the base pointer without knowing the concrete type:
 
 ```cpp
-// spark/src/spark/ecs/GameObject.cpp (simplified)
+// afire/src/afire/ecs/GameObject.cpp (simplified)
 void GameObject::UpdateComponents(const FrameTiming& timing, IEngineContext& context) {
     for (std::size_t i = 0; i < components.GetSize(); ++i) {
         GameComponent* c = components[i].Get();
@@ -210,17 +210,17 @@ void GameObject::UpdateComponents(const FrameTiming& timing, IEngineContext& con
 
 Components are sorted by `UpdatePriority()` before the loop — animation drivers run before `AnimatorComponent` playback.
 
-Spark also uses **virtual inheritance** in the UI layer to avoid the diamond problem:
+Afire also uses **virtual inheritance** in the UI layer to avoid the diamond problem:
 
 ```cpp
 // IUiButton inherits virtually from IUiElement
 class IUiButton : public virtual IUiElement { /* ... */ };
 ```
 
-`SparkTreeView` combines interface inheritance with a concrete base:
+`AfireTreeView` combines interface inheritance with a concrete base:
 
 ```cpp
-class SparkTreeView final : public ITreeView, public UiElementBase { /* ... */ };
+class AfireTreeView final : public ITreeView, public UiElementBase { /* ... */ };
 ```
 
 `UiElementBase` applies the **template method** pattern: public `Measure()` calls protected virtual `DoMeasure()` — the same NVI idiom from the interfaces chapter, now in production UI code.

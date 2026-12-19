@@ -98,12 +98,12 @@ error: constraint 'Sortable<T>' not satisfied
 | Hard errors deep in template | Early constraint failure |
 | C++11 era | C++20 preferred |
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark ships without relying on `<concepts>` for every constraint — it implements a custom `DerivedFrom` concept using classic type-trait techniques, then uses C++20 `requires` at call sites:
+Afire ships without relying on `<concepts>` for every constraint — it implements a custom `DerivedFrom` concept using classic type-trait techniques, then uses C++20 `requires` at call sites:
 
 ```cpp
-// spark/include/spark/core/TypeTraits.hpp
+// afire/include/afire/core/TypeTraits.hpp
 template<typename Derived, typename Base>
 inline constexpr bool IsDerivedFromV =
     Detail::IsPublicSubobjectPointerUpcastV<RemoveCvT<Derived>, RemoveCvT<Base>>;
@@ -117,7 +117,7 @@ The implementation probes whether `static_cast<const volatile Base*>(static_cast
 `AdoptUiChild` constrains the template parameter so only real UI elements can be adopted into a parent:
 
 ```cpp
-// spark/include/spark/ui/spark/UiChild.hpp
+// afire/include/afire/ui/afire/UiChild.hpp
 template<typename T>
     requires DerivedFrom<T, IUiElement>
 inline void AdoptUiChild(IUiElement& parent, UniquePtr<T> child) {

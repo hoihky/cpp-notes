@@ -456,8 +456,8 @@ void print_tuple(const std::tuple&lt;Ts...&gt;&amp; t) {
 <li>Keep TMP readable — comment complex metafunctions</li>
 <li>Limit depth — compile times explode on deep recursion</li>
 </ol>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark implements its own type-trait layer in <code>TypeTraits.hpp</code> — a readable alternative to reading <code>&lt;type_traits&gt;</code> internals:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire implements its own type-trait layer in <code>TypeTraits.hpp</code> — a readable alternative to reading <code>&lt;type_traits&gt;</code> internals:</p>
 <pre><code class="language-cpp">template&lt;typename T&gt; struct RemoveReference { using Type = T; };
 template&lt;typename T&gt; struct RemoveReference&lt;T&amp;&gt;  { using Type = T; };
 template&lt;typename T&gt; struct RemoveReference&lt;T&amp;&amp;&gt; { using Type = T; };
@@ -479,7 +479,7 @@ concept DerivedFrom = IsDerivedFromV&lt;Derived, Base&gt;;
 }
 </code></pre>
 <p><strong>Compile-time enum</strong> — <code>ComponentKind</code> has 70+ values; <code>GetComponent&lt;T&gt;()</code> compares <code>T::TypeKind</code> at runtime but the comparison is resolved at compile time per <code>T</code>.</p>
-<p>Spark favors <strong><code>constexpr</code></strong> trait functions over deep template recursion — keeping compile times manageable in a large engine.</p>
+<p>Afire favors <strong><code>constexpr</code></strong> trait functions over deep template recursion — keeping compile times manageable in a large engine.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>TMP</strong> computes at compile time via templates and <code>constexpr</code></li>
@@ -532,7 +532,7 @@ concept DerivedFrom = IsDerivedFromV&lt;Derived, Base&gt;;
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

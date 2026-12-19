@@ -605,8 +605,8 @@ set(CMAKE_CXX_FLAGS "-pthread")
 find_package(Threads REQUIRED)
 target_link_libraries(app PRIVATE Threads::Threads)
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's root <code>CMakeLists.txt</code> is a real-world application of modern CMake from this chapter:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's root <code>CMakeLists.txt</code> is a real-world application of modern CMake from this chapter:</p>
 <p><strong><code>FetchContent</code> for dependencies</strong> — GLFW is downloaded at configure time, no system install required:</p>
 <pre><code class="language-cmake">include(FetchContent)
 FetchContent_Declare(glfw
@@ -618,21 +618,21 @@ FetchContent_MakeAvailable(glfw)
 <pre><code class="language-cmake">find_package(Vulkan REQUIRED)
 </code></pre>
 <p><strong>Imported targets, not raw flags</strong>:</p>
-<pre><code class="language-cmake">target_link_libraries(SparkEngine PRIVATE glfw Vulkan::Vulkan)
+<pre><code class="language-cmake">target_link_libraries(AfireEngine PRIVATE glfw Vulkan::Vulkan)
 </code></pre>
 <p><strong><code>target_include_directories</code> with visibility</strong>:</p>
-<pre><code class="language-cmake">target_include_directories(SparkEngine
+<pre><code class="language-cmake">target_include_directories(AfireEngine
 PUBLIC  $&lt;BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include&gt;
 PRIVATE ${CMAKE_SOURCE_DIR}/src)
 </code></pre>
-<p><code>PUBLIC</code> propagates include paths to <code>SparkDemo</code> and tests; <code>PRIVATE</code> keeps internal sources hidden.</p>
+<p><code>PUBLIC</code> propagates include paths to <code>AfireDemo</code> and tests; <code>PRIVATE</code> keeps internal sources hidden.</p>
 <p><strong>Feature options</strong>:</p>
 <pre><code class="language-cmake">option(SPARK_ENABLE_IMGUI "Build Dear ImGui backend" ON)
-option(SPARK_BUILD_TESTS "Build unit tests" OFF)
+option(AFIRE_BUILD_TESTS "Build unit tests" OFF)
 </code></pre>
 <p><strong>Platform-conditional sources</strong> — different audio backends per OS are selected with <code>if(APPLE)</code> / <code>elseif(WIN32)</code> blocks, keeping one <code>CMakeLists.txt</code> cross-platform.</p>
 <p><strong><code>CMAKE_EXPORT_COMPILE_COMMANDS ON</code></strong> — generates <code>compile_commands.json</code> for clangd and IDE navigation — the workflow from the debugging chapter.</p>
-<p>This is the same target-based, transitive-dependency model taught here — applied to a C++23 engine with shaders, optional ImGui, and GoogleTest via <code>cmake/SparkTests.cmake</code>.</p>
+<p>This is the same target-based, transitive-dependency model taught here — applied to a C++23 engine with shaders, optional ImGui, and GoogleTest via <code>cmake/AfireTests.cmake</code>.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li>Link with <code>target_link_libraries</code> and visibility <code>PUBLIC</code>/<code>PRIVATE</code>/<code>INTERFACE</code></li>
@@ -721,7 +721,7 @@ option(SPARK_BUILD_TESTS "Build unit tests" OFF)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -88,21 +88,21 @@ std::sort(std::execution::par, v.begin(), v.end());
 
 Parallel versions — require thread-safe element access.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark uses STL algorithms on its custom `Array` containers via raw pointer ranges — the same iterator interface `std::sort` expects:
+Afire uses STL algorithms on its custom `Array` containers via raw pointer ranges — the same iterator interface `std::sort` expects:
 
-**Sort selected indices** in `SparkMultiSelectList`:
+**Sort selected indices** in `AfireMultiSelectList`:
 
 ```cpp
-// spark/src/spark/ui/spark/controls/SparkMultiSelectList.cpp
+// afire/src/afire/ui/afire/controls/AfireMultiSelectList.cpp
 std::sort(selected.GetData(), selected.GetData() + selected.GetSize());
 ```
 
 **Stable sort components by update priority** before each frame:
 
 ```cpp
-// spark/src/spark/ecs/GameObject.cpp
+// afire/src/afire/ecs/GameObject.cpp
 std::stable_sort(order.GetData(), order.GetData() + order.GetSize(),
     [this](const std::size_t a, const std::size_t b) {
         return components[a]->UpdatePriority() < components[b]->UpdatePriority();
@@ -113,7 +113,7 @@ std::stable_sort(order.GetData(), order.GetData() + order.GetSize(),
 
 **Shadow candidate sorting** in `VulkanPunctualShadowPass.cpp` ranks lights by priority before allocating shadow maps.
 
-**`ForEach` templates** — Spark's `GameWorld::ForEachGameObject` and `Scene::ForEachDrawable` are hand-rolled iteration with lambdas — the pre-ranges style:
+**`ForEach` templates** — Afire's `GameWorld::ForEachGameObject` and `Scene::ForEachDrawable` are hand-rolled iteration with lambdas — the pre-ranges style:
 
 ```cpp
 world.ForEachActiveGameObject([&](GameObject* o) {

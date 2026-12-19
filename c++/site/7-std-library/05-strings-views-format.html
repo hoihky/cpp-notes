@@ -451,10 +451,10 @@ std::regex re{R"(\d+)"};
 if (std::regex_search(text, match, re)) { /* ... */ }
 </code></pre>
 <p>Heavy — consider RE2 or other libs for production.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark implements its own string types that mirror <code>std::string</code> and <code>std::string_view</code>:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire implements its own string types that mirror <code>std::string</code> and <code>std::string_view</code>:</p>
 <p><strong><code>Utf8String</code></strong> — owns a null-terminated UTF-8 buffer backed by <code>Array&lt;char&gt;</code>:</p>
-<pre><code class="language-cpp">// spark/include/spark/core/Utf8String.hpp
+<pre><code class="language-cpp">// afire/include/afire/core/Utf8String.hpp
 class Utf8String {
     Array&lt;char&gt; bytes;
 public:
@@ -474,7 +474,7 @@ public:
 </code></pre>
 <p>UI renderers take <code>Utf8StringView</code> for labels and button text — no copy when the source <code>Utf8String</code> already exists.</p>
 <p><strong>Standard library strings</strong> appear at boundaries: <code>std::string_view</code> in <code>CoreClrHost</code> for .NET interop error messages; <code>std::filesystem::path</code> for file operations.</p>
-<p><strong>Formatting</strong> — Spark does not use <code>std::format</code> everywhere; debug output and UI text often build <code>Utf8String</code> incrementally. Compare this to the <code>std::print</code> / <code>std::format</code> style from this chapter when choosing string strategy in new code.</p>
+<p><strong>Formatting</strong> — Afire does not use <code>std::format</code> everywhere; debug output and UI text often build <code>Utf8String</code> incrementally. Compare this to the <code>std::print</code> / <code>std::format</code> style from this chapter when choosing string strategy in new code.</p>
 <p><strong>Lifetime rule</strong> — a <code>Utf8StringView</code> must not outlive its <code>Utf8String</code> owner, exactly like <code>string_view</code> must not outlive <code>string</code>.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
@@ -516,7 +516,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

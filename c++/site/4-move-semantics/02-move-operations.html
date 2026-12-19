@@ -470,8 +470,8 @@ public:
 };
 </code></pre>
 <p>Better: wrap in <code>std::unique_ptr</code> with custom deleter → Rule of Zero.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's <code>Array&lt;T&gt;</code> move constructor <strong>steals</strong> the three-tuple <code>(data, count, capacity)</code> in O(1):</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's <code>Array&lt;T&gt;</code> move constructor <strong>steals</strong> the three-tuple <code>(data, count, capacity)</code> in O(1):</p>
 <pre><code class="language-cpp">Array(Array&amp;&amp; other) noexcept
     : data(other.data), count(other.count), capacity(other.capacity) {
     other.data = nullptr;
@@ -551,7 +551,7 @@ auto texture = MakeShared&lt;Texture2D&gt;(MoveTemp(pixels), width, height);
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

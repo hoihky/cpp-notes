@@ -10,7 +10,9 @@ See [LICENSE](LICENSE) for terms (CC BY-NC 4.0 — attribution, non-commercial u
 |-------|-------------|---------------|------|
 | [Modern C++](c++/) | C++11 through C++26 — OOP, object model, move semantics, smart pointers, STL, templates, concurrency, design patterns, data structures, and CMake | [Introduction](c++/1-foundations/01-introduction-to-modern-cpp.md) | [site](c++/site/index.html) |
 
-The `c++/index.md` file lists the full chapter map (46 chapters across 11 parts). Many chapters include **Spark Engine in Practice** sections with examples from the Spark game engine (a local C++23 project used as teaching material).
+The `c++/index.md` file lists the full chapter map (46 chapters across 11 parts). Many chapters include **Afire Engine in Practice** sections with examples from the [Afire](https://github.com/hoihky/AfireGame) game engine (C++23; formerly named Spark).
+
+Engine source: [https://github.com/hoihky/AfireGame](https://github.com/hoihky/AfireGame)
 
 HTML is generated with MDWeb and is best previewed with a local static server (e.g. `npx serve c++/site`) so diagrams and assets load correctly.
 

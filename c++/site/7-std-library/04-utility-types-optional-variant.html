@@ -490,13 +490,13 @@ if (auto r = div(10, 2)) {
 std::tuple&lt;int, std::string, double&gt; t{1, "a", 3.14};
 std::get&lt;1&gt;(t);
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark largely <strong>does not use</strong> <code>std::optional</code>, <code>std::variant</code>, or <code>std::expected</code> — instead it uses patterns that predate or avoid those types:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire largely <strong>does not use</strong> <code>std::optional</code>, <code>std::variant</code>, or <code>std::expected</code> — instead it uses patterns that predate or avoid those types:</p>
 <table class="table">
 <thead>
 <tr>
 <th>Utility</th>
-<th>Spark equivalent</th>
+<th>Afire equivalent</th>
 <th>Example</th>
 </tr>
 </thead>
@@ -538,7 +538,7 @@ std::get&lt;1&gt;(t);
 <pre><code class="language-cpp">bool ok = Mesh::TryLoadFromGltf(path, *mesh, &amp;tex);
 if (!ok) { /* handle error */ }
 </code></pre>
-<p>When reading Spark, ask whether <code>optional</code>/<code>variant</code> would simplify the code — often the pointer + enum approach wins in performance-critical engine paths where avoiding extra branches and heap allocations matters.</p>
+<p>When reading Afire, ask whether <code>optional</code>/<code>variant</code> would simplify the code — often the pointer + enum approach wins in performance-critical engine paths where avoiding extra branches and heap allocations matters.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong><code>optional</code></strong> — value or nothing</li>
@@ -575,7 +575,7 @@ if (!ok) { /* handle error */ }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

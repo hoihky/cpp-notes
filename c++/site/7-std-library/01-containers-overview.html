@@ -547,12 +547,12 @@ pq.top();
 </tbody>
 </table>
 <p>Don't hold iterators across <code>push_back</code> without <code>reserve</code>.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark reimplements the core STL containers rather than depending on all of <code>&lt;vector&gt;</code>, <code>&lt;unordered_map&gt;</code>, etc. The mapping to standard types is direct:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire reimplements the core STL containers rather than depending on all of <code>&lt;vector&gt;</code>, <code>&lt;unordered_map&gt;</code>, etc. The mapping to standard types is direct:</p>
 <table class="table">
 <thead>
 <tr>
-<th>Spark type</th>
+<th>Afire type</th>
 <th>STL equivalent</th>
 <th>Used for</th>
 </tr>
@@ -593,8 +593,8 @@ pq.top();
 <p><code>GameWorld</code> stores entities as <code>Array&lt;UniquePtr&lt;GameObject&gt;&gt;</code> — contiguous ownership like <code>vector&lt;unique_ptr&lt;GameObject&gt;&gt;</code>.</p>
 <p><code>GameObject::children</code> is <code>Array&lt;GameObject*&gt;</code> — non-owning pointers (like storing raw pointers into a <code>vector</code>).</p>
 <p><code>HashMap</code> uses <code>Array&lt;HashMapNode*&gt;</code> for buckets — the same "vector of bucket heads" layout as many <code>unordered_map</code> implementations.</p>
-<p>Spark still uses STL containers where they add clear value: <code>std::thread</code>, <code>std::mutex</code>, <code>std::function</code>, and algorithms like <code>std::sort</code> on <code>Array</code> data via <code>.GetData()</code>.</p>
-<p>Reading Spark's containers teaches <strong>why</strong> <code>vector</code> is the default — <code>Array</code> is literally the same design with engine-local naming.</p>
+<p>Afire still uses STL containers where they add clear value: <code>std::thread</code>, <code>std::mutex</code>, <code>std::function</code>, and algorithms like <code>std::sort</code> on <code>Array</code> data via <code>.GetData()</code>.</p>
+<p>Reading Afire's containers teaches <strong>why</strong> <code>vector</code> is the default — <code>Array</code> is literally the same design with engine-local naming.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong><code>vector</code></strong> first for sequences</li>
@@ -651,7 +651,7 @@ pq.top();
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

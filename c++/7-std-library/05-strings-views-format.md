@@ -85,14 +85,14 @@ if (std::regex_search(text, match, re)) { /* ... */ }
 
 Heavy — consider RE2 or other libs for production.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark implements its own string types that mirror `std::string` and `std::string_view`:
+Afire implements its own string types that mirror `std::string` and `std::string_view`:
 
 **`Utf8String`** — owns a null-terminated UTF-8 buffer backed by `Array<char>`:
 
 ```cpp
-// spark/include/spark/core/Utf8String.hpp
+// afire/include/afire/core/Utf8String.hpp
 class Utf8String {
     Array<char> bytes;
 public:
@@ -119,7 +119,7 @@ UI renderers take `Utf8StringView` for labels and button text — no copy when t
 
 **Standard library strings** appear at boundaries: `std::string_view` in `CoreClrHost` for .NET interop error messages; `std::filesystem::path` for file operations.
 
-**Formatting** — Spark does not use `std::format` everywhere; debug output and UI text often build `Utf8String` incrementally. Compare this to the `std::print` / `std::format` style from this chapter when choosing string strategy in new code.
+**Formatting** — Afire does not use `std::format` everywhere; debug output and UI text often build `Utf8String` incrementally. Compare this to the `std::print` / `std::format` style from this chapter when choosing string strategy in new code.
 
 **Lifetime rule** — a `Utf8StringView` must not outlive its `Utf8String` owner, exactly like `string_view` must not outlive `string`.
 

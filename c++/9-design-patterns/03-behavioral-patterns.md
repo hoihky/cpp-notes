@@ -141,9 +141,9 @@ for (auto it = v.begin(); it != v.end(); ++it) { /* ... */ }
 
 Double dispatch on heterogeneous hierarchy — `std::visit` on `variant` often replaces classic Visitor in modern C++.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-**Observer** — Spark's signal system is a lightweight observer pattern:
+**Observer** — Afire's signal system is a lightweight observer pattern:
 
 ```cpp
 // GameObject broadcasts to all sibling components
@@ -158,7 +158,7 @@ virtual void OnSignal(GameObject& owner, SignalId id, const SignalPayload& paylo
 
 **Strategy** — `IComponentSnapshotHandler` encapsulates serialize/deserialize logic per component kind. `ComponentSnapshotRegistry` picks the right strategy at runtime based on `ComponentKind`.
 
-**State** — `FsmStateMachine` with `IFsmState` drives character animation (`Sprite2DCharacterAnimFsm`, `Character3DAnimFsm` components). Each state implements `OnEnter`, `OnUpdate`, `OnExit` — classic State pattern without `std::variant` (Spark uses virtual states for open-ended animation graphs).
+**State** — `FsmStateMachine` with `IFsmState` drives character animation (`Sprite2DCharacterAnimFsm`, `Character3DAnimFsm` components). Each state implements `OnEnter`, `OnUpdate`, `OnExit` — classic State pattern without `std::variant` (Afire uses virtual states for open-ended animation graphs).
 
 **Template Method** — `UiElementBase::Measure()` calls protected `DoMeasure()` — invariant layout logic runs in the base; subclasses customize sizing.
 

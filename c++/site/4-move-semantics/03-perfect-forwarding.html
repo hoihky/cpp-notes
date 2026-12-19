@@ -506,9 +506,9 @@ void log_and_call(Args&amp;&amp;... args) {
 <p>C++17 fold expressions:</p>
 <pre><code class="language-cpp">(template{std::forward&lt;Args&gt;(args)}, ...);
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark names its forwarding utilities <code>MoveTemp</code> and <code>Forward</code> (same semantics as <code>std::move</code> and <code>std::forward</code>):</p>
-<pre><code class="language-cpp">// spark/include/spark/core/Utility.hpp
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire names its forwarding utilities <code>MoveTemp</code> and <code>Forward</code> (same semantics as <code>std::move</code> and <code>std::forward</code>):</p>
+<pre><code class="language-cpp">// afire/include/afire/core/Utility.hpp
 template&lt;typename T&gt;
 constexpr typename RemoveReference&lt;T&gt;::Type&amp;&amp; MoveTemp(T&amp;&amp; value) noexcept {
     return static_cast&lt;typename RemoveReference&lt;T&gt;::Type&amp;&amp;&gt;(value);
@@ -602,7 +602,7 @@ void ForEachDrawableInViewFrustum(Fn&amp;&amp; fn) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

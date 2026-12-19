@@ -632,8 +632,8 @@ target_link_options(calc PRIVATE $&lt;$&lt;CONFIG:Debug&gt;:/DEBUG&gt;)
 }
 </code></pre>
 <p>Docker: build Debug inside container with <code>-g</code>, run <code>gdbserver :2345 ./app</code>, connect from host IDE.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark is configured for IDE debugging out of the box:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire is configured for IDE debugging out of the box:</p>
 <pre><code class="language-cmake">set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 </code></pre>
 <p>This generates <code>build/compile_commands.json</code> — symlink to repo root for <strong>clangd</strong> in VS Code/Cursor:</p>
@@ -643,12 +643,12 @@ ln -sf build/compile_commands.json .
 <p><strong>Debug build:</strong></p>
 <pre><code class="language-bash">cmake -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
-./build/SparkDemo
+./build/AfireDemo
 </code></pre>
-<p><strong>Launch configuration</strong> — point your debugger at <code>build/SparkDemo</code> (or <code>build/Debug/SparkDemo.exe</code> on MSVC multi-config).</p>
+<p><strong>Launch configuration</strong> — point your debugger at <code>build/AfireDemo</code> (or <code>build/Debug/AfireDemo.exe</code> on MSVC multi-config).</p>
 <p><strong>Shader build errors</strong> — <code>add_custom_command</code> for SPIR-V shows up in verbose builds (<code>cmake --build build --verbose</code>); fix GLSL in <code>assets/shaders/</code>.</p>
 <p><strong>Sanitizers</strong> — add <code>-fsanitize=address</code> via <code>target_compile_options</code> for development builds to catch use-after-free in custom containers (<code>Array</code>, <code>UniquePtr</code>).</p>
-<p><strong>GoogleTest</strong> — enable with <code>-DSPARK_BUILD_TESTS=ON</code> and run <code>ctest --test-dir build</code> when tests are configured in <code>cmake/SparkTests.cmake</code>.</p>
+<p><strong>GoogleTest</strong> — enable with <code>-DAFIRE_BUILD_TESTS=ON</code> and run <code>ctest --test-dir build</code> when tests are configured in <code>cmake/AfireTests.cmake</code>.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li>Debug with <code>CMAKE_BUILD_TYPE=Debug</code> and export <code>compile_commands.json</code></li>
@@ -757,7 +757,7 @@ cmake --build build
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

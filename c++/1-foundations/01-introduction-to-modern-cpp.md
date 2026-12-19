@@ -224,12 +224,12 @@ if (std::any_of(v.begin(), v.end(), pred)) { /* ... */ }
 // Over manual loop when intent is clearer
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark is written in **C++23** and uses modern idioms consistently — a good codebase to study after reading this chapter.
+Afire is written in **C++23** and uses modern idioms consistently — a good codebase to study after reading this chapter.
 
 ```cpp
-// spark/CMakeLists.txt
+// afire/CMakeLists.txt
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -246,7 +246,7 @@ Throughout the engine you will see:
 - **Range-for** — iterating `Array<UniquePtr<GameComponent>>` in destructors and update loops
 - **Lambdas** — `GameWorld::ForEachGameObject([&](GameObject* o) { ... })`
 
-The engine compiles as a **static library** (`SparkEngine`) plus demo executables — headers in `include/spark/`, sources in `src/spark/`, matching the project layout recommended in the building chapter.
+The engine compiles as a **static library** (`AfireEngine`) plus demo executables — headers in `include/afire/`, sources in `src/afire/`, matching the project layout recommended in the building chapter.
 
 ## Chapter Summary
 

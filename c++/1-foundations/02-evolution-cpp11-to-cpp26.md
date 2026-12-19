@@ -237,11 +237,11 @@ timeline
 6. Introduce `constexpr` where possible
 7. Gradually adopt ranges and concepts in new code only
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's `CMakeLists.txt` targets **C++23** and uses features from nearly every standard generation covered in this chapter:
+Afire's `CMakeLists.txt` targets **C++23** and uses features from nearly every standard generation covered in this chapter:
 
-| Standard | Feature in Spark |
+| Standard | Feature in Afire |
 |----------|------------------|
 | C++11 | `enum class`, move semantics, `std::thread`, lambdas, `nullptr` |
 | C++14 | `std::make_unique` equivalent (`MakeUnique`) |
@@ -249,7 +249,7 @@ Spark's `CMakeLists.txt` targets **C++23** and uses features from nearly every s
 | C++20 | `concept DerivedFrom`, `requires` clauses on `AdoptUiChild` |
 | C++23 | `std::format`-style patterns via custom `Utf8String`; chrono in `Engine.cpp` |
 
-Spark does **not** yet use C++26 features (`std::execution`, reflection) — the engine sticks to C++23 as the highest common denominator across MSVC, Clang, and GCC.
+Afire does **not** yet use C++26 features (`std::execution`, reflection) — the engine sticks to C++23 as the highest common denominator across MSVC, Clang, and GCC.
 
 Notable **deliberate omissions** that mirror migration advice:
 
@@ -257,7 +257,7 @@ Notable **deliberate omissions** that mirror migration advice:
 - Plain `enum` is gone — every discriminated type is `enum class`
 - `override` is on every virtual hook in `GameComponent` subclasses
 
-When reading Spark source, note which features are engine-local reimplementations (`UniquePtr`, `Array`) versus standard library usage (`std::chrono`, `std::filesystem`, `std::thread`, `std::sort`).
+When reading Afire source, note which features are engine-local reimplementations (`UniquePtr`, `Array`) versus standard library usage (`std::chrono`, `std::filesystem`, `std::thread`, `std::sort`).
 
 ## Chapter Summary
 

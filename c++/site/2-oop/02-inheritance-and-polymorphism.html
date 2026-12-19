@@ -556,10 +556,10 @@ ShapeVariant s = Circle{1.0};
 std::visit(DrawVisitor{}, s);
 </code></pre>
 <p>Trade-off: closed set only; no runtime plugin extensibility.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's component hierarchy is a real polymorphic tree. <code>GameComponent</code> defines the virtual contract; dozens of <code>final</code> subclasses (<code>MeshComponent</code>, <code>Rigidbody2D</code>, <code>HealthComponent</code>, …) override <code>Kind()</code> and selective hooks.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's component hierarchy is a real polymorphic tree. <code>GameComponent</code> defines the virtual contract; dozens of <code>final</code> subclasses (<code>MeshComponent</code>, <code>Rigidbody2D</code>, <code>HealthComponent</code>, …) override <code>Kind()</code> and selective hooks.</p>
 <p>When the engine updates a frame, it calls through the base pointer without knowing the concrete type:</p>
-<pre><code class="language-cpp">// spark/src/spark/ecs/GameObject.cpp (simplified)
+<pre><code class="language-cpp">// afire/src/afire/ecs/GameObject.cpp (simplified)
 void GameObject::UpdateComponents(const FrameTiming&amp; timing, IEngineContext&amp; context) {
     for (std::size_t i = 0; i &lt; components.GetSize(); ++i) {
         GameComponent* c = components[i].Get();
@@ -570,12 +570,12 @@ void GameObject::UpdateComponents(const FrameTiming&amp; timing, IEngineContext&
 }
 </code></pre>
 <p>Components are sorted by <code>UpdatePriority()</code> before the loop — animation drivers run before <code>AnimatorComponent</code> playback.</p>
-<p>Spark also uses <strong>virtual inheritance</strong> in the UI layer to avoid the diamond problem:</p>
+<p>Afire also uses <strong>virtual inheritance</strong> in the UI layer to avoid the diamond problem:</p>
 <pre><code class="language-cpp">// IUiButton inherits virtually from IUiElement
 class IUiButton : public virtual IUiElement { /* ... */ };
 </code></pre>
-<p><code>SparkTreeView</code> combines interface inheritance with a concrete base:</p>
-<pre><code class="language-cpp">class SparkTreeView final : public ITreeView, public UiElementBase { /* ... */ };
+<p><code>AfireTreeView</code> combines interface inheritance with a concrete base:</p>
+<pre><code class="language-cpp">class AfireTreeView final : public ITreeView, public UiElementBase { /* ... */ };
 </code></pre>
 <p><code>UiElementBase</code> applies the <strong>template method</strong> pattern: public <code>Measure()</code> calls protected virtual <code>DoMeasure()</code> — the same NVI idiom from the interfaces chapter, now in production UI code.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
@@ -646,7 +646,7 @@ class IUiButton : public virtual IUiElement { /* ... */ };
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

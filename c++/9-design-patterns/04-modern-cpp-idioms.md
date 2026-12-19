@@ -120,11 +120,11 @@ std::optional<User> find_user(Id id);
 std::expected<Data, Error> load();
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark embodies most idioms from this chapter:
+Afire embodies most idioms from this chapter:
 
-| Idiom | Spark example |
+| Idiom | Afire example |
 |-------|---------------|
 | **RAII** | `UniquePtr`, `SharedPtr`, mutex `lock_guard` |
 | **Pimpl** | `Engine::UniquePtr<Impl>` |
@@ -134,7 +134,7 @@ Spark embodies most idioms from this chapter:
 | **Type erasure** | `std::function` callbacks on `HealthComponent::SetOnDeath` |
 | **Dependency inversion** | `IGame`, `IEngineContext`, `IFramePresenter` |
 
-Spark deliberately avoids `std::optional` and `std::variant` in many places — nullable pointers and `enum class` discriminators serve the same role with less overhead in a game loop. Compare `GetComponent<T>()` returning `T*` (nullptr = not found) versus `std::optional<T&>`.
+Afire deliberately avoids `std::optional` and `std::variant` in many places — nullable pointers and `enum class` discriminators serve the same role with less overhead in a game loop. Compare `GetComponent<T>()` returning `T*` (nullptr = not found) versus `std::optional<T&>`.
 
 `enum class` is used pervasively:
 

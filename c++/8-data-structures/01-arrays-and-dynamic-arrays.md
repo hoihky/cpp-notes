@@ -91,14 +91,14 @@ Reallocation invalidates all iterators; erase invalidates from erase point onwar
 
 Custom dynamic arrays teach allocation; **`std::vector`** adds exception safety, allocators, debug checks.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark implements `Array<T>` — a `std::vector`-like dynamic array used throughout the engine instead of pulling in the full STL container for every subsystem.
+Afire implements `Array<T>` — a `std::vector`-like dynamic array used throughout the engine instead of pulling in the full STL container for every subsystem.
 
 Key design points visible in the source:
 
 ```cpp
-// spark/include/spark/core/Array.hpp
+// afire/include/afire/core/Array.hpp
 template<typename T>
 class Array {
     T* data = nullptr;

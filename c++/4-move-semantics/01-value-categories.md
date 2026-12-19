@@ -98,12 +98,12 @@ decltype(x) a = x;      // int
 decltype((x)) b = x;  // int& — (x) is lvalue
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's `MoveTemp` and `Forward` utilities make value categories explicit in engine code:
+Afire's `MoveTemp` and `Forward` utilities make value categories explicit in engine code:
 
 ```cpp
-// spark/include/spark/core/Utility.hpp
+// afire/include/afire/core/Utility.hpp
 template<typename T>
 constexpr typename RemoveReference<T>::Type&& MoveTemp(T&& value) noexcept {
     return static_cast<typename RemoveReference<T>::Type&&>(value);
@@ -121,7 +121,7 @@ void PushBack(T&& value);       // rvalue → MoveTemp inside
 
 `UniquePtr` is move-only: assigning or returning transfers the rvalue reference; copying an lvalue `UniquePtr` is a compile error because the copy constructor is deleted.
 
-Reading Spark's ownership code trains you to ask "is this an lvalue or rvalue?" at every transfer point — the same discipline required for correct `std::move` usage.
+Reading Afire's ownership code trains you to ask "is this an lvalue or rvalue?" at every transfer point — the same discipline required for correct `std::move` usage.
 
 ## Chapter Summary
 

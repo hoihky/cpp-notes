@@ -145,14 +145,14 @@ s->~string();  // must destroy manually — no delete
 
 Used in allocators, embedded systems, and `std::optional`-style storage.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's custom containers make memory layout visible in source you can read.
+Afire's custom containers make memory layout visible in source you can read.
 
 **`LinkedListNode<T>`** — explicit three-pointer node layout:
 
 ```cpp
-// spark/include/spark/core/LinkedList.hpp
+// afire/include/afire/core/LinkedList.hpp
 template<typename T>
 struct LinkedListNode {
     T value;
@@ -164,7 +164,7 @@ struct LinkedListNode {
 **`SharedControlBlock<T>`** — separate heap block holding refcounts and object pointer (mirrors `std::shared_ptr`):
 
 ```cpp
-// spark/include/spark/memory/SharedPtr.hpp
+// afire/include/afire/memory/SharedPtr.hpp
 struct SharedControlBlock {
     std::size_t strongCount = 0;
     std::size_t weakCount = 0;
@@ -180,7 +180,7 @@ The `SharedPtr` object itself is just a pointer to this control block — two `s
 
 **`enum class ComponentKind : std::uint32_t`** — fixed underlying type, no padding surprises when stored in arrays or serialized.
 
-Reading `sizeof` implications in Spark helps connect abstract object-model rules to real engine structs.
+Reading `sizeof` implications in Afire helps connect abstract object-model rules to real engine structs.
 
 ## Chapter Summary
 

@@ -594,9 +594,9 @@ if (std::any_of(v.begin(), v.end(), pred)) { /* ... */ }
 
 // Over manual loop when intent is clearer
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark is written in <strong>C++23</strong> and uses modern idioms consistently — a good codebase to study after reading this chapter.</p>
-<pre><code class="language-cpp">// spark/CMakeLists.txt
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire is written in <strong>C++23</strong> and uses modern idioms consistently — a good codebase to study after reading this chapter.</p>
+<pre><code class="language-cpp">// afire/CMakeLists.txt
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -612,7 +612,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 <li><strong>Range-for</strong> — iterating <code>Array&lt;UniquePtr&lt;GameComponent&gt;&gt;</code> in destructors and update loops</li>
 <li><strong>Lambdas</strong> — <code>GameWorld::ForEachGameObject([&amp;](GameObject* o) { ... })</code></li>
 </ul>
-<p>The engine compiles as a <strong>static library</strong> (<code>SparkEngine</code>) plus demo executables — headers in <code>include/spark/</code>, sources in <code>src/spark/</code>, matching the project layout recommended in the building chapter.</p>
+<p>The engine compiles as a <strong>static library</strong> (<code>AfireEngine</code>) plus demo executables — headers in <code>include/afire/</code>, sources in <code>src/afire/</code>, matching the project layout recommended in the building chapter.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li>Modern C++ emphasizes <strong>RAII</strong>, <strong>value semantics</strong>, and the <strong>standard library</strong></li>
@@ -697,7 +697,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

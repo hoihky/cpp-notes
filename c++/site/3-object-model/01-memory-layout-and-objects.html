@@ -554,10 +554,10 @@ std::string* s = new (buffer) std::string{"hello"};
 s-&gt;~string();  // must destroy manually — no delete
 </code></pre>
 <p>Used in allocators, embedded systems, and <code>std::optional</code>-style storage.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's custom containers make memory layout visible in source you can read.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's custom containers make memory layout visible in source you can read.</p>
 <p><strong><code>LinkedListNode&lt;T&gt;</code></strong> — explicit three-pointer node layout:</p>
-<pre><code class="language-cpp">// spark/include/spark/core/LinkedList.hpp
+<pre><code class="language-cpp">// afire/include/afire/core/LinkedList.hpp
 template&lt;typename T&gt;
 struct LinkedListNode {
     T value;
@@ -566,7 +566,7 @@ struct LinkedListNode {
 };
 </code></pre>
 <p><strong><code>SharedControlBlock&lt;T&gt;</code></strong> — separate heap block holding refcounts and object pointer (mirrors <code>std::shared_ptr</code>):</p>
-<pre><code class="language-cpp">// spark/include/spark/memory/SharedPtr.hpp
+<pre><code class="language-cpp">// afire/include/afire/memory/SharedPtr.hpp
 struct SharedControlBlock {
     std::size_t strongCount = 0;
     std::size_t weakCount = 0;
@@ -577,7 +577,7 @@ struct SharedControlBlock {
 <p><strong><code>Array&lt;T&gt;</code></strong> — contiguous <code>T* data</code> with <code>count</code> and <code>capacity</code>; elements constructed via placement <code>new</code> into raw storage from <code>::operator new</code>.</p>
 <p><strong><code>GameComponent</code> hierarchy</strong> — each polymorphic component carries a hidden <strong>vptr</strong> (typically 8 bytes on 64-bit) before its data members. <code>MeshComponent</code> adds mesh pointer + material refs after the vtable pointer.</p>
 <p><strong><code>enum class ComponentKind : std::uint32_t</code></strong> — fixed underlying type, no padding surprises when stored in arrays or serialized.</p>
-<p>Reading <code>sizeof</code> implications in Spark helps connect abstract object-model rules to real engine structs.</p>
+<p>Reading <code>sizeof</code> implications in Afire helps connect abstract object-model rules to real engine structs.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li>Objects have <strong>size</strong>, <strong>alignment</strong>, and optional <strong>padding</strong></li>
@@ -638,7 +638,7 @@ struct SharedControlBlock {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -473,9 +473,9 @@ std::call_once(flag, [] { init_expensive(); });
 <pre><code class="language-cpp">thread_local int tls_id = 0;
 </code></pre>
 <p>Per-thread copy — no locking for thread-private state.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p><code>GameWorldAssetLoader</code> is Spark's primary multi-threaded subsystem — a classic <strong>producer/consumer</strong> with mutex and condition variable:</p>
-<pre><code class="language-cpp">// spark/include/spark/scene/GameWorldAssetLoader.hpp
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p><code>GameWorldAssetLoader</code> is Afire's primary multi-threaded subsystem — a classic <strong>producer/consumer</strong> with mutex and condition variable:</p>
+<pre><code class="language-cpp">// afire/include/afire/scene/GameWorldAssetLoader.hpp
 class GameWorldAssetLoader {
     mutable std::mutex mutex;
     std::condition_variable cv;
@@ -514,7 +514,7 @@ class GameWorldAssetLoader {
 <li><strong>Small critical sections</strong> — heavy file I/O and mesh decoding happen <strong>outside</strong> the mutex</li>
 </ul>
 <p><code>Pump(GameWorld&amp;)</code> on the main thread commits completed assets into caches — only the main thread touches <code>GameWorld</code>, avoiding data races on ECS state.</p>
-<p>Spark does <strong>not</strong> use <code>std::async</code> or futures for asset loading — explicit threads give predictable latency for a game frame budget. Contrast this with the <code>std::future</code> patterns in the previous chapter.</p>
+<p>Afire does <strong>not</strong> use <code>std::async</code> or futures for asset loading — explicit threads give predictable latency for a game frame budget. Contrast this with the <code>std::future</code> patterns in the previous chapter.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong><code>lock_guard</code></strong> / <strong><code>scoped_lock</code></strong> for simple mutual exclusion</li>
@@ -559,7 +559,7 @@ class GameWorldAssetLoader {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

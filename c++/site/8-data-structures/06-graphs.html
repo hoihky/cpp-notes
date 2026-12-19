@@ -548,12 +548,12 @@ public:
     }
 };
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
 <p><strong>Scene tree</strong> — <code>GameObject</code> parent/child links form a directed tree; <code>SetParent</code> rejects cycles.</p>
 <p><strong>Grid adjacency</strong> — <code>Connect3Demo</code> treats the board as a graph of adjacent cells for swap and match detection.</p>
-<p><strong>Traversal</strong> — <code>GameWorld::ForEachGameObject</code> visits all entities; <code>SparkTreeView::VisitNode</code> DFS-walks UI nodes.</p>
+<p><strong>Traversal</strong> — <code>GameWorld::ForEachGameObject</code> visits all entities; <code>AfireTreeView::VisitNode</code> DFS-walks UI nodes.</p>
 <p><strong>Update ordering</strong> — <code>std::stable_sort</code> on component <code>UpdatePriority()</code> is a per-entity topological ordering of dependencies.</p>
-<p>Spark uses domain-specific graphs (scene tree, tile grid) rather than a generic <code>Graph</code> class.</p>
+<p>Afire uses domain-specific graphs (scene tree, tile grid) rather than a generic <code>Graph</code> class.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>Adjacency list</strong> — default for sparse graphs</li>
@@ -610,7 +610,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

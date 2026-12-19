@@ -90,9 +90,9 @@ Singly linked, minimal size — use when only forward traversal and size matters
 
 `std::vector` + erase-remove for batch deletes; **batch allocate** nodes if list semantics required.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's `LinkedList<T>` is a **doubly linked list** with explicit node layout:
+Afire's `LinkedList<T>` is a **doubly linked list** with explicit node layout:
 
 ```cpp
 struct LinkedListNode {

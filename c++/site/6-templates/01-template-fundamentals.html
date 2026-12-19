@@ -463,8 +463,8 @@ auto get_value(T t) {
 }
 </code></pre>
 <p>Compile-time branch — discarded branch not instantiated.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Templates are everywhere in Spark — not as metaprogramming tricks, but as everyday factories and queries.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Templates are everywhere in Afire — not as metaprogramming tricks, but as everyday factories and queries.</p>
 <p><code>Engine::NewGame</code> is a static factory template:</p>
 <pre><code class="language-cpp">template&lt;typename GameType, typename... Args&gt;
 static UniquePtr&lt;IGame&gt; NewGame(Args&amp;&amp;... args) {
@@ -537,7 +537,7 @@ void RegisterHandler() {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

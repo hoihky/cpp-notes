@@ -477,9 +477,9 @@ T add_twice(T x) { return x + x; }
 </tr>
 </tbody>
 </table>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark ships without relying on <code>&lt;concepts&gt;</code> for every constraint — it implements a custom <code>DerivedFrom</code> concept using classic type-trait techniques, then uses C++20 <code>requires</code> at call sites:</p>
-<pre><code class="language-cpp">// spark/include/spark/core/TypeTraits.hpp
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire ships without relying on <code>&lt;concepts&gt;</code> for every constraint — it implements a custom <code>DerivedFrom</code> concept using classic type-trait techniques, then uses C++20 <code>requires</code> at call sites:</p>
+<pre><code class="language-cpp">// afire/include/afire/core/TypeTraits.hpp
 template&lt;typename Derived, typename Base&gt;
 inline constexpr bool IsDerivedFromV =
     Detail::IsPublicSubobjectPointerUpcastV&lt;RemoveCvT&lt;Derived&gt;, RemoveCvT&lt;Base&gt;&gt;;
@@ -489,7 +489,7 @@ concept DerivedFrom = IsDerivedFromV&lt;Derived, Base&gt;;
 </code></pre>
 <p>The implementation probes whether <code>static_cast&lt;const volatile Base*&gt;(static_cast&lt;const volatile Derived*&gt;(nullptr))</code> is well-formed — private or protected inheritance fails at compile time, just like <code>std::derived_from</code>.</p>
 <p><code>AdoptUiChild</code> constrains the template parameter so only real UI elements can be adopted into a parent:</p>
-<pre><code class="language-cpp">// spark/include/spark/ui/spark/UiChild.hpp
+<pre><code class="language-cpp">// afire/include/afire/ui/afire/UiChild.hpp
 template&lt;typename T&gt;
     requires DerivedFrom&lt;T, IUiElement&gt;
 inline void AdoptUiChild(IUiElement&amp; parent, UniquePtr&lt;T&gt; child) {
@@ -557,7 +557,7 @@ inline void AdoptUiChild(IUiElement&amp; parent, UniquePtr&lt;T&gt; child) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -564,10 +564,10 @@ void audit(L&amp; logger, std::string_view event) {
 </tr>
 </tbody>
 </table>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>The <strong>Spark</strong> game engine separates engine code from game code through pure virtual interfaces — a textbook application of <strong>dependency inversion</strong>.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>The <strong>Afire</strong> game engine separates engine code from game code through pure virtual interfaces — a textbook application of <strong>dependency inversion</strong>.</p>
 <p><code>IGame</code> is the contract every demo and shipped game implements. The engine owns the main loop; your code only fills in the hooks:</p>
-<pre><code class="language-cpp">// spark/include/spark/engine/IGame.hpp
+<pre><code class="language-cpp">// afire/include/afire/engine/IGame.hpp
 class IGame {
 public:
     virtual ~IGame() = default;
@@ -578,7 +578,7 @@ public:
 };
 </code></pre>
 <p><code>Engine</code> stores the game as <code>UniquePtr&lt;IGame&gt;</code> — it never includes concrete demo headers:</p>
-<pre><code class="language-cpp">// spark/include/spark/engine/Engine.hpp
+<pre><code class="language-cpp">// afire/include/afire/engine/Engine.hpp
 class Engine {
 public:
     explicit Engine(UniquePtr&lt;IGame&gt; game);
@@ -586,10 +586,10 @@ public:
 };
 </code></pre>
 <p>This mirrors the dependency-injection example above: production code passes a <code>Connect3Demo</code>, tests can pass a minimal stub, and the engine binary stays unchanged.</p>
-<p>Spark also applies <strong>interface segregation</strong> at finer granularity:</p>
+<p>Afire also applies <strong>interface segregation</strong> at finer granularity:</p>
 <ul>
 <li><code>IUiElement</code> — layout and painting for any UI control</li>
-<li><code>IUiControlsFactory</code> — creates families of controls for one backend (native Spark UI vs Dear ImGui)</li>
+<li><code>IUiControlsFactory</code> — creates families of controls for one backend (native Afire UI vs Dear ImGui)</li>
 <li><code>IComponentSnapshotHandler</code> — serializes one ECS component kind during scene save/load</li>
 </ul>
 <p>Each interface is small and focused. Editor panels depend on <code>IEditorPanel</code>; physics shapes implement <code>IShape2D</code> with <code>Overlaps</code> and <code>Raycast</code> — clients never see unrelated methods.</p>
@@ -653,7 +653,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

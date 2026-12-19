@@ -119,12 +119,12 @@ C++17 fold expressions:
 (template{std::forward<Args>(args)}, ...);
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark names its forwarding utilities `MoveTemp` and `Forward` (same semantics as `std::move` and `std::forward`):
+Afire names its forwarding utilities `MoveTemp` and `Forward` (same semantics as `std::move` and `std::forward`):
 
 ```cpp
-// spark/include/spark/core/Utility.hpp
+// afire/include/afire/core/Utility.hpp
 template<typename T>
 constexpr typename RemoveReference<T>::Type&& MoveTemp(T&& value) noexcept {
     return static_cast<typename RemoveReference<T>::Type&&>(value);

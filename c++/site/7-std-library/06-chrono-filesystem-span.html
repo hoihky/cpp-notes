@@ -480,10 +480,10 @@ read_chunk(chunk);
 auto ms = duration_cast&lt;milliseconds&gt;(std::chrono::steady_clock::now() - t0);
 std::println("read {} bytes in {} ms", chunk.size(), ms.count());
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark uses the standard library for timing and filesystem where custom types aren't needed.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire uses the standard library for timing and filesystem where custom types aren't needed.</p>
 <p><strong>Frame timing</strong> in <code>Engine::Run()</code> uses <code>std::chrono::steady_clock</code> for delta time (monotonic, never jumps backward) and <code>std::chrono::system_clock</code> for screenshot filenames:</p>
-<pre><code class="language-cpp">// spark/src/Engine.cpp (simplified)
+<pre><code class="language-cpp">// afire/src/Engine.cpp (simplified)
 using Clock = std::chrono::steady_clock;
 auto previous = Clock::now();
 
@@ -497,9 +497,9 @@ const auto sysNow = std::chrono::system_clock::now();
 const std::time_t nowSec = std::chrono::system_clock::to_time_t(sysNow);
 </code></pre>
 <p><code>steady_clock</code> for simulation, <code>system_clock</code> for human-readable timestamps — exactly the split recommended in this chapter.</p>
-<p><strong>Filesystem</strong> — <code>TilemapMapSourceComponent</code> uses <code>std::filesystem::last_write_time</code> to detect map file changes on disk. <code>SparkScriptHost</code> resolves script paths with <code>std::filesystem::path</code> operations.</p>
+<p><strong>Filesystem</strong> — <code>TilemapMapSourceComponent</code> uses <code>std::filesystem::last_write_time</code> to detect map file changes on disk. <code>AfireScriptHost</code> resolves script paths with <code>std::filesystem::path</code> operations.</p>
 <p><strong>String views</strong> — <code>CoreClrHost</code> takes <code>std::string_view</code> for error messages — non-owning borrow of a string literal or <code>Utf8String</code> buffer.</p>
-<p>Spark also implements its own <code>Utf8String</code> and <code>Utf8StringView</code> (in <code>spark/core/</code>) for engine-local string handling — reading them alongside <code>std::string</code> / <code>std::string_view</code> shows what the standard types provide and what a game engine might customize (small-string optimization, no exceptions on OOM, etc.).</p>
+<p>Afire also implements its own <code>Utf8String</code> and <code>Utf8StringView</code> (in <code>afire/core/</code>) for engine-local string handling — reading them alongside <code>std::string</code> / <code>std::string_view</code> shows what the standard types provide and what a game engine might customize (small-string optimization, no exceptions on OOM, etc.).</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong><code>chrono</code></strong> — type-safe durations; <code>steady_clock</code> for timing</li>
@@ -543,7 +543,7 @@ const std::time_t nowSec = std::chrono::system_clock::to_time_t(sysNow);
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

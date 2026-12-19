@@ -654,10 +654,10 @@ cmake --install build --prefix dist     # install to dist/
 cmake -B build -LAH                     # list all cache variables
 rm -rf build                            # wipe build tree
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's top-level <code>CMakeLists.txt</code> is a real introduction-to-CMake example:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's top-level <code>CMakeLists.txt</code> is a real introduction-to-CMake example:</p>
 <pre><code class="language-cmake">cmake_minimum_required(VERSION 3.28)
-project(Spark LANGUAGES CXX)
+project(Afire LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -675,17 +675,17 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 </thead>
 <tbody>
 <tr>
-<td><code>SparkEngine</code></td>
+<td><code>AfireEngine</code></td>
 <td><code>STATIC</code> or <code>SHARED</code> library</td>
 <td>Core engine</td>
 </tr>
 <tr>
-<td><code>SparkDemo</code></td>
+<td><code>AfireDemo</code></td>
 <td>executable</td>
 <td>Sample games</td>
 </tr>
 <tr>
-<td><code>SparkShaders</code></td>
+<td><code>AfireShaders</code></td>
 <td>custom target</td>
 <td>SPIR-V build step</td>
 </tr>
@@ -694,9 +694,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 <p>Configure and build exactly as this chapter teaches:</p>
 <pre><code class="language-bash">cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
-./build/SparkDemo
+./build/AfireDemo
 </code></pre>
-<p>Spark uses <strong>out-of-source</strong> <code>build/</code> exclusively — never in-tree builds. <code>CMAKE_EXPORT_COMPILE_COMMANDS ON</code> generates <code>compile_commands.json</code> for IDE navigation.</p>
+<p>Afire uses <strong>out-of-source</strong> <code>build/</code> exclusively — never in-tree builds. <code>CMAKE_EXPORT_COMPILE_COMMANDS ON</code> generates <code>compile_commands.json</code> for IDE navigation.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li>CMake generates <strong>native</strong> build files from <code>CMakeLists.txt</code></li>
@@ -773,7 +773,7 @@ cmake --build build
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

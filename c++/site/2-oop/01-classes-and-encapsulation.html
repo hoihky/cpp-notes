@@ -561,10 +561,10 @@ std::shared_ptr&lt;Document&gt; doc = std::make_shared&lt;Document&gt;();
 auto alias = doc;    // same document
 </code></pre>
 <p>Modern C++ defaults to <strong>value semantics</strong> with optional shared ownership when needed.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's ECS is built around <strong>encapsulated entities</strong> (<code>GameObject</code>) and <strong>behavior components</strong> (<code>GameComponent</code>).</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's ECS is built around <strong>encapsulated entities</strong> (<code>GameObject</code>) and <strong>behavior components</strong> (<code>GameComponent</code>).</p>
 <p><code>GameObject</code> hides its storage and exposes only intentional operations — you cannot copy or move an entity (identity is tied to a stable slot in <code>GameWorld</code>):</p>
-<pre><code class="language-cpp">// spark/include/spark/ecs/GameObject.hpp
+<pre><code class="language-cpp">// afire/include/afire/ecs/GameObject.hpp
 class GameObject {
 public:
     GameObject(const GameObject&amp;) = delete;
@@ -674,7 +674,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

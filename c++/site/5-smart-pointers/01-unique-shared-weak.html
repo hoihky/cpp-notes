@@ -522,10 +522,10 @@ public:
 auto c = std::make_shared&lt;Connection&gt;();
 auto self = c-&gt;get_ptr();
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark re-implements <code>std::unique_ptr</code>, <code>std::shared_ptr</code>, and <code>std::weak_ptr</code> as <code>Spark::UniquePtr</code>, <code>Spark::SharedPtr</code>, and <code>Spark::WeakPtr</code>. Reading the engine source is one of the clearest ways to understand what the standard library does under the hood.</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire re-implements <code>std::unique_ptr</code>, <code>std::shared_ptr</code>, and <code>std::weak_ptr</code> as <code>Afire::UniquePtr</code>, <code>Afire::SharedPtr</code>, and <code>Afire::WeakPtr</code>. Reading the engine source is one of the clearest ways to understand what the standard library does under the hood.</p>
 <p><code>UniquePtr</code> is move-only — copy is deleted, destructor calls <code>delete</code>:</p>
-<pre><code class="language-cpp">// spark/include/spark/memory/UniquePtr.hpp
+<pre><code class="language-cpp">// afire/include/afire/memory/UniquePtr.hpp
 template&lt;typename T&gt;
 class UniquePtr {
 public:
@@ -644,7 +644,7 @@ return raw;  // non-owning handle for immediate use
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

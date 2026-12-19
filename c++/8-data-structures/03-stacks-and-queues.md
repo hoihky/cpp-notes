@@ -110,7 +110,7 @@ std::priority_queue<int, std::vector<int>, std::greater<int>> min_pq;
 | Queue | BFS, task scheduling, message buffers |
 | Priority queue | Dijkstra, event simulation |
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
 **FIFO job queue** — `GameWorldAssetLoader` uses `Array<PendingJob>` as a queue:
 

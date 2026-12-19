@@ -111,11 +111,11 @@ std::tuple<int, std::string, double> t{1, "a", 3.14};
 std::get<1>(t);
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark largely **does not use** `std::optional`, `std::variant`, or `std::expected` — instead it uses patterns that predate or avoid those types:
+Afire largely **does not use** `std::optional`, `std::variant`, or `std::expected` — instead it uses patterns that predate or avoid those types:
 
-| Utility | Spark equivalent | Example |
+| Utility | Afire equivalent | Example |
 |---------|------------------|---------|
 | `optional<T>` | Nullable pointer | `GetComponent<T>()` returns `T*` or `nullptr` |
 | `variant<A,B,C>` | Virtual hierarchy + `Kind()` enum | `GameComponent` + `ComponentKind` |
@@ -148,7 +148,7 @@ bool ok = Mesh::TryLoadFromGltf(path, *mesh, &tex);
 if (!ok) { /* handle error */ }
 ```
 
-When reading Spark, ask whether `optional`/`variant` would simplify the code — often the pointer + enum approach wins in performance-critical engine paths where avoiding extra branches and heap allocations matters.
+When reading Afire, ask whether `optional`/`variant` would simplify the code — often the pointer + enum approach wins in performance-critical engine paths where avoiding extra branches and heap allocations matters.
 
 ## Chapter Summary
 

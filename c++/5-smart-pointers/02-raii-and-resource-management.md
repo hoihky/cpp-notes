@@ -103,9 +103,9 @@ void f() {
 }
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-RAII is the organizing principle of Spark's resource management:
+RAII is the organizing principle of Afire's resource management:
 
 **Pimpl** — `Engine` owns `UniquePtr<Impl>`. When `Engine` is destroyed, `~Impl` shuts down GLFW, Vulkan, audio, and input in the correct order without exposing any of those types in the public header.
 

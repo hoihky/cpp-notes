@@ -599,33 +599,33 @@ cmake -B build
 cmake --build build --verbose
 # MSVC: cmake --build build -- /v:diag
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's <code>CMakeLists.txt</code> handles all three platforms from one file:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's <code>CMakeLists.txt</code> handles all three platforms from one file:</p>
 <p><strong>Apple vs Windows vs Linux audio backends:</strong></p>
 <pre><code class="language-cmake">if (APPLE)
-    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputApple.cpp)
+    list(APPEND AFIRE_ENGINE_SOURCES src/afire/audio/SoundOutputApple.cpp)
 elseif (WIN32)
-    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputWin32.cpp)
+    list(APPEND AFIRE_ENGINE_SOURCES src/afire/audio/SoundOutputWin32.cpp)
 else ()
-    list(APPEND SPARK_ENGINE_SOURCES src/spark/audio/SoundOutputNull.cpp)
+    list(APPEND AFIRE_ENGINE_SOURCES src/afire/audio/SoundOutputNull.cpp)
 endif ()
 </code></pre>
 <p><strong>Static vs shared library:</strong></p>
-<pre><code class="language-cmake">option(SPARK_BUILD_ENGINE_SHARED "Build as shared library" OFF)
-if (SPARK_BUILD_ENGINE_SHARED)
-    add_library(SparkEngine SHARED ${SPARK_ENGINE_SOURCES})
+<pre><code class="language-cmake">option(AFIRE_BUILD_ENGINE_SHARED "Build as shared library" OFF)
+if (AFIRE_BUILD_ENGINE_SHARED)
+    add_library(AfireEngine SHARED ${AFIRE_ENGINE_SOURCES})
 else ()
-    add_library(SparkEngine STATIC ${SPARK_ENGINE_SOURCES})
+    add_library(AfireEngine STATIC ${AFIRE_ENGINE_SOURCES})
 endif ()
 </code></pre>
 <p><strong>Platform-specific link libraries:</strong></p>
 <pre><code class="language-cmake">if (APPLE)
-    target_link_libraries(SparkEngine PRIVATE
+    target_link_libraries(AfireEngine PRIVATE
         "-framework Cocoa" "-framework IOKit" ...)
 elseif (WIN32)
-    target_link_libraries(SparkDemo PRIVATE ole32 uuid)
+    target_link_libraries(AfireDemo PRIVATE ole32 uuid)
 endif ()
-target_link_libraries(SparkEngine PRIVATE glfw Vulkan::Vulkan)
+target_link_libraries(AfireEngine PRIVATE glfw Vulkan::Vulkan)
 </code></pre>
 <p><strong>Compiler-specific warnings</strong> — <code>/W4 /permissive-</code> on MSVC, <code>-Wall -Wextra -Wpedantic</code> on Clang/GCC.</p>
 <p>Build on macOS with Ninja + <code>CMAKE_BUILD_TYPE=Debug</code>; on Windows with Visual Studio generator and <code>--config Release</code> — same <code>CMakeLists.txt</code>, different generators.</p>
@@ -717,7 +717,7 @@ target_link_libraries(SparkEngine PRIVATE glfw Vulkan::Vulkan)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

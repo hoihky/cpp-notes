@@ -502,8 +502,8 @@ struct DNode {
 <p>Singly linked, minimal size — use when only forward traversal and size matters.</p>
 <h2 id="modern-alternative">Modern Alternative</h2>
 <p><code>std::vector</code> + erase-remove for batch deletes; <strong>batch allocate</strong> nodes if list semantics required.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's <code>LinkedList&lt;T&gt;</code> is a <strong>doubly linked list</strong> with explicit node layout:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's <code>LinkedList&lt;T&gt;</code> is a <strong>doubly linked list</strong> with explicit node layout:</p>
 <pre><code class="language-cpp">struct LinkedListNode {
     T value;
     LinkedListNode* prev = nullptr;
@@ -563,7 +563,7 @@ struct DNode {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

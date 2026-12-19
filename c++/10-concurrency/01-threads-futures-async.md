@@ -109,9 +109,9 @@ for (unsigned i = 0; i < n; ++i)
     pool.emplace_back(worker, i);
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark uses **`std::thread` directly** rather than `std::async` or futures — a deliberate choice for predictable latency in a game engine.
+Afire uses **`std::thread` directly** rather than `std::async` or futures — a deliberate choice for predictable latency in a game engine.
 
 **Asset loader worker** — `GameWorldAssetLoader::Start()` spawns a background thread:
 
@@ -134,11 +134,11 @@ The main thread enqueues jobs; the worker decodes GLTF, textures, and meshes; `P
 
 **Video encode worker** — `VulkanVideoCapture` runs a similar `encodeThread` for off-thread video encoding.
 
-**No `std::async`** — Spark avoids fire-and-forget futures because exception propagation and thread lifetime are harder to reason about than an explicit `join()` in `Shutdown()`.
+**No `std::async`** — Afire avoids fire-and-forget futures because exception propagation and thread lifetime are harder to reason about than an explicit `join()` in `Shutdown()`.
 
-**Contrast with coroutines** — asset loading could be modeled with `co_await` on I/O, but Spark uses blocking file reads on a worker thread + condition variable — simpler tooling, works on all C++23 compilers without coroutine runtime support.
+**Contrast with coroutines** — asset loading could be modeled with `co_await` on I/O, but Afire uses blocking file reads on a worker thread + condition variable — simpler tooling, works on all C++23 compilers without coroutine runtime support.
 
-When reading Spark concurrency code, note the pattern: **one long-lived worker thread per subsystem**, not a thread pool or async task graph.
+When reading Afire concurrency code, note the pattern: **one long-lived worker thread per subsystem**, not a thread pool or async task graph.
 
 ## Chapter Summary
 

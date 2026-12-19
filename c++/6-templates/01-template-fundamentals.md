@@ -105,9 +105,9 @@ auto get_value(T t) {
 
 Compile-time branch — discarded branch not instantiated.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Templates are everywhere in Spark — not as metaprogramming tricks, but as everyday factories and queries.
+Templates are everywhere in Afire — not as metaprogramming tricks, but as everyday factories and queries.
 
 `Engine::NewGame` is a static factory template:
 

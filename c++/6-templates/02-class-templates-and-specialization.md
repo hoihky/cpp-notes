@@ -102,9 +102,9 @@ int Counter<T>::count = 0;  // pre-C++17 definition required
 
 Each `Counter<T>` has its own `count`.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's container templates show class templates, default parameters, and specialization in one codebase.
+Afire's container templates show class templates, default parameters, and specialization in one codebase.
 
 **Default type parameters** — `HashMap` accepts custom hash and equality functors:
 

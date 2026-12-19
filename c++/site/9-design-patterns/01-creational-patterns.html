@@ -503,8 +503,8 @@ public:
     return std::make_unique&lt;Widget&gt;(std::move(cfg));
 }
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark uses nearly every creational pattern from this chapter:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire uses nearly every creational pattern from this chapter:</p>
 <p><strong>Factory Method</strong> — <code>ShapeFactory2D</code> creates collision shapes:</p>
 <pre><code class="language-cpp">UniquePtr&lt;IShape2D&gt; CreateBox(float halfWidth, float halfHeight);
 UniquePtr&lt;IShape2D&gt; CreateCircle(float radius);
@@ -518,10 +518,10 @@ public:
     // ...
 };
 </code></pre>
-<p><code>SparkUiControlsFactory</code> and <code>DearImguiControlsFactory</code> are the two concrete factories — swap the factory pointer, swap the entire UI toolkit.</p>
+<p><code>AfireUiControlsFactory</code> and <code>DearImguiControlsFactory</code> are the two concrete factories — swap the factory pointer, swap the entire UI toolkit.</p>
 <p><strong>Component pattern (ECS)</strong> — <code>GameObject::AddComponent&lt;T&gt;</code> is a typed factory that constructs, attaches, and returns a component in one call. The entity doesn't know how <code>MeshComponent</code> is built; it just requests one.</p>
 <p><strong>Singleton</strong> — <code>RenderLayerRegistry::Instance()</code> provides global render-layer lookup. Used sparingly — most subsystems prefer explicit ownership.</p>
-<p><strong><code>MakeUnique</code> everywhere</strong> — Spark's factory functions return <code>UniquePtr&lt;T&gt;</code>, the same modern idiom as <code>std::make_unique</code> in the chapter examples.</p>
+<p><strong><code>MakeUnique</code> everywhere</strong> — Afire's factory functions return <code>UniquePtr&lt;T&gt;</code>, the same modern idiom as <code>std::make_unique</code> in the chapter examples.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>Singleton</strong> — rare; prefer DI; Meyers static if needed</li>
@@ -571,7 +571,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -121,12 +121,12 @@ Probing sequences (linear, quadratic) store entries in table array — better ca
 | Worst case | O(n) collisions | O(log n) |
 | Iterator stability | Rehash invalidates | Stable |
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's `HashMap<K, V, Hasher, KeyEq>` uses **separate chaining** — the same collision strategy as `std::unordered_map`:
+Afire's `HashMap<K, V, Hasher, KeyEq>` uses **separate chaining** — the same collision strategy as `std::unordered_map`:
 
 ```cpp
-// spark/include/spark/core/HashMap.hpp
+// afire/include/afire/core/HashMap.hpp
 template<typename K, typename V,
          typename Hasher = DefaultHash<K>,
          typename KeyEq = DefaultKeyEqual<K>>
@@ -158,7 +158,7 @@ HashMap<JobKey, AssetLoadState, JobKeyHasher> states;
 
 This is exactly the **custom hash + equality** pattern from this chapter — composite keys need both functors. The loader's `states` map is accessed from both the main thread (`Pump`) and the worker thread (`WorkerLoop`), always under `std::mutex` — hash table correctness depends on external synchronization, just like `std::unordered_map`.
 
-`HashMap` is move-only (copy deleted) — ownership of the bucket array transfers with move semantics, matching `UniquePtr` and `Array` policies elsewhere in Spark.
+`HashMap` is move-only (copy deleted) — ownership of the bucket array transfers with move semantics, matching `UniquePtr` and `Array` policies elsewhere in Afire.
 
 ## Chapter Summary
 

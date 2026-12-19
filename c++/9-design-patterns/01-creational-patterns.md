@@ -139,9 +139,9 @@ std::unique_ptr<Widget> create_widget(WidgetConfig cfg) {
 }
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark uses nearly every creational pattern from this chapter:
+Afire uses nearly every creational pattern from this chapter:
 
 **Factory Method** — `ShapeFactory2D` creates collision shapes:
 
@@ -163,13 +163,13 @@ public:
 };
 ```
 
-`SparkUiControlsFactory` and `DearImguiControlsFactory` are the two concrete factories — swap the factory pointer, swap the entire UI toolkit.
+`AfireUiControlsFactory` and `DearImguiControlsFactory` are the two concrete factories — swap the factory pointer, swap the entire UI toolkit.
 
 **Component pattern (ECS)** — `GameObject::AddComponent<T>` is a typed factory that constructs, attaches, and returns a component in one call. The entity doesn't know how `MeshComponent` is built; it just requests one.
 
 **Singleton** — `RenderLayerRegistry::Instance()` provides global render-layer lookup. Used sparingly — most subsystems prefer explicit ownership.
 
-**`MakeUnique` everywhere** — Spark's factory functions return `UniquePtr<T>`, the same modern idiom as `std::make_unique` in the chapter examples.
+**`MakeUnique` everywhere** — Afire's factory functions return `UniquePtr<T>`, the same modern idiom as `std::make_unique` in the chapter examples.
 
 ## Chapter Summary
 

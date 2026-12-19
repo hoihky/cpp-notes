@@ -653,13 +653,13 @@ int divide(int a, int b)
 <li>Introduce <code>constexpr</code> where possible</li>
 <li>Gradually adopt ranges and concepts in new code only</li>
 </ol>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark's <code>CMakeLists.txt</code> targets <strong>C++23</strong> and uses features from nearly every standard generation covered in this chapter:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire's <code>CMakeLists.txt</code> targets <strong>C++23</strong> and uses features from nearly every standard generation covered in this chapter:</p>
 <table class="table">
 <thead>
 <tr>
 <th>Standard</th>
-<th>Feature in Spark</th>
+<th>Feature in Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -685,14 +685,14 @@ int divide(int a, int b)
 </tr>
 </tbody>
 </table>
-<p>Spark does <strong>not</strong> yet use C<ins>26 features (<code>std::execution</code>, reflection) — the engine sticks to C</ins>23 as the highest common denominator across MSVC, Clang, and GCC.</p>
+<p>Afire does <strong>not</strong> yet use C<ins>26 features (<code>std::execution</code>, reflection) — the engine sticks to C</ins>23 as the highest common denominator across MSVC, Clang, and GCC.</p>
 <p>Notable <strong>deliberate omissions</strong> that mirror migration advice:</p>
 <ul>
 <li>Raw owning pointers are rare — <code>UniquePtr</code> / <code>SharedPtr</code> wrap almost all heap allocation</li>
 <li>Plain <code>enum</code> is gone — every discriminated type is <code>enum class</code></li>
 <li><code>override</code> is on every virtual hook in <code>GameComponent</code> subclasses</li>
 </ul>
-<p>When reading Spark source, note which features are engine-local reimplementations (<code>UniquePtr</code>, <code>Array</code>) versus standard library usage (<code>std::chrono</code>, <code>std::filesystem</code>, <code>std::thread</code>, <code>std::sort</code>).</p>
+<p>When reading Afire source, note which features are engine-local reimplementations (<code>UniquePtr</code>, <code>Array</code>) versus standard library usage (<code>std::chrono</code>, <code>std::filesystem</code>, <code>std::thread</code>, <code>std::sort</code>).</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>C++11</strong> is the foundation: move, smart pointers, lambdas, concurrency</li>
@@ -805,7 +805,7 @@ int divide(int a, int b)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

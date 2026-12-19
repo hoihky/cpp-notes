@@ -122,9 +122,9 @@ public:
 };
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark applies the Rule of Five deliberately — different types need different special-member policies:
+Afire applies the Rule of Five deliberately — different types need different special-member policies:
 
 | Type | Policy | Reason |
 |------|--------|--------|

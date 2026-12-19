@@ -475,7 +475,7 @@ lock.clear(std::memory_order_release);
     std::atomic&lt;int&gt; count{0};
 };
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
 <p><code>GameWorldAssetLoader</code> uses atomics for <strong>lock-free flags</strong> while mutex protects shared data structures:</p>
 <pre><code class="language-cpp">std::atomic&lt;bool&gt; stop{false};
 std::atomic&lt;bool&gt; started{false};
@@ -495,8 +495,8 @@ void Shutdown() {
 </code></pre>
 <p><strong><code>exchange</code></strong> — atomically sets <code>started</code> to <code>true</code> and returns the previous value; if already <code>true</code>, <code>Start()</code> is a no-op. Same idiom for idempotent <code>Shutdown()</code>.</p>
 <p><strong><code>load</code> / <code>store</code></strong> — <code>WorkerLoop</code> checks <code>stop.load()</code> in the wait predicate without holding the mutex for the flag read — the atomic is the cross-thread signal; the mutex protects <code>pendingJobs</code>.</p>
-<p>Spark does <strong>not</strong> use <code>memory_order_relaxed</code> explicitly — defaults to <code>seq_cst</code>, which is correct when unsure (as this chapter recommends).</p>
-<p>No lock-free queues or <code>compare_exchange</code> loops in Spark — atomics coordinate thread lifecycle; mutex + condition variable handle the job queue.</p>
+<p>Afire does <strong>not</strong> use <code>memory_order_relaxed</code> explicitly — defaults to <code>seq_cst</code>, which is correct when unsure (as this chapter recommends).</p>
+<p>No lock-free queues or <code>compare_exchange</code> loops in Afire — atomics coordinate thread lifecycle; mutex + condition variable handle the job queue.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong><code>std::atomic</code></strong> for lock-free counters, flags, pointers</li>
@@ -545,7 +545,7 @@ void Shutdown() {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

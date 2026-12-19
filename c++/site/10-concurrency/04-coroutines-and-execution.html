@@ -506,13 +506,13 @@ std::generator&lt;int&gt; range(int n) {
 std::sort(std::execution::par_unseq, v.begin(), v.end());
 </code></pre>
 <p>Requires thread-safe element access; distinct from <code>std::execution</code> C++26 framework.</p>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>Spark does <strong>not use C++ coroutines</strong> (<code>co_await</code>, <code>co_yield</code>, <code>co_return</code>) anywhere in the engine. Async work is handled by:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>Afire does <strong>not use C++ coroutines</strong> (<code>co_await</code>, <code>co_yield</code>, <code>co_return</code>) anywhere in the engine. Async work is handled by:</p>
 <table class="table">
 <thead>
 <tr>
 <th>Approach</th>
-<th>Spark example</th>
+<th>Afire example</th>
 </tr>
 </thead>
 <tbody>
@@ -542,8 +542,8 @@ std::sort(std::execution::par_unseq, v.begin(), v.end());
     co_return DecodeMesh(data);
 }
 </code></pre>
-<p>Spark's actual code blocks on file I/O in a worker thread and signals completion via condition variable — simpler to debug, no coroutine allocator overhead.</p>
-<p>When C++26 <code>std::execution</code> matures, engines may adopt sender/receiver for GPU/CPU pipeline composition; Spark's current model is the <strong>thread + mutex + cv</strong> baseline this chapter's coroutines would replace.</p>
+<p>Afire's actual code blocks on file I/O in a worker thread and signals completion via condition variable — simpler to debug, no coroutine allocator overhead.</p>
+<p>When C++26 <code>std::execution</code> matures, engines may adopt sender/receiver for GPU/CPU pipeline composition; Afire's current model is the <strong>thread + mutex + cv</strong> baseline this chapter's coroutines would replace.</p>
 <h2 id="chapter-summary">Chapter Summary</h2>
 <ul>
 <li><strong>Coroutines</strong> — <code>co_await</code>, <code>co_yield</code>, <code>co_return</code> for async generators</li>
@@ -592,7 +592,7 @@ std::sort(std::execution::par_unseq, v.begin(), v.end());
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

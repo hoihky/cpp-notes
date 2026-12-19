@@ -106,9 +106,9 @@ Runtime type storage without inheritance hierarchy.
 
 RTTI adds binary size and virtual table metadata — some embedded builds disable it (`-fno-rtti`).
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark uses all four cast styles, each in its appropriate context:
+Afire uses all four cast styles, each in its appropriate context:
 
 **`static_cast`** — upcasting and downcasting when the type is already verified:
 
@@ -124,14 +124,14 @@ return static_cast<T*>(c);
 **`dynamic_cast`** — safe downcast through polymorphic UI hierarchy:
 
 ```cpp
-// SparkMultiSelectList.cpp — find a SparkButton among IUiElement children
-SparkButton* btn = dynamic_cast<SparkButton*>(child.Get());
+// AfireMultiSelectList.cpp — find an AfireButton among IUiElement children
+AfireButton* btn = dynamic_cast<AfireButton*>(child.Get());
 ```
 
 **`reinterpret_cast`** — C API interop boundary only:
 
 ```cpp
-// SparkInteropComponents.cpp — opaque C handles ↔ C++ objects
+// AfireInteropComponents.cpp — opaque C handles ↔ C++ objects
 auto* component = reinterpret_cast<GameComponent*>(handle);
 ```
 

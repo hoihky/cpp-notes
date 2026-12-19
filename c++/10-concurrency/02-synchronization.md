@@ -113,12 +113,12 @@ thread_local int tls_id = 0;
 
 Per-thread copy — no locking for thread-private state.
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-`GameWorldAssetLoader` is Spark's primary multi-threaded subsystem — a classic **producer/consumer** with mutex and condition variable:
+`GameWorldAssetLoader` is Afire's primary multi-threaded subsystem — a classic **producer/consumer** with mutex and condition variable:
 
 ```cpp
-// spark/include/spark/scene/GameWorldAssetLoader.hpp
+// afire/include/afire/scene/GameWorldAssetLoader.hpp
 class GameWorldAssetLoader {
     mutable std::mutex mutex;
     std::condition_variable cv;
@@ -163,7 +163,7 @@ Key patterns from this chapter in one class:
 
 `Pump(GameWorld&)` on the main thread commits completed assets into caches — only the main thread touches `GameWorld`, avoiding data races on ECS state.
 
-Spark does **not** use `std::async` or futures for asset loading — explicit threads give predictable latency for a game frame budget. Contrast this with the `std::future` patterns in the previous chapter.
+Afire does **not** use `std::async` or futures for asset loading — explicit threads give predictable latency for a game frame budget. Contrast this with the `std::future` patterns in the previous chapter.
 
 ## Chapter Summary
 

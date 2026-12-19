@@ -526,8 +526,8 @@ using CHandle = std::unique_ptr&lt;Handle, void(*)(Handle*)&gt;;
     }
 }
 </code></pre>
-<h2 id="spark-engine-in-practice">Spark Engine in Practice</h2>
-<p>RAII is the organizing principle of Spark's resource management:</p>
+<h2 id="afire-engine-in-practice">Afire Engine in Practice</h2>
+<p>RAII is the organizing principle of Afire's resource management:</p>
 <p><strong>Pimpl</strong> — <code>Engine</code> owns <code>UniquePtr&lt;Impl&gt;</code>. When <code>Engine</code> is destroyed, <code>~Impl</code> shuts down GLFW, Vulkan, audio, and input in the correct order without exposing any of those types in the public header.</p>
 <p><strong>Exclusive ownership</strong> — <code>GameWorld</code> stores <code>Array&lt;UniquePtr&lt;GameObject&gt;&gt;</code>. When the world is destroyed, every entity and its components are cleaned up automatically.</p>
 <p><strong>Shared GPU assets</strong> — <code>SharedPtr&lt;Mesh&gt;</code> and <code>SharedPtr&lt;Texture2D&gt;</code> live in asset caches. When the last drawable releases a mesh, the destructor runs and GPU buffers are freed.</p>
@@ -602,7 +602,7 @@ using CHandle = std::unique_ptr&lt;Handle, void(*)(Handle*)&gt;;
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-engine-in-practice">Spark Engine in Practice</a>
+                          <a href="#afire-engine-in-practice">Afire Engine in Practice</a>
                         </li>
                         
                         <li class="toc-h2">

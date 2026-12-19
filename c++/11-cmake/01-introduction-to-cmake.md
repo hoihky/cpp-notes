@@ -213,13 +213,13 @@ cmake -B build -LAH                     # list all cache variables
 rm -rf build                            # wipe build tree
 ```
 
-## Spark Engine in Practice
+## Afire Engine in Practice
 
-Spark's top-level `CMakeLists.txt` is a real introduction-to-CMake example:
+Afire's top-level `CMakeLists.txt` is a real introduction-to-CMake example:
 
 ```cmake
 cmake_minimum_required(VERSION 3.28)
-project(Spark LANGUAGES CXX)
+project(Afire LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -231,19 +231,19 @@ Key targets:
 
 | Target | Type | Role |
 |--------|------|------|
-| `SparkEngine` | `STATIC` or `SHARED` library | Core engine |
-| `SparkDemo` | executable | Sample games |
-| `SparkShaders` | custom target | SPIR-V build step |
+| `AfireEngine` | `STATIC` or `SHARED` library | Core engine |
+| `AfireDemo` | executable | Sample games |
+| `AfireShaders` | custom target | SPIR-V build step |
 
 Configure and build exactly as this chapter teaches:
 
 ```bash
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
-./build/SparkDemo
+./build/AfireDemo
 ```
 
-Spark uses **out-of-source** `build/` exclusively — never in-tree builds. `CMAKE_EXPORT_COMPILE_COMMANDS ON` generates `compile_commands.json` for IDE navigation.
+Afire uses **out-of-source** `build/` exclusively — never in-tree builds. `CMAKE_EXPORT_COMPILE_COMMANDS ON` generates `compile_commands.json` for IDE navigation.
 
 ## Chapter Summary
 
